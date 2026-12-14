@@ -64,5 +64,8 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.NormClearing NormClearingAudit.lean norm-clearing || status=1
   audit_module LambertSchanuel.RelationObstruction RelationObstructionAudit.lean relation-obstruction || status=1
   audit_module LambertSchanuel.GlobalRelationReduction GlobalRelationReductionAudit.lean global-relation-reduction || status=1
+  audit_module LambertSchanuel.TheoremB TheoremBAudit.lean theorem-B || status=1
+  audit_module LambertSchanuel.TheoremC LangAudit.lean theorem-C-lang || status=1
+  audit_module LambertSchanuel.MainTheorems MainAudit.lean main-theorems || status=1
   exit "$status"
 fi

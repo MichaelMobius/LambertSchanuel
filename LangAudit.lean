@@ -1,0 +1,11 @@
+import LambertSchanuel.TheoremC
+
+#print axioms LambertSchanuel.specialization_core
+#print axioms LambertSchanuel.algebraic_over_k_mem
+#print axioms LambertSchanuel.mem_adjoin_k_of_algebraic
+#print axioms LambertSchanuel.linIndep_over_adjoin_k
+#print axioms LambertSchanuel.powers_linIndep
+#print axioms LambertSchanuel.coeff_decomposition
+#print axioms LambertSchanuel.lang_relations
+#print axioms LambertSchanuel.exists_representatives_of_equivalence
+#print axioms LambertSchanuel.algebraicRelations_of_classification
