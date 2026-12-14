@@ -1,0 +1,5 @@
+import LambertSchanuel.EntireLogarithm
+
+#print axioms LambertSchanuel.exists_entire_logarithm_at
+#print axioms LambertSchanuel.exists_entire_logarithm
+#print axioms LambertSchanuel.real_part_entire_logarithm
