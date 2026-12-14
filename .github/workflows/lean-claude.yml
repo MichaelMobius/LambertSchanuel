@@ -28,7 +28,7 @@ jobs:
       - name: Build theorems G and H (reductions and finite towers)
         run: |
           set -o pipefail
-          lake build +LambertSchanuel.DescentApplications +LambertSchanuel.DescentSC +LambertSchanuel.TheoremA +LambertSchanuel.TheoremD +LambertSchanuel.RelativeDescent +LambertSchanuel.TowerRank +LambertSchanuel.TowerExistence +LambertSchanuel.PolyGenerator +LambertSchanuel.TheoremE +LambertSchanuel.TheoremAFull +LambertSchanuel.JointIndependence +LambertSchanuel.Corollaries +LambertSchanuel.Corollary41 +LambertSchanuel.LangGlue 2>&1 | tee build.log
+          lake build +LambertSchanuel.DescentApplications +LambertSchanuel.DescentSC +LambertSchanuel.TheoremA +LambertSchanuel.TheoremD +LambertSchanuel.RelativeDescent +LambertSchanuel.TowerRank +LambertSchanuel.TowerExistence +LambertSchanuel.PolyGenerator +LambertSchanuel.TheoremE +LambertSchanuel.TheoremAFull +LambertSchanuel.JointIndependence +LambertSchanuel.Corollaries +LambertSchanuel.Corollary41 +LambertSchanuel.TheoremC 2>&1 | tee build.log
       - name: Axiom audit
         run: |
           set -o pipefail
