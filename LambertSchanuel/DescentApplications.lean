@@ -136,8 +136,8 @@ theorem rat_rpow_eq_one {N : ℕ} (hN : 2 ≤ N) {q : ℚ}
   have ha0 : (q.num.natAbs : ℝ) ≠ 0 := by exact_mod_cast hapos.ne'
   have hb0 : (q.den : ℝ) ≠ 0 := by exact_mod_cast hbpos.ne'
   have hqab : (q : ℝ) = (q.num.natAbs : ℝ) / (q.den : ℝ) := by
-    have hn : (q.num : ℝ) = (q.num.natAbs : ℝ) := by exact_mod_cast hnum
-    rw [Rat.cast_def, hn]
+    have hn : (q.num : ℝ) = ((q.num.natAbs : ℤ) : ℝ) := congrArg (fun z : ℤ => (z : ℝ)) hnum
+    rw [Rat.cast_def, hn, Int.cast_natCast]
   have h1 : (N : ℝ) ^ (q : ℝ) = (q.den : ℝ) / (q.num.natAbs : ℝ) := by
     rw [eq_one_div_of_mul_eq_one_right h, hqab, one_div_div]
   have hqb : (q : ℝ) * (q.den : ℝ) = (q.num.natAbs : ℝ) := by
