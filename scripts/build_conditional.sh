@@ -39,5 +39,11 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.ClassificationLinear ClassificationLinearAudit.lean classification-linear || status=1
   audit_module LambertSchanuel.GenericPolynomial GenericPolynomialAudit.lean generic-polynomial || status=1
   audit_module LambertSchanuel.NormEvaluation NormEvaluationAudit.lean norm-evaluation || status=1
+  if [[ -f TowersAudit.lean ]]; then
+    audit_module LambertSchanuel.DescentSC TowersAudit.lean towers || status=1
+  fi
+  if [[ -f TheoremAAudit.lean ]]; then
+    audit_module LambertSchanuel.TheoremA TheoremAAudit.lean theorem-A || status=1
+  fi
   exit "$status"
 fi

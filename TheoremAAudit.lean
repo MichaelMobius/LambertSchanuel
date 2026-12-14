@@ -1,0 +1,7 @@
+import LambertSchanuel.TheoremA
+
+#print axioms LambertSchanuel.eval_mem_of_coeff_mem
+#print axioms LambertSchanuel.mem_towerField_of_root
+#print axioms LambertSchanuel.curve_step
+#print axioms LambertSchanuel.not_mem_L_of_algebraic_data
+#print axioms LambertSchanuel.algebraicData_not_mem_L
