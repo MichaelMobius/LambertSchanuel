@@ -27,7 +27,7 @@ theorem polynomial_eval_mem {F : Type} [Field F] [Algebra F ℂ]
     rw [← hq]
     exact Polynomial.eval_map_apply (algebraMap K ℂ) y
   rw [he]
-  exact K.algebraMap_mem _
+  exact (q.eval y).property
 
 /-- A nonconstant polynomial equation makes its root algebraic over
 the field containing the coefficients and the polynomial value. -/
