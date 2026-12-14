@@ -24,7 +24,7 @@ theorem exponentRootPolynomial_eval_zero_iff (P Q : Polynomial ℂ) (x : ℂ) :
       ∃ ρ ∈ P.roots, x = Q.eval ρ := by
   classical
   rw [eval_exponentRootPolynomial, Multiset.prod_eq_zero_iff]
-  simp [Multiset.mem_map, sub_eq_zero, eq_comm]
+  simp only [Multiset.mem_map, sub_eq_zero]
 
 /-- A nonzero affine change preserves polynomial degree. -/
 theorem affine_comp_natDegree {K : Type*} [Field K] (p : Polynomial K)

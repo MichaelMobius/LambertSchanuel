@@ -1,0 +1,6 @@
+import LambertSchanuel.MinimalRelation
+
+#print axioms LambertSchanuel.polynomial_mul_coeff_mem
+#print axioms LambertSchanuel.EqFamily.exponentRootPolynomial_coeff_mem_k
+#print axioms LambertSchanuel.polynomial_eq_of_eval_eq_of_transcendental
+#print axioms LambertSchanuel.EqFamily.no_two_factor_identity_of_nonalg_shift
