@@ -1,0 +1,7 @@
+import LambertSchanuel.RelativeRank
+
+#print axioms LambertSchanuel.lift_relativeDifferential
+#print axioms LambertSchanuel.relativeDifferentials_independent
+#print axioms LambertSchanuel.relativeDifferential_mem_span
+#print axioms LambertSchanuel.relativeRank_le_differentialSpan
+#print axioms LambertSchanuel.relativeRank_le_trdeg_of_discrepancies

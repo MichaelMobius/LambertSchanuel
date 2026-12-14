@@ -29,5 +29,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.ProofSteps ProofStepsAudit.lean proof-steps || status=1
   audit_module LambertSchanuel.LambertFromClassification LambertAudit.lean lambert || status=1
   audit_module LambertSchanuel.RelativeDerivations DerivationsAudit.lean relative-derivations || status=1
+  audit_module LambertSchanuel.RelativeRank RelativeRankAudit.lean relative-rank || status=1
   exit "$status"
 fi
