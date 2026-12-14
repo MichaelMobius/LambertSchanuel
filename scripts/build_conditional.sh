@@ -71,5 +71,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.PiEIndependent PiEIndependentAudit.lean pi-e-independent || status=1
   audit_module LambertSchanuel.Fidelity FidelityAudit.lean fidelity || status=1
   audit_module LambertSchanuel.RemainingElementary RemainingElementaryAudit.lean remaining-elementary || status=1
+  audit_module LambertSchanuel.LinCurves LinCurvesAudit.lean lin-curves || status=1
   exit "$status"
 fi
