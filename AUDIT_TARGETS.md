@@ -9,6 +9,23 @@ standard axioms only). Verdicts:
 - **weaker**: the article's statement is not fully covered (gap stated);
 - **absent**: not formalized.
 
+## Update: arXiv source `main.tex` (14 Dec 2026)
+
+The arXiv source already fixes manuscript issues 1 and 2 below.
+
+- Theorem G (1.5) is now stated for a reduced tower with union 𝕃, so it is **exact**.
+- F(i) now reads "for every positive integer D", which is **exact**.
+
+The re-audit against `main.tex` found these points, all fixed in the proposed `main_v6.tex`:
+
+- **A(a) proof.** A broken escape (`\ne0` turned into a newline) makes the PDF print "e^{t_j} e0".
+- **D, coprime case.** The proof says Hermite–Lindemann "shows that v is transcendental". It does not. The correct argument: the common zeros have coordinates in k, and Hermite–Lindemann excludes algebraic v ≠ 0 with e^v algebraic.
+- **Example 3.2** needs z ≠ 0. For a = 1, z = 0 is a solution with t_1 ∈ 𝕃.
+- **Proofs of W_k(π) and H(i).** They start a tower but must also extend it by Lemma 2.1 to match the new statement of G.
+- **Formalization claims.** §9 and the AI declaration still say that no formalization is claimed.
+
+Numbering in `main.tex`: B 1.1, F 1.2, C 1.3, A 1.4, G 1.5, H 1.6, D 1.7, E 1.8. Corollaries: 4.1 (e, π), 4.2 (Lambert), 4.4 (one equation), 4.5 (Marker).
+
 ## Foundations
 
 | Article | Lean | Verdict | Notes |
