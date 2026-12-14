@@ -6,7 +6,7 @@ import LambertSchanuel.ClassificationIndependence
 #print axioms LambertSchanuel.EqFamily.selected_exponents_independent
 
 #print axioms LambertSchanuel.finite_independent_card_le
-#print axioms LambertSchanuel.algebraicIndependent_of_equal_card'
+#print axioms LambertSchanuel.algebraicIndependent_of_equal_card_auto
 #print axioms LambertSchanuel.relative_trdeg_le_of_algebraic_generators
 #print axioms LambertSchanuel.EqFamily.representative_solutions_independent
 #print axioms LambertSchanuel.EqFamily.representative_solution_trdeg

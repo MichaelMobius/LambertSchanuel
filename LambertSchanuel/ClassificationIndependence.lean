@@ -116,7 +116,7 @@ theorem finite_independent_card_le {m n : ℕ} (b : Fin n → ℂ) (y : Fin m �
 
 /-- Equal-sized tuples: injectivity of the generating tuple follows
 from the independent tuple being algebraic over it. -/
-theorem algebraicIndependent_of_equal_card' {n : ℕ} (b y : Fin n → ℂ)
+theorem algebraicIndependent_of_equal_card_auto {n : ℕ} (b y : Fin n → ℂ)
     (hy : AlgebraicIndependent L y)
     (h : ∀ i, IsAlgebraic (IntermediateField.adjoin L (Set.range b)) (y i)) :
     AlgebraicIndependent L b := by
@@ -157,7 +157,7 @@ to the representative solutions, without assuming distinct solutions. -/
 theorem representative_solutions_independent {r : ℕ} (R : E.Representatives r)
     (ht : AlgebraicIndependent L (E.t ∘ R.rep)) :
     AlgebraicIndependent L (E.z ∘ R.rep) := by
-  apply algebraicIndependent_of_equal_card' _ _ ht
+  apply algebraicIndependent_of_equal_card_auto _ _ ht
   intro i
   exact isAlgebraic_algebraMap (R := ↥(IntermediateField.adjoin L (Set.range (E.z ∘ R.rep))))
     (A := ℂ) ⟨E.t (R.rep i), E.exponent_mem_representative_field R (R.rep i)⟩
