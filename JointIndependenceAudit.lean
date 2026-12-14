@@ -1,0 +1,8 @@
+import LambertSchanuel.JointIndependence
+
+#print axioms LambertSchanuel.algIndep_of_algebraic_over
+#print axioms LambertSchanuel.exp_pi_ne_nat
+#print axioms LambertSchanuel.pi_mem_L
+#print axioms LambertSchanuel.lambert_algebraic_not_mem_L
+#print axioms LambertSchanuel.jointIndependence_of_lambert
+#print axioms LambertSchanuel.jointIndependence_of_classification
