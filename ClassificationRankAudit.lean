@@ -1,0 +1,6 @@
+import LambertSchanuel.ClassificationRank
+
+#print axioms LambertSchanuel.EqFamily.exponent_mem_adjoin_of_approx
+#print axioms LambertSchanuel.EqFamily.exponent_mem_representative_field
+#print axioms LambertSchanuel.EqFamily.solution_algebraic_over_representatives
+#print axioms LambertSchanuel.EqFamily.span_representative_exponents

@@ -49,5 +49,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.RelativeDescent RelativeDescentAudit.lean relative-descent || status=1
   audit_module LambertSchanuel.TowerRank TowerRankAudit.lean tower-rank || status=1
   audit_module LambertSchanuel.TowerExistence TowerExistenceAudit.lean tower-existence || status=1
+  audit_module LambertSchanuel.ClassificationRank ClassificationRankAudit.lean classification-rank || status=1
   exit "$status"
 fi
