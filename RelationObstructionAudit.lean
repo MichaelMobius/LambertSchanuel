@@ -1,0 +1,6 @@
+import LambertSchanuel.RelationObstruction
+
+#print axioms LambertSchanuel.zpow_eq_pos_div_neg
+#print axioms LambertSchanuel.cleared_signed_relation
+#print axioms LambertSchanuel.root_match_of_signed_identity
+#print axioms LambertSchanuel.EqFamily.algebraic_shift_of_signed_evaluation
