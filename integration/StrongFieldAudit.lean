@@ -1,0 +1,7 @@
+import LambertSchanuel.StrongFieldBridge
+
+#print axioms LambertSchanuel.schanuel_verified
+#print axioms LambertSchanuel.discrepancy_realization
+#print axioms LambertSchanuel.differentialRank_verified
+#print axioms LambertSchanuel.differentialClosure_verified
+#print axioms LambertSchanuel.strongField_verified

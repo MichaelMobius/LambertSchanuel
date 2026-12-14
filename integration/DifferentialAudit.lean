@@ -1,0 +1,4 @@
+import LambertSchanuel.DifferentialBridge
+
+#print axioms LambertSchanuel.differentialRank_verified
+#print axioms LambertSchanuel.differentialClosure_verified

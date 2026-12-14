@@ -25,7 +25,7 @@ cp "$ROOT/lean-toolchain" "$WORK/lean-toolchain"
 mkdir -p "$WORK/LambertSchanuel"
 cp "$ROOT"/LambertSchanuel/*.lean "$WORK/LambertSchanuel/"
 cp "$ROOT"/integration/*Bridge.lean "$WORK/LambertSchanuel/"
-cp "$ROOT/integration/BridgeAudit.lean" "$ROOT/integration/SchanuelAudit.lean" "$WORK/"
+cp "$ROOT"/integration/*Audit.lean "$WORK/"
 if [[ ! -e "$WORK/OAI" && ! -L "$WORK/OAI" ]]; then ln -s "$UPSTREAM/lean/OAI" "$WORK/OAI"; fi
 [[ $(readlink -f "$WORK/OAI") == "$UPSTREAM/lean/OAI" ]] || { echo 'Unexpected OAI source link' >&2; exit 1; }
 # Minimal workspace: the verified Schanuel closure needs Mathlib, not the
@@ -48,16 +48,24 @@ lake exe cache get 2>&1 | tee "$ROOT/logs/integrated-cache.log"
 [[ $(git -C .lake/packages/mathlib rev-parse HEAD) == "$MATHLIB_COMMIT" ]] || { echo 'Wrong Mathlib commit' >&2; exit 1; }
 printf '%s\n' "$UPSTREAM_COMMIT" "$MATHLIB_COMMIT" > "$ROOT/logs/integrated-commits.txt"
 # Build just the requested module's dependency closure, not every OAI module.
-if [[ ${1:-} == --schanuel-only ]]; then
-  target=LambertSchanuel.SchanuelBridge
-  audit=SchanuelAudit.lean
-else
-  target=LambertSchanuel.DiscrepancyBridge
-  audit=BridgeAudit.lean
-fi
+case "${1:-}" in
+  --schanuel-only)
+    target=LambertSchanuel.SchanuelBridge
+    audit=SchanuelAudit.lean ;;
+  --differentials-only)
+    target=LambertSchanuel.DifferentialBridge
+    audit=DifferentialAudit.lean ;;
+  --strong-field)
+    target=LambertSchanuel.StrongFieldBridge
+    audit=StrongFieldAudit.lean ;;
+  "")
+    target=LambertSchanuel.DiscrepancyBridge
+    audit=BridgeAudit.lean ;;
+  *) echo "Unknown integration mode: $1" >&2; exit 2 ;;
+esac
 lake build +"$target" 2>&1 | tee "$ROOT/logs/integrated-build.log"
 lake env lean "$audit" 2>&1 | tee "$ROOT/logs/integrated-axioms.log"
 python3 "$ROOT/scripts/check_axioms.py" "$audit" "$ROOT/logs/integrated-axioms.log"
 [[ -z $(git -C "$UPSTREAM" status --porcelain --untracked-files=no) ]]
 cp lake-manifest.json "$ROOT/logs/integrated-lake-manifest.json"
-echo 'Bridge checked; no local paper theorem is implied to have been proved.'
+echo "Integration target and named axioms checked: $target"

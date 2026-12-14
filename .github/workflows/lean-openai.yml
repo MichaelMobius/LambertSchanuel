@@ -10,7 +10,7 @@ name: Lean CI - pinned OpenAI bridge
   workflow_dispatch:
     inputs:
       include_discrepancy:
-        description: Also build the discrepancy bridge
+        description: Also build the discrepancy and full Theorem B bridges
         type: boolean
         default: false
 permissions:
@@ -43,8 +43,8 @@ jobs:
         env:
           INCLUDE_DISCREPANCY: ${{ inputs.include_discrepancy }}
         run: |
-          if [[ "$INCLUDE_DISCREPANCY" == true ]]; then
-            bash scripts/build_integrated.sh
+          if [[ "$GITHUB_EVENT_NAME" == push || "$INCLUDE_DISCREPANCY" == true ]]; then
+            bash scripts/build_integrated.sh --strong-field
           else
             bash scripts/build_integrated.sh --schanuel-only
           fi
