@@ -1,10 +1,17 @@
 import LambertSchanuel.RelativeUpper
 import LambertSchanuel.ClassificationRank
+import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+import Mathlib.Combinatorics.Matroid.Rank.ENat
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 
 /-! A rank-to-independence consequence of Theorem B. All use of
 StrongFieldGoal is an explicit hypothesis, so this module works with
 either the tower-based proof or the discrepancy-based proof of B. -/
 namespace LambertSchanuel
+
+open AlgebraicIndependent IntermediateField.algebraAdjoinAdjoin
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
 
 /-- An injective n-tuple over which an algebraically independent n-tuple
 is algebraic must itself be algebraically independent. -/
@@ -37,7 +44,10 @@ theorem algebraicIndependent_of_equal_card {n : ℕ} (b y : Fin n → ℂ)
 theorem exists_relative_algIndep {n : ℕ} (K : IntermediateField L ℂ)
     (h : (n : Cardinal) ≤ Algebra.trdeg L K) :
     ∃ y : Fin n → ℂ, AlgebraicIndependent L y ∧ ∀ i, y i ∈ K := by
-  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis L K
+  letI : FaithfulSMul (↥L) (↥K) := by
+    rw [faithfulSMul_iff_algebraMap_injective]
+    exact (algebraMap (↥L) (↥K)).injective
+  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis (↥L) (↥K)
   rw [← hs.cardinalMk_eq_trdeg] at h
   have hle : Cardinal.mk (Fin n) ≤ Cardinal.mk s := by simpa using h
   obtain ⟨f⟩ := Cardinal.le_def _ _ |>.mp hle
@@ -122,11 +132,12 @@ theorem algebraicIndependent_of_equal_card_auto {n : ℕ} (b y : Fin n → ℂ)
     AlgebraicIndependent L b := by
   have hlo := finite_independent_card_le b y hy h
   rw [hy.injective.encard_range] at hlo
-  have hup : (Set.range b).encard ≤ ENat.card (Fin n) := by
+  have hup : (Set.range b).encard ≤ (Set.univ : Set (Fin n)).encard := by
     simpa [Set.image_univ] using (Set.encard_image_le b (Set.univ : Set (Fin n)))
   have he : (b '' (Set.univ : Set (Fin n))).encard =
       (Set.univ : Set (Fin n)).encard := by
-    simpa [Set.image_univ] using le_antisymm hup hlo
+    rw [Set.image_univ]
+    exact le_antisymm hup (by simpa using hlo)
   have hi := (Set.finite_univ : (Set.univ : Set (Fin n)).Finite).injOn_of_encard_image_eq he
   exact algebraicIndependent_of_equal_card b y
     (fun i j hij => hi (Set.mem_univ i) (Set.mem_univ j) hij) hy h
@@ -144,10 +155,11 @@ theorem relative_trdeg_le_of_algebraic_generators {n : ℕ} (b : Fin n → ℂ)
   have hr := finite_independent_card_le b y hy
     (fun i => mem_algebraicClosure_iff.mp (hK (hyK i)))
   rw [hy.injective.encard_range] at hr
-  have hup : (Set.range b).encard ≤ ENat.card (Fin n) := by
+  have hup : (Set.range b).encard ≤ (Set.univ : Set (Fin n)).encard := by
     simpa [Set.image_univ] using (Set.encard_image_le b (Set.univ : Set (Fin n)))
   have hbad := hr.trans hup
-  simpa using hbad
+  have hn : ((n + 1 : ℕ) : ℕ∞) ≤ (n : ℕ∞) := by simpa using hbad
+  exact (by omega : ¬ n + 1 ≤ n) (by exact_mod_cast hn)
 
 namespace EqFamily
 variable {n : ℕ} (E : EqFamily n)
