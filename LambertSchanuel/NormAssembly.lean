@@ -109,7 +109,7 @@ theorem norm_product_root_factors {n : ℕ} (p : Fin n → M) (m : Fin n → ℤ
       (algebraMap K ℂ c) ^ Module.finrank K M /
         (∏ j, (B j ^ e j) ^ m j) := by
   have hn := congrArg (algebraMap K ℂ) (norm_product_of_base p m c h)
-  simp only [map_prod, map_zpow, map_pow] at hn
+  simp only [map_prod, map_zpow₀, map_pow] at hn
   simp_rw [hR, mul_pow, mul_zpow] at hn
   rw [Finset.prod_mul_distrib] at hn
   have hne : (∏ j, (B j ^ e j) ^ m j) ≠ 0 := by

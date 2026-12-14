@@ -61,5 +61,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.NormAssembly NormAssemblyAudit.lean norm-assembly || status=1
   audit_module LambertSchanuel.MinimalRelation MinimalRelationAudit.lean minimal-relation || status=1
   audit_module LambertSchanuel.Corollary41 Corollary41Audit.lean corollary-41 || status=1
+  audit_module LambertSchanuel.NormClearing NormClearingAudit.lean norm-clearing || status=1
   exit "$status"
 fi

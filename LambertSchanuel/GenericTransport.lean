@@ -97,6 +97,7 @@ theorem polynomial_value_irreducible (z : E) (hz : Transcendental K z)
     exact transcendentalRatEval_poly z hz p
   have hcoeff : e.toRingHom.comp (algebraMap K J) = algebraMap K H := by
     ext x
+    change e ((algebraMap K J) x) = (algebraMap K H) x
     exact e.commutes x
   have hi : Irreducible (p.map (algebraMap K J) - C fj) :=
     polynomial_ratFunc_irreducible p hp
