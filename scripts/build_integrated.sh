@@ -52,6 +52,9 @@ case "${1:-}" in
   --schanuel-only)
     target=LambertSchanuel.SchanuelBridge
     audit=SchanuelAudit.lean ;;
+  --pi-e-independent)
+    target=LambertSchanuel.PiEIndependentBridge
+    audit=PiEIndependentBridgeAudit.lean ;;
   --main-theorems)
     target=LambertSchanuel.MainTheoremsBridge
     audit=MainTheoremsAudit.lean ;;

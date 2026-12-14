@@ -2,7 +2,7 @@
 
 Scope: Lean statements in the repository. This is a mapping of formal targets, not a completed adversarial comparison with the original manuscript. A declaration taking `hSC : SchanuelConjecture` proves an implication, not Schanuel's conjecture.
 
-Evidence: [main 195-entry audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49371982315); [conditional main theorem branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49382129651). Integrated sources at `129da469`; combined audit pending at this snapshot.
+Evidence: [main 195-entry audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49371982315); [conditional main theorem branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49382129651). Integrated sources at `129da469`; combined audit [passed 233 entries](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49383469362).
 
 | Paper | Formal declaration | Scope |
 |---|---|---|
@@ -24,11 +24,13 @@ Evidence: [main 195-entry audit](https://github.com/MichaelMobius/LambertSchanue
 | Cor. 4.2 | `lambertIndependenceGoal_of_schanuel` | Audited conditional |
 | Additional consequences | `marker_independence`, `trdeg_eq_card_generator_values`, `independence_coprime` | Audited with SC and classification |
 | π+e | `pi_add_e_transcendental` | New conditional proof candidate; audit pending |
+| π+e from independence | `pi_add_e_of_independence` | New Mathlib-only implication; audit pending |
+| Direct external composition | `integrated_pi_add_e_direct` | Pinned EulerPi theorem; integrated audit pending |
 | External composition | `integrated_classification`, `integrated_pi_add_e` | New bridge candidates; upstream closure and composition not certified |
 
 ## Remaining obligations
 
-- Joint audit after branch integration; reconcile actual theorem statements and manuscript hypotheses, including D/E degeneracies and C geometric scope.
+- Joint audit after branch integration passed; reconcile actual theorem statements and manuscript hypotheses, including D/E degeneracies and C geometric scope.
 - Formalize the infinitude assertion of E under the paper's exact assumptions.
 - Verify the pinned external bridge and full dependency closure independently before any unconditional claim.
 - The alternative norm-based F proof is not assembled into a second complete proof. The specialization proof already supplies the conditional F target.

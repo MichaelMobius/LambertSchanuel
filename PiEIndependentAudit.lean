@@ -1,0 +1,3 @@
+import LambertSchanuel.PiEIndependent
+
+#print axioms LambertSchanuel.pi_add_e_of_independence

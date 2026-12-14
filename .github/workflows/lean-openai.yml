@@ -11,6 +11,15 @@ name: Lean CI - pinned OpenAI bridge
       - 'lean-toolchain'
   workflow_dispatch:
     inputs:
+      mode:
+        description: External verification target
+        type: choice
+        options:
+          - pi-e-independent
+          - schanuel-only
+          - main-theorems
+          - strong-field
+        default: pi-e-independent
       include_discrepancy:
         description: Also build the discrepancy and full Theorem B bridges
         type: boolean
@@ -43,12 +52,15 @@ jobs:
           { df -h; free -h; nproc; } | tee logs/runner-resources.txt
       - name: Build and audit pinned external theorem
         env:
+          MODE: ${{ inputs.mode }}
           INCLUDE_DISCREPANCY: ${{ inputs.include_discrepancy }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == push || "$INCLUDE_DISCREPANCY" == true ]]; then
+          if [[ "$INCLUDE_DISCREPANCY" == true ]]; then
             bash scripts/build_integrated.sh --strong-field
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            bash scripts/build_integrated.sh --pi-e-independent
           else
-            bash scripts/build_integrated.sh --schanuel-only
+            bash scripts/build_integrated.sh "--${MODE:-pi-e-independent}"
           fi
       - name: Preserve integration diagnostics
         if: always()

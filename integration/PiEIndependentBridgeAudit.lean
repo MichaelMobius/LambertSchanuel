@@ -1,0 +1,4 @@
+import LambertSchanuel.PiEIndependentBridge
+
+#print axioms OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_pi
+#print axioms LambertSchanuel.integrated_pi_add_e_direct

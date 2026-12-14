@@ -68,5 +68,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.TheoremC LangAudit.lean theorem-C-lang || status=1
   audit_module LambertSchanuel.MainTheorems MainAudit.lean main-theorems || status=1
   audit_module LambertSchanuel.PiE PiEAudit.lean pi-e || status=1
+  audit_module LambertSchanuel.PiEIndependent PiEIndependentAudit.lean pi-e-independent || status=1
   exit "$status"
 fi

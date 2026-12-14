@@ -4,7 +4,7 @@ Lean companion to *Algebraic Independence and Algebraic Relations of Exponential
 
 ## Verification status (2026-12-14)
 
-The Mathlib-only conditional development has passed a full CI audit of 195 named declarations at [ec7197fd](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49371982315). The separate [Claude branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49382129651) certifies the principal conditional theorems B, F, C, A, H(iii), and Corollary 4.2; its sources were integrated at `129da469`. The joint main-branch audit was still running when this status was recorded.
+The Mathlib-only conditional development has passed a full CI audit of 195 named declarations at [ec7197fd](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49371982315). The separate [Claude branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49382129651) certifies the principal conditional theorems B, F, C, A, H(iii), and Corollary 4.2; its sources were integrated at `129da469`. The joint audit at [129da469](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49383469362) passed all 233 named audit entries (some repeated).
 
 Schanuel's conjecture is an explicit argument of the conditional theorems, not a new local axiom. This does **not** certify Schanuel itself or an unconditional theorem about π+e. The external bridge remains a separate build and verification obligation. See [COVERAGE.md](COVERAGE.md) for precise scope.
 
@@ -35,9 +35,10 @@ Import `LambertSchanuel.MainTheorems` for the integrated conditional classificat
 ```bash
 bash scripts/build_integrated.sh --schanuel-only
 bash scripts/build_integrated.sh --main-theorems
+bash scripts/build_integrated.sh --pi-e-independent
 ```
 
-The first command targets the native Schanuel bridge; the second composes it with the local main theorems and π+e. These are experimental build targets, **not certified external results**. The pinned checkout can be supplied through `OAI_CHECKOUT`. The dependency closure may exceed hosted CI resources. No upstream source is modified. Inspect logs and actual axiom reports before making any unconditional claim.
+The first command targets the native Schanuel bridge; the second composes it with the local main theorems and π+e. The third uses the pinned EulerPi module and the external theorem of algebraic independence of e and π, avoiding the general Schanuel closure. See the [independent verification report](https://math.mit.edu/~drew/schanuel/) (updated 2026-12-12: individual checks pass; native whole-closure replay still running). These are experimental build targets, **not certified external results**. The pinned checkout can be supplied through `OAI_CHECKOUT`. The dependency closure may exceed hosted CI resources. No upstream source is modified. Inspect logs and actual axiom reports before making any unconditional claim.
 
 The project still requires a statement-by-statement comparison with the manuscript, especially the geometric description in C and the infinitude assertion in E.
 
