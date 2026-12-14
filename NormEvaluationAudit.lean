@@ -1,0 +1,5 @@
+import LambertSchanuel.NormEvaluation
+
+#print axioms LambertSchanuel.norm_aeval_eq_root_product
+#print axioms LambertSchanuel.norm_aeval_eq_resultant
+#print axioms LambertSchanuel.resultant_eq_leadingCoeff_pow_mul_norm
