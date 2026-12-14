@@ -32,5 +32,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.RelativeRank RelativeRankAudit.lean relative-rank || status=1
   audit_module LambertSchanuel.RelativeUpper RelativeUpperAudit.lean relative-upper || status=1
   audit_module LambertSchanuel.ClassificationPrelim ClassificationPrelimAudit.lean classification-prelim || status=1
+  audit_module LambertSchanuel.NormResultant NormResultantAudit.lean norm-resultant || status=1
   exit "$status"
 fi

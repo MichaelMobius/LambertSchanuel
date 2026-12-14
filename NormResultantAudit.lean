@@ -1,0 +1,8 @@
+import LambertSchanuel.NormResultant
+
+#print axioms LambertSchanuel.norm_product_of_base
+#print axioms LambertSchanuel.norm_from_intermediate
+#print axioms LambertSchanuel.norm_product_with_factors
+#print axioms LambertSchanuel.resultant_exponent_factorization
+#print axioms LambertSchanuel.eval_exponentRootPolynomial
+#print axioms LambertSchanuel.EqFamily.image_of_root_algebraic
