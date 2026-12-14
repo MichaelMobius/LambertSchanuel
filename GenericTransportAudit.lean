@@ -1,0 +1,6 @@
+import LambertSchanuel.GenericTransport
+
+#print axioms LambertSchanuel.transcendentalRatEval_poly
+#print axioms LambertSchanuel.polynomial_value_field_map
+#print axioms LambertSchanuel.irreducible_map_of_field_equiv
+#print axioms LambertSchanuel.polynomial_value_irreducible

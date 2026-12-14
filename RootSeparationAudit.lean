@@ -1,0 +1,5 @@
+import LambertSchanuel.RootSeparation
+
+#print axioms LambertSchanuel.eval_prod_polynomial_powers
+#print axioms LambertSchanuel.root_occurs_on_other_side
+#print axioms LambertSchanuel.no_product_identity_of_isolated_root

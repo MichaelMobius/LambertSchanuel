@@ -28,7 +28,8 @@ theorem norm_aeval_eq_root_product (pb : PowerBasis K M) (p : Polynomial K) :
       Multiset.dedup_eq_self.mpr]
     · have hsep : (minpoly K pb.gen).Separable :=
         Algebra.IsSeparable.isSeparable K pb.gen
-      exact Polynomial.nodup_roots (hsep.map (algebraMap K E))
+      exact Polynomial.nodup_roots hsep.map
+    · intro x; rfl
   · intro σ
     rw [PowerBasis.liftEquiv'_apply_coe, ← Polynomial.aeval_algHom_apply σ pb.gen p]
     rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map]
@@ -75,7 +76,7 @@ theorem resultant_eq_leadingCoeff_pow_mul_norm (pb : PowerBasis K M)
     _ = q.leadingCoeff ^ p.natDegree *
         Polynomial.resultant (minpoly K pb.gen) p
           (minpoly K pb.gen).natDegree p.natDegree :=
-            Polynomial.resultant_C_mul_left _
+            Polynomial.resultant_C_mul_left _ _ _ _ _
     _ = _ := by rw [norm_aeval_eq_resultant pb p]
 
 end NormEvaluation

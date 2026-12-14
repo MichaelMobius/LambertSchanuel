@@ -50,5 +50,19 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.TowerRank TowerRankAudit.lean tower-rank || status=1
   audit_module LambertSchanuel.TowerExistence TowerExistenceAudit.lean tower-existence || status=1
   audit_module LambertSchanuel.ClassificationRank ClassificationRankAudit.lean classification-rank || status=1
+  audit_module LambertSchanuel.ClassificationIndependence ClassificationIndependenceAudit.lean classification-independence || status=1
+  audit_module LambertSchanuel.TheoremE TheoremEAudit.lean theorem-E || status=1
+  audit_module LambertSchanuel.RootSeparation RootSeparationAudit.lean root-separation || status=1
+  audit_module LambertSchanuel.TheoremAFull TheoremAFullAudit.lean theorem-A-full || status=1
+  audit_module LambertSchanuel.JointIndependence JointIndependenceAudit.lean joint-independence || status=1
+  audit_module LambertSchanuel.Corollaries CorollariesAudit.lean corollaries || status=1
+  audit_module LambertSchanuel.PairwiseNormConsequences PairwiseNormConsequencesAudit.lean pairwise-norm || status=1
+  audit_module LambertSchanuel.GenericTransport GenericTransportAudit.lean generic-transport || status=1
+  audit_module LambertSchanuel.NormAssembly NormAssemblyAudit.lean norm-assembly || status=1
+  audit_module LambertSchanuel.MinimalRelation MinimalRelationAudit.lean minimal-relation || status=1
+  audit_module LambertSchanuel.Corollary41 Corollary41Audit.lean corollary-41 || status=1
+  audit_module LambertSchanuel.NormClearing NormClearingAudit.lean norm-clearing || status=1
+  audit_module LambertSchanuel.RelationObstruction RelationObstructionAudit.lean relation-obstruction || status=1
+  audit_module LambertSchanuel.GlobalRelationReduction GlobalRelationReductionAudit.lean global-relation-reduction || status=1
   exit "$status"
 fi

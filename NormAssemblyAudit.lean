@@ -1,0 +1,7 @@
+import LambertSchanuel.NormAssembly
+
+#print axioms LambertSchanuel.coordinate_transcendental_over_other_coordinates
+#print axioms LambertSchanuel.exponentRootPolynomial_reverse_product
+#print axioms LambertSchanuel.specialized_norm_scaled
+#print axioms LambertSchanuel.specialized_norm_factor
+#print axioms LambertSchanuel.norm_product_root_factors

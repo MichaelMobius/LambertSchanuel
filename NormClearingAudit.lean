@@ -1,0 +1,5 @@
+import LambertSchanuel.NormClearing
+
+#print axioms LambertSchanuel.clear_two_factor_quotient
+#print axioms LambertSchanuel.polynomial_positive_powers_ne_constant
+#print axioms LambertSchanuel.no_same_sign_at_transcendental
