@@ -1,0 +1,7 @@
+import LambertSchanuel.PairwiseNormConsequences
+
+#print axioms LambertSchanuel.exponentRootPolynomial_natDegree
+#print axioms LambertSchanuel.exponentRootPolynomial_eval_zero_iff
+#print axioms LambertSchanuel.affine_comp_natDegree
+#print axioms LambertSchanuel.degree_of_two_factor_identity
+#print axioms LambertSchanuel.EqFamily.algebraic_shift_of_two_factor_identity

@@ -56,5 +56,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.TheoremAFull TheoremAFullAudit.lean theorem-A-full || status=1
   audit_module LambertSchanuel.JointIndependence JointIndependenceAudit.lean joint-independence || status=1
   audit_module LambertSchanuel.Corollaries CorollariesAudit.lean corollaries || status=1
+  audit_module LambertSchanuel.PairwiseNormConsequences PairwiseNormConsequencesAudit.lean pairwise-norm || status=1
   exit "$status"
 fi
