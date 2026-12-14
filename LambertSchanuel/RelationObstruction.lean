@@ -52,10 +52,48 @@ theorem root_match_of_signed_identity {F : Type*} [Field F]
     rw [hzero, pow_zero, mul_one, zero_pow hpos, mul_zero] at he
     exact (mul_ne_zero hA (pow_ne_zero _ hp)) he.symm
 
+/-- Taking degrees in a cleared signed identity retains the signs of both
+integer exponents. No coprimality assumption is needed. -/
+theorem signed_degree_balance {F : Type*} [Field F]
+    (p q : Polynomial F) (m n : ℤ) (A : F)
+    (hp : p ≠ 0) (hq : q ≠ 0) (hA : A ≠ 0)
+    (h : p ^ m.toNat * q ^ n.toNat =
+      C A * (p ^ (-m).toNat * q ^ (-n).toNat)) :
+    m * (p.natDegree : ℤ) + n * (q.natDegree : ℤ) = 0 := by
+  have hd := congrArg Polynomial.natDegree h
+  rw [Polynomial.natDegree_mul (pow_ne_zero _ hp) (pow_ne_zero _ hq),
+    Polynomial.natDegree_C_mul hA,
+    Polynomial.natDegree_mul (pow_ne_zero _ hp) (pow_ne_zero _ hq)] at hd
+  simp only [Polynomial.natDegree_pow] at hd
+  have hd' : (m.toNat : ℤ) * (p.natDegree : ℤ) +
+      (n.toNat : ℤ) * (q.natDegree : ℤ) =
+      ((-m).toNat : ℤ) * (p.natDegree : ℤ) +
+      ((-n).toNat : ℤ) * (q.natDegree : ℤ) := by
+    exact_mod_cast hd
+  have hm : m = (m.toNat : ℤ) - ((-m).toNat : ℤ) := by omega
+  have hn : n = (n.toNat : ℤ) - ((-n).toNat : ℤ) := by omega
+  calc
+    m * (p.natDegree : ℤ) + n * (q.natDegree : ℤ) =
+        ((m.toNat : ℤ) - ((-m).toNat : ℤ)) * (p.natDegree : ℤ) +
+        ((n.toNat : ℤ) - ((-n).toNat : ℤ)) * (q.natDegree : ℤ) := by
+          conv_lhs => rw [hm, hn]
+    _ = 0 := by linear_combination hd'
+
 end
 
 namespace EqFamily
 variable {n : ℕ} (E : EqFamily n)
+
+/-- A non-L exponent cannot be a root of its resultant root polynomial. -/
+theorem exponentRootPolynomial_eval_ne_of_not_mem_L (j : Fin n)
+    (ht : E.t j ∉ L) :
+    (exponentRootPolynomial (E.P j) (E.Q j)).eval (E.t j) ≠ 0 := by
+  intro h
+  obtain ⟨ρ, hρ, he⟩ := (exponentRootPolynomial_eval_zero_iff _ _ _).mp h
+  apply ht
+  rw [he]
+  exact algebraic_mem_L
+    (E.image_of_root_algebraic j ρ (Polynomial.isRoot_of_mem_roots hρ))
 
 /-- An actual signed two-factor norm identity at a transcendental
 coordinate forces the affine shift to be algebraic. This assembles
