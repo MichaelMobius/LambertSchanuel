@@ -45,5 +45,9 @@ if [[ ${1:-} == --proof-steps ]]; then
   if [[ -f TheoremAAudit.lean ]]; then
     audit_module LambertSchanuel.TheoremA TheoremAAudit.lean theorem-A || status=1
   fi
+  audit_module LambertSchanuel.TheoremD TheoremDAudit.lean theorem-D || status=1
+  audit_module LambertSchanuel.RelativeDescent RelativeDescentAudit.lean relative-descent || status=1
+  audit_module LambertSchanuel.TowerRank TowerRankAudit.lean tower-rank || status=1
+  audit_module LambertSchanuel.TowerExistence TowerExistenceAudit.lean tower-existence || status=1
   exit "$status"
 fi

@@ -27,7 +27,7 @@ theorem polynomial_ratFunc_finrank (p : Polynomial K) :
       (IntermediateField.adjoin K {algebraMap (Polynomial K) (RatFunc K) p})
       (RatFunc K) = p.natDegree := by
   simpa only [RatFunc.num_algebraMap, RatFunc.denom_algebraMap,
-    Polynomial.natDegree_one, max_zero_right] using
+    Polynomial.natDegree_one, Nat.max_zero] using
     (RatFunc.finrank_eq_max_natDegree (algebraMap (Polynomial K) (RatFunc K) p))
 
 /-- The generic equation over K(p(X)) is irreducible. The canonical
