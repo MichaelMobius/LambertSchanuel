@@ -1,0 +1,6 @@
+import LambertSchanuel.RelativeUpper
+
+#print axioms LambertSchanuel.mem_adjoin_of_relative_span
+#print axioms LambertSchanuel.exp_generators_algebraic
+#print axioms LambertSchanuel.relativeRank_ge_trdeg_of_algebraic_exp
+#print axioms LambertSchanuel.strongField_of_discrepancies
