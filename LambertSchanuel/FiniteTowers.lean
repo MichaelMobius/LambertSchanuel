@@ -1,0 +1,546 @@
+import LambertSchanuel.DescentApplications
+
+/-! # Finite exp–log towers (Lemma 2.1, Proposition 2.2, Lemma 2.4)
+
+Instead of one infinite exhaustive tower (which needs a dovetailing construction),
+we use finite reduced towers and a minimality argument: every element of `L`
+lies in some finite reduced extension of any given finite reduced tower. -/
+namespace LambertSchanuel
+
+open Complex
+
+/-! ### Basic facts about `towerGenerated`, `towerField`, `towerSpan` -/
+
+/-- A finite reduced exp–log tower of length `n`. -/
+def IsReducedUpTo (u : ℕ → ℂ) (n : ℕ) : Prop :=
+  ∀ i < n, (u i ∈ towerField u i ∨ Complex.exp (u i) ∈ towerField u i) ∧
+    u i ∉ towerSpan u i
+
+theorem towerGenerated_congr {u v : ℕ → ℂ} {n : ℕ} (h : ∀ i < n, u i = v i) :
+    towerGenerated u n = towerGenerated v n := by
+  have h1 : (fun i : Fin n => u i.val) = fun i => v i.val := funext fun i => h i i.isLt
+  have h2 : (fun i : Fin n => Complex.exp (u i.val)) = fun i => Complex.exp (v i.val) :=
+    funext fun i => by rw [h i i.isLt]
+  unfold towerGenerated
+  rw [h1, h2]
+
+theorem towerField_congr {u v : ℕ → ℂ} {n : ℕ} (h : ∀ i < n, u i = v i) :
+    towerField u n = towerField v n := by
+  ext x
+  rw [mem_towerField_iff, mem_towerField_iff, towerGenerated_congr h]
+
+theorem towerSpan_congr {u v : ℕ → ℂ} {n : ℕ} (h : ∀ i < n, u i = v i) :
+    towerSpan u n = towerSpan v n := by
+  have h1 : (fun i : Fin n => u i.val) = fun i => v i.val := funext fun i => h i i.isLt
+  unfold towerSpan
+  rw [h1]
+
+theorem towerGenerated_mono (u : ℕ → ℂ) {n m : ℕ} (h : n ≤ m) :
+    towerGenerated u n ≤ towerGenerated u m := by
+  apply IntermediateField.adjoin.mono
+  apply Set.union_subset_union
+  · rintro _ ⟨i, rfl⟩
+    exact ⟨⟨i.val, lt_of_lt_of_le i.isLt h⟩, rfl⟩
+  · rintro _ ⟨i, rfl⟩
+    exact ⟨⟨i.val, lt_of_lt_of_le i.isLt h⟩, rfl⟩
+
+theorem towerField_mono (u : ℕ → ℂ) {n m : ℕ} (h : n ≤ m) :
+    towerField u n ≤ towerField u m := by
+  intro x hx
+  rw [mem_towerField_iff] at hx ⊢
+  exact IsAlgebraic.tower_top_of_subalgebra_le
+    (show (towerGenerated u n).toSubalgebra ≤ (towerGenerated u m).toSubalgebra from
+      towerGenerated_mono u h) hx
+
+theorem towerSpan_mono (u : ℕ → ℂ) {n m : ℕ} (h : n ≤ m) :
+    towerSpan u n ≤ towerSpan u m := by
+  apply Submodule.span_mono
+  rintro _ ⟨i, rfl⟩
+  exact ⟨⟨i.val, lt_of_lt_of_le i.isLt h⟩, rfl⟩
+
+theorem exp_gen_mem_towerField {u : ℕ → ℂ} {n i : ℕ} (hi : i < n) :
+    Complex.exp (u i) ∈ towerField u n := by
+  rw [mem_towerField_iff]
+  have hmem : Complex.exp (u i) ∈ towerGenerated u n :=
+    IntermediateField.subset_adjoin ℚ _ (Or.inr ⟨⟨i, hi⟩, rfl⟩)
+  exact isAlgebraic_algebraMap (⟨Complex.exp (u i), hmem⟩ : towerGenerated u n)
+
+/-- `towerField` is relatively algebraically closed in `ℂ`. -/
+theorem mem_towerField_of_isAlgebraic {u : ℕ → ℂ} {n : ℕ} {x : ℂ}
+    (hx : IsAlgebraic (algebraicClosure (towerGenerated u n) ℂ) x) :
+    x ∈ towerField u n := by
+  rw [mem_towerField_iff]
+  exact hx.restrictScalars (towerGenerated u n)
+
+theorem mem_towerField_of_pow_mem {u : ℕ → ℂ} {n : ℕ} {y : ℂ} {b : ℕ} (hb : 0 < b)
+    (hy : y ^ b ∈ towerField u n) : y ∈ towerField u n := by
+  apply mem_towerField_of_isAlgebraic
+  have hy' : y ^ b ∈ algebraicClosure (towerGenerated u n) ℂ := hy
+  refine ⟨Polynomial.X ^ b - Polynomial.C ⟨y ^ b, hy'⟩,
+    Polynomial.X_pow_sub_C_ne_zero hb _, ?_⟩
+  simp
+
+theorem towerSpan_le_towerField (u : ℕ → ℂ) (n : ℕ) {x : ℂ} (hx : x ∈ towerSpan u n) :
+    x ∈ towerField u n := by
+  induction hx using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨i, rfl⟩ := hx
+    exact gen_mem_towerField i.isLt
+  | zero => exact (towerField u n).zero_mem
+  | add x y _ _ hx hy => exact (towerField u n).add_mem hx hy
+  | smul q x _ hx =>
+    rw [Rat.smul_def]
+    exact (towerField u n).mul_mem ((towerField u n).algebraMap_mem q) hx
+
+/-- Exponentials of rational combinations of the generators stay in the tower field. -/
+theorem exp_mem_towerField_of_mem_span (u : ℕ → ℂ) (n : ℕ) {x : ℂ}
+    (hx : x ∈ towerSpan u n) : Complex.exp x ∈ towerField u n := by
+  induction hx using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨i, rfl⟩ := hx
+    exact exp_gen_mem_towerField i.isLt
+  | zero => simp [(towerField u n).one_mem]
+  | add x y _ _ hx hy =>
+    rw [Complex.exp_add]
+    exact (towerField u n).mul_mem hx hy
+  | smul q x _ hx =>
+    apply mem_towerField_of_pow_mem q.den_pos
+    have hpow : Complex.exp (q • x) ^ q.den = Complex.exp x ^ q.num := by
+      rw [← Complex.exp_nat_mul, ← Complex.exp_int_mul, Rat.smul_def]
+      congr 1
+      have hq : ((q.den : ℂ)) * (q : ℂ) = (q.num : ℂ) := by
+        have := Rat.mul_den_eq_num q
+        exact_mod_cast (by rw [mul_comm]; exact this)
+      rw [← mul_assoc, hq]
+    rw [hpow]
+    exact zpow_mem hx _
+
+/-! ### Steinitz bound and extraction of independent families -/
+
+open IntermediateField.algebraAdjoinAdjoin AlgebraicIndependent in
+/-- Steinitz bound: `m` algebraically independent numbers that are algebraic over the
+field generated by `C` force `m ≤ |C|`. -/
+theorem card_le_encard_of_algebraic {m : ℕ} (y : Fin m → ℂ) (hy : AlgebraicIndependent ℚ y)
+    (C : Set ℂ) (hC : ∀ i, IsAlgebraic (IntermediateField.adjoin ℚ C) (y i)) :
+    (m : ℕ∞) ≤ C.encard := by
+  have hind : (matroid ℚ ℂ).Indep (Set.range y) := by
+    rw [matroid_indep_iff]
+    exact hy.to_subtype_range
+  have hsub : Set.range y ⊆ (matroid ℚ ℂ).closure C := by
+    rw [matroid_closure_eq]
+    rintro _ ⟨i, rfl⟩
+    rw [SetLike.mem_coe, Subalgebra.mem_algebraicClosure]
+    exact (hC i).restrictScalars (Algebra.adjoin ℚ C)
+  have h1 := hind.encard_le_eRk_of_subset hsub
+  rw [Matroid.eRk_closure_eq] at h1
+  have h2 := h1.trans ((matroid ℚ ℂ).eRk_le_encard C)
+  rw [hy.injective.encard_range] at h2
+  simpa using h2
+
+/-- From a transcendence-degree lower bound, extract an explicit algebraically
+independent family inside the field. -/
+theorem exists_algIndep_of_le_trdeg {n : ℕ} (E : IntermediateField ℚ ℂ)
+    (h : (n : Cardinal) ≤ Algebra.trdeg ℚ E) :
+    ∃ y : Fin n → ℂ, AlgebraicIndependent ℚ y ∧ ∀ i, y i ∈ E := by
+  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis ℚ E
+  have hcard := hs.cardinalMk_eq_trdeg
+  rw [← hcard] at h
+  have hle : Cardinal.mk (Fin n) ≤ Cardinal.mk s := by simpa using h
+  obtain ⟨f⟩ := Cardinal.le_def _ _ |>.mp hle
+  refine ⟨fun i => ((f i : s) : E), ?_, fun i => ((f i : s) : E).2⟩
+  have h1 : AlgebraicIndependent ℚ (fun i => ((f i : s) : E)) :=
+    hs.1.comp _ f.injective
+  exact h1.map' (f := E.val) Subtype.val_injective
+
+/-! ### Algebraicity over the field of new elements -/
+
+/-- Transitivity: if every element of `G` is algebraic over `K`, so is everything
+algebraic over `G`. -/
+theorem isAlgebraic_trans_of_le {K G : IntermediateField ℚ ℂ}
+    (hG : ∀ g ∈ G, IsAlgebraic K g) {y : ℂ} (hy : IsAlgebraic G y) : IsAlgebraic K y := by
+  let A := algebraicClosure K ℂ
+  have hle : G.toSubalgebra ≤ (A.restrictScalars ℚ).toSubalgebra := fun g hg =>
+    show g ∈ A from mem_algebraicClosure_iff.mpr (hG g hg)
+  have h1 : IsAlgebraic (A.restrictScalars ℚ).toSubalgebra y :=
+    IsAlgebraic.tower_top_of_subalgebra_le hle hy
+  have h2 : IsAlgebraic A y := h1
+  exact h2.restrictScalars K
+
+/-- Elements of a field generated by numbers algebraic over `K` are algebraic over `K`. -/
+theorem isAlgebraic_of_mem_adjoin {K : IntermediateField ℚ ℂ} {S : Set ℂ}
+    (hS : ∀ s ∈ S, IsAlgebraic K s) {g : ℂ} (hg : g ∈ IntermediateField.adjoin ℚ S) :
+    IsAlgebraic K g := by
+  let A := algebraicClosure K ℂ
+  have hle : IntermediateField.adjoin ℚ S ≤ A.restrictScalars ℚ := by
+    rw [IntermediateField.adjoin_le_iff]
+    intro s hs
+    exact show s ∈ A from mem_algebraicClosure_iff.mpr (hS s hs)
+  exact mem_algebraicClosure_iff.mp (show g ∈ A from hle hg)
+
+theorem isAlgebraic_of_le {K K' : IntermediateField ℚ ℂ} (h : K ≤ K') {y : ℂ}
+    (hy : IsAlgebraic K y) : IsAlgebraic K' y :=
+  IsAlgebraic.tower_top_of_subalgebra_le (show K.toSubalgebra ≤ K'.toSubalgebra from h) hy
+
+open Classical in
+/-- The new transcendental candidate at step `i`. -/
+noncomputable def newElt (u : ℕ → ℂ) (i : ℕ) : ℂ :=
+  if Complex.exp (u i) ∈ towerField u i then u i else Complex.exp (u i)
+
+/-- The field generated by the first `n` new elements. -/
+noncomputable def newField (u : ℕ → ℂ) (n : ℕ) : IntermediateField ℚ ℂ :=
+  IntermediateField.adjoin ℚ (Set.range fun i : Fin n => newElt u i.val)
+
+theorem newField_mono (u : ℕ → ℂ) {n m : ℕ} (h : n ≤ m) : newField u n ≤ newField u m := by
+  apply IntermediateField.adjoin.mono
+  rintro _ ⟨i, rfl⟩
+  exact ⟨⟨i.val, lt_of_lt_of_le i.isLt h⟩, rfl⟩
+
+theorem newElt_mem_newField (u : ℕ → ℂ) {n i : ℕ} (hi : i < n) :
+    newElt u i ∈ newField u n :=
+  IntermediateField.subset_adjoin ℚ _ ⟨⟨i, hi⟩, rfl⟩
+
+/-- Every element of the `m`-th tower field is algebraic over the field of the
+first `m` new elements. -/
+theorem algebraic_newField {u : ℕ → ℂ} {n : ℕ} (hu : IsReducedUpTo u n) :
+    ∀ m ≤ n, ∀ y ∈ towerField u m, IsAlgebraic (newField u m) y := by
+  intro m
+  induction m with
+  | zero =>
+    intro _ y hy
+    rw [mem_towerField_iff] at hy
+    refine isAlgebraic_trans_of_le (fun g hg => ?_) hy
+    have hb : towerGenerated u 0 = ⊥ := by simp [towerGenerated]
+    rw [hb, IntermediateField.mem_bot] at hg
+    obtain ⟨q, rfl⟩ := hg
+    exact isAlgebraic_algebraMap (⟨algebraMap ℚ ℂ q, (newField u 0).algebraMap_mem q⟩ :
+      newField u 0)
+  | succ m ih =>
+    intro hm y hy
+    have ih' := ih (by omega)
+    have hlift : ∀ z ∈ towerField u m, IsAlgebraic (newField u (m + 1)) z := fun z hz =>
+      isAlgebraic_of_le (newField_mono u (Nat.le_succ m)) (ih' z hz)
+    have hnew : IsAlgebraic (newField u (m + 1)) (newElt u m) :=
+      isAlgebraic_algebraMap (⟨newElt u m, newElt_mem_newField u (Nat.lt_succ_self m)⟩ :
+        newField u (m + 1))
+    have hstep := (hu m (by omega)).1
+    have hgen : ∀ j < m + 1, IsAlgebraic (newField u (m + 1)) (u j) ∧
+        IsAlgebraic (newField u (m + 1)) (Complex.exp (u j)) := by
+      intro j hj
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
+      · exact ⟨hlift _ (gen_mem_towerField hj), hlift _ (exp_gen_mem_towerField hj)⟩
+      · by_cases hL : Complex.exp (u j) ∈ towerField u j
+        · have he : newElt u j = u j := by simp [newElt, hL]
+          rw [he] at hnew
+          exact ⟨hnew, hlift _ hL⟩
+        · have he : newElt u j = Complex.exp (u j) := by simp [newElt, hL]
+          rw [he] at hnew
+          exact ⟨hlift _ (hstep.resolve_right hL), hnew⟩
+    rw [mem_towerField_iff] at hy
+    refine isAlgebraic_trans_of_le (fun g hg => ?_) hy
+    refine isAlgebraic_of_mem_adjoin ?_ hg
+    rintro _ (⟨j, rfl⟩ | ⟨j, rfl⟩)
+    · exact (hgen j.val j.isLt).1
+    · exact (hgen j.val j.isLt).2
+
+theorem linearIndependent_of_reduced {u : ℕ → ℂ} {n : ℕ} (hu : IsReducedUpTo u n) :
+    LinearIndependent ℚ (fun i : Fin n => u i.val) := by
+  induction n with
+  | zero => exact linearIndependent_empty_type
+  | succ n ih =>
+    rw [linearIndependent_finSucc']
+    exact ⟨ih (fun i hi => hu i (by omega)), (hu n (by omega)).2⟩
+
+/-! ### Proposition 2.2: a number in the tower field whose exponential is also there
+lies in the rational span of the generators. -/
+
+theorem mem_towerSpan_of_exp_mem (hSC : SchanuelConjecture) {u : ℕ → ℂ} {n : ℕ}
+    (hu : IsReducedUpTo u n) {x : ℂ} (hx : x ∈ towerField u n)
+    (hex : Complex.exp x ∈ towerField u n) : x ∈ towerSpan u n := by
+  by_contra hxs
+  let z : Fin (n + 1) → ℂ := Fin.snoc (fun i : Fin n => u i.val) x
+  have hz : LinearIndependent ℚ z :=
+    linearIndependent_finSnoc.mpr ⟨linearIndependent_of_reduced hu, hxs⟩
+  obtain ⟨y, hy, hyE⟩ := exists_algIndep_of_le_trdeg _ (hSC (n + 1) z hz)
+  have hz_mem : ∀ i, z i ∈ towerField u n ∧ Complex.exp (z i) ∈ towerField u n := by
+    intro i
+    refine Fin.lastCases ?_ (fun j => ?_) i
+    · simp only [z, Fin.snoc_last]
+      exact ⟨hx, hex⟩
+    · simp only [z, Fin.snoc_castSucc]
+      exact ⟨gen_mem_towerField j.isLt, exp_gen_mem_towerField j.isLt⟩
+  have halg := algebraic_newField hu n le_rfl
+  have hE : ∀ i, IsAlgebraic (newField u n) (y i) := by
+    intro i
+    refine isAlgebraic_of_mem_adjoin ?_ (hyE i)
+    rintro _ (⟨j, rfl⟩ | ⟨j, rfl⟩)
+    · exact halg _ (hz_mem j).1
+    · exact halg _ (hz_mem j).2
+  have hcard := card_le_encard_of_algebraic y hy _ hE
+  have hC : (Set.range fun i : Fin n => newElt u i.val).encard ≤ n := by
+    calc _ ≤ ENat.card (Fin n) := by
+          rw [← Set.image_univ]
+          exact (Set.encard_image_le _ _).trans (by simp)
+      _ = n := by simp
+  have := hcard.trans hC
+  norm_cast at this
+  omega
+
+/-! ### Lemma 2.4 for the Lambert curve: one descent step -/
+
+theorem mem_field_of_mem_span {F : IntermediateField ℚ ℂ} {S : Set ℂ} (hS : S ⊆ F) {x : ℂ}
+    (hx : x ∈ Submodule.span ℚ S) : x ∈ F := by
+  induction hx using Submodule.span_induction with
+  | mem x hx => exact hS hx
+  | zero => exact F.zero_mem
+  | add x y _ _ hx hy => exact F.add_mem hx hy
+  | smul q x _ hx =>
+    rw [Rat.smul_def]
+    exact F.mul_mem (F.algebraMap_mem q) hx
+
+theorem exp_mem_of_mem_span {u : ℕ → ℂ} {k : ℕ} {S : Set ℂ}
+    (hS : ∀ s ∈ S, Complex.exp s ∈ towerField u k) {x : ℂ}
+    (hx : x ∈ Submodule.span ℚ S) : Complex.exp x ∈ towerField u k := by
+  induction hx using Submodule.span_induction with
+  | mem x hx => exact hS x hx
+  | zero => simp [(towerField u k).one_mem]
+  | add x y _ _ hx hy =>
+    rw [Complex.exp_add]
+    exact (towerField u k).mul_mem hx hy
+  | smul q x _ hx =>
+    apply mem_towerField_of_pow_mem q.den_pos
+    have hpow : Complex.exp (q • x) ^ q.den = Complex.exp x ^ q.num := by
+      rw [← Complex.exp_nat_mul, ← Complex.exp_int_mul, Rat.smul_def]
+      congr 1
+      have hq : ((q.den : ℂ)) * (q : ℂ) = (q.num : ℂ) := by
+        have := Rat.mul_den_eq_num q
+        exact_mod_cast (by rw [mul_comm]; exact this)
+      rw [← mul_assoc, hq]
+    rw [hpow]
+    exact zpow_mem hx _
+
+/-- One step of the descent: a Lambert value of an element of the `k`-th field that lies
+in the span of the first `k+1` generators already lies in the span of the first `k`. -/
+theorem lambert_step (hSC : SchanuelConjecture) {v : ℕ → ℂ} {k : ℕ}
+    (hv : IsReducedUpTo v (k + 1)) {a w : ℂ} (ha : a ∈ towerField v k) (ha0 : a ≠ 0)
+    (hw : w * Complex.exp w = a) (hws : w ∈ towerSpan v (k + 1)) : w ∈ towerSpan v k := by
+  have hvk : IsReducedUpTo v k := fun i hi => hv i (by omega)
+  have hexp0 : Complex.exp w ≠ 0 := Complex.exp_ne_zero w
+  have hw0 : w ≠ 0 := by
+    rintro rfl
+    simp at hw
+    exact ha0 hw.symm
+  unfold towerSpan at hws
+  have hboth : w ∈ towerField v k ∧ Complex.exp w ∈ towerField v k := by
+    rcases (hv k (by omega)).1 with hE | hL
+    · have hwF : w ∈ towerField v k := by
+        refine mem_field_of_mem_span ?_ hws
+        rintro _ ⟨i, rfl⟩
+        rcases Nat.lt_succ_iff_lt_or_eq.mp i.isLt with hi | hi
+        · exact gen_mem_towerField hi
+        · show v i.val ∈ towerField v k
+          rw [hi]
+          exact hE
+      refine ⟨hwF, ?_⟩
+      have he : Complex.exp w = a / w := by
+        rw [eq_div_iff hw0, mul_comm]
+        exact hw
+      rw [he]
+      exact (towerField v k).div_mem ha hwF
+    · have heF : Complex.exp w ∈ towerField v k := by
+        refine exp_mem_of_mem_span ?_ hws
+        rintro _ ⟨i, rfl⟩
+        rcases Nat.lt_succ_iff_lt_or_eq.mp i.isLt with hi | hi
+        · exact exp_gen_mem_towerField hi
+        · show Complex.exp (v i.val) ∈ towerField v k
+          rw [hi]
+          exact hL
+      refine ⟨?_, heF⟩
+      have he : w = a / Complex.exp w := by
+        rw [eq_div_iff hexp0]
+        exact hw
+      rw [he]
+      exact (towerField v k).div_mem ha heF
+  exact mem_towerSpan_of_exp_mem hSC hvk hboth.1 hboth.2
+
+/-- Iterated descent from length `m` down to length `n`. -/
+theorem lambert_descend (hSC : SchanuelConjecture) {v : ℕ → ℂ} {n : ℕ} {a w : ℂ}
+    (ha : a ∈ towerField v n) (ha0 : a ≠ 0) (hw : w * Complex.exp w = a) :
+    ∀ m, n ≤ m → IsReducedUpTo v m → w ∈ towerSpan v m → w ∈ towerSpan v n := by
+  intro m
+  induction m with
+  | zero =>
+    intro h _ hws
+    obtain rfl : n = 0 := by omega
+    exact hws
+  | succ k ih =>
+    intro h hvk hws
+    rcases Nat.lt_or_ge k n with hk | hk
+    · obtain rfl : n = k + 1 := by omega
+      exact hws
+    · exact ih hk (fun i hi => hvk i (by omega))
+        (lambert_step hSC hvk (towerField_mono v hk ha) ha0 hw hws)
+
+/-! ### Lemma 2.1 (finite form): every element of `L` is reachable -/
+
+/-- `(v, m)` is a reduced extension of `(u, n)`. -/
+def Extends (u : ℕ → ℂ) (n : ℕ) (v : ℕ → ℂ) (m : ℕ) : Prop :=
+  n ≤ m ∧ (∀ i < n, u i = v i) ∧ IsReducedUpTo v m
+
+theorem Extends.refl {u : ℕ → ℂ} {n : ℕ} (hu : IsReducedUpTo u n) : Extends u n u n :=
+  ⟨le_rfl, fun _ _ => rfl, hu⟩
+
+theorem Extends.trans {u v w : ℕ → ℂ} {n m k : ℕ} (h1 : Extends u n v m)
+    (h2 : Extends v m w k) : Extends u n w k :=
+  ⟨h1.1.trans h2.1, fun i hi => (h1.2.1 i hi).trans (h2.2.1 i (by have := h1.1; omega)), h2.2.2⟩
+
+theorem Extends.field_le {u v : ℕ → ℂ} {n m : ℕ} (h : Extends u n v m) {x : ℂ}
+    (hx : x ∈ towerField u n) : x ∈ towerField v m := by
+  rw [towerField_congr h.2.1] at hx
+  exact towerField_mono v h.1 hx
+
+/-- Append one element (or nothing if it is already in the span). -/
+theorem extend_step {v : ℕ → ℂ} {m : ℕ} (hv : IsReducedUpTo v m) {x : ℂ}
+    (hx : x ∈ towerField v m ∨ Complex.exp x ∈ towerField v m) :
+    ∃ v' m', Extends v m v' m' ∧ x ∈ towerField v' m' ∧ Complex.exp x ∈ towerField v' m' := by
+  by_cases hxs : x ∈ towerSpan v m
+  · exact ⟨v, m, Extends.refl hv, towerSpan_le_towerField v m hxs,
+      exp_mem_towerField_of_mem_span v m hxs⟩
+  · classical
+    let v' : ℕ → ℂ := fun i => if i < m then v i else x
+    have hagree : ∀ i < m, v i = v' i := fun i hi => by simp [v', hi]
+    have hlast : v' m = x := by simp [v']
+    have hred : IsReducedUpTo v' (m + 1) := by
+      intro i hi
+      have hag : ∀ j < i, v' j = v j := fun j hj => (hagree j (by omega)).symm
+      rw [towerField_congr hag, towerSpan_congr hag]
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hi | rfl
+      · have hvi : v' i = v i := (hagree i hi).symm
+        rw [hvi]
+        exact hv i hi
+      · rw [hlast]
+        exact ⟨hx, hxs⟩
+    refine ⟨v', m + 1, ⟨Nat.le_succ m, hagree, hred⟩, ?_, ?_⟩
+    · have := gen_mem_towerField (u := v') (Nat.lt_succ_self m)
+      rwa [hlast] at this
+    · have := exp_gen_mem_towerField (u := v') (Nat.lt_succ_self m)
+      rwa [hlast] at this
+
+/-- Numbers reachable from every finite reduced tower. -/
+def Reachable (x : ℂ) : Prop :=
+  ∀ u n, IsReducedUpTo u n → ∃ v m, Extends u n v m ∧ x ∈ towerField v m
+
+theorem reachable_two {x y : ℂ} (hx : Reachable x) (hy : Reachable y) {u : ℕ → ℂ} {n : ℕ}
+    (hu : IsReducedUpTo u n) :
+    ∃ v m, Extends u n v m ∧ x ∈ towerField v m ∧ y ∈ towerField v m := by
+  obtain ⟨v, m, h1, hxv⟩ := hx u n hu
+  obtain ⟨w, k, h2, hyw⟩ := hy v m h1.2.2
+  exact ⟨w, k, h1.trans h2, h2.field_le hxv, hyw⟩
+
+theorem reachable_of_mem {x : ℂ} (hx : ∀ u n, x ∈ towerField u n) : Reachable x :=
+  fun u n hu => ⟨u, n, Extends.refl hu, hx u n⟩
+
+/-- The field of reachable numbers. -/
+noncomputable def reachableField : IntermediateField ℚ ℂ where
+  carrier := {x | Reachable x}
+  zero_mem' := reachable_of_mem fun u n => (towerField u n).zero_mem
+  one_mem' := reachable_of_mem fun u n => (towerField u n).one_mem
+  add_mem' := by
+    intro x y hx hy u n hu
+    obtain ⟨v, m, h, hxv, hyv⟩ := reachable_two hx hy hu
+    exact ⟨v, m, h, (towerField v m).add_mem hxv hyv⟩
+  mul_mem' := by
+    intro x y hx hy u n hu
+    obtain ⟨v, m, h, hxv, hyv⟩ := reachable_two hx hy hu
+    exact ⟨v, m, h, (towerField v m).mul_mem hxv hyv⟩
+  algebraMap_mem' := fun q => reachable_of_mem fun u n => (towerField u n).algebraMap_mem q
+  inv_mem' := by
+    intro x hx u n hu
+    obtain ⟨v, m, h, hxv⟩ := hx u n hu
+    exact ⟨v, m, h, (towerField v m).inv_mem hxv⟩
+
+theorem mem_reachableField {x : ℂ} : x ∈ reachableField ↔ Reachable x := Iff.rfl
+
+/-- Finitely many reachable numbers are reachable simultaneously. -/
+theorem reachable_finset (s : Finset ℂ) (hs : ∀ x ∈ s, Reachable x) {u : ℕ → ℂ} {n : ℕ}
+    (hu : IsReducedUpTo u n) :
+    ∃ v m, Extends u n v m ∧ ∀ x ∈ s, x ∈ towerField v m := by
+  classical
+  induction s using Finset.induction_on generalizing u n with
+  | empty => exact ⟨u, n, Extends.refl hu, by simp⟩
+  | insert a s ha ih =>
+    obtain ⟨v, m, h1, hv⟩ := ih (fun x hx => hs x (Finset.mem_insert_of_mem hx)) hu
+    obtain ⟨w, k, h2, haw⟩ := hs a (Finset.mem_insert_self a s) v m h1.2.2
+    refine ⟨w, k, h1.trans h2, ?_⟩
+    intro x hx
+    rcases Finset.mem_insert.mp hx with rfl | hx
+    · exact haw
+    · exact h2.field_le (hv x hx)
+
+theorem reachableField_isExpLogClosed : IsExpLogClosed reachableField := by
+  constructor
+  · intro x hx u n hu
+    obtain ⟨p, hp0, hpx⟩ := hx
+    let s : Finset ℂ := p.coeffs.image (fun c : reachableField => (c : ℂ))
+    have hs : ∀ y ∈ s, Reachable y := by
+      intro y hy
+      obtain ⟨c, -, rfl⟩ := Finset.mem_image.mp hy
+      exact c.2
+    obtain ⟨v, m, h, hcoef⟩ := reachable_finset s hs hu
+    refine ⟨v, m, h, mem_towerField_of_isAlgebraic ?_⟩
+    let A := algebraicClosure (towerGenerated v m) ℂ
+    let p' : Polynomial ℂ := p.map (algebraMap reachableField ℂ)
+    have hlift : p' ∈ Polynomial.lifts (algebraMap A ℂ) := by
+      rw [Polynomial.lifts_iff_coeff_lifts]
+      intro k
+      have hk : p'.coeff k ∈ towerField v m := by
+        rw [Polynomial.coeff_map]
+        by_cases hc : p.coeff k = 0
+        · rw [hc, map_zero]
+          exact (towerField v m).zero_mem
+        · exact hcoef _ (Finset.mem_image.mpr ⟨_, Polynomial.coeff_mem_coeffs hc, rfl⟩)
+      exact ⟨⟨p'.coeff k, hk⟩, rfl⟩
+    obtain ⟨q, hq⟩ := (Polynomial.mem_lifts p').mp hlift
+    refine ⟨q, ?_, ?_⟩
+    · rintro rfl
+      apply hp0
+      have : p' = 0 := by rw [← hq, Polynomial.map_zero]
+      exact (Polynomial.map_eq_zero_iff (algebraMap reachableField ℂ).injective).mp this
+    · rw [← Polynomial.aeval_map_algebraMap ℂ x q, hq, Polynomial.aeval_map_algebraMap]
+      exact hpx
+  · intro x hx u n hu
+    obtain ⟨v, m, h, hxv⟩ := hx u n hu
+    obtain ⟨w, k, h2, -, hexw⟩ := extend_step h.2.2 (Or.inl hxv)
+    exact ⟨w, k, h.trans h2, hexw⟩
+  · intro y hy u n hu
+    obtain ⟨v, m, h, hyv⟩ := hy u n hu
+    obtain ⟨w, k, h2, hyw, -⟩ := extend_step h.2.2 (Or.inr hyv)
+    exact ⟨w, k, h.trans h2, hyw⟩
+
+/-- Lemma 2.1, finite form: every Liouvillian number is reachable. -/
+theorem reachable_of_mem_L {x : ℂ} (hx : x ∈ L) : Reachable x :=
+  (L_le_of_closed reachableField_isExpLogClosed) hx
+
+/-! ### Theorem G (general form) -/
+
+/-- Lemma 2.4 for the Lambert curve: Liouvillian Lambert values of an element of the
+`n`-th tower field lie in the rational span of the first `n` generators. -/
+theorem lambert_mem_span (hSC : SchanuelConjecture) {u : ℕ → ℂ} {n : ℕ}
+    (hu : IsReducedUpTo u n) {a w : ℂ} (ha : a ∈ towerField u n) (ha0 : a ≠ 0)
+    (hw : w * Complex.exp w = a) (hwL : w ∈ L) : w ∈ towerSpan u n := by
+  have hexL : Complex.exp w ∈ L := L_isExpLogClosed.exp_mem w hwL
+  obtain ⟨v, m, h, hwv, hev⟩ :=
+    reachable_two (reachable_of_mem_L hwL) (reachable_of_mem_L hexL) hu
+  have hspan := mem_towerSpan_of_exp_mem hSC h.2.2 hwv hev
+  have hav : a ∈ towerField v n := by rwa [← towerField_congr h.2.1]
+  have := lambert_descend hSC hav ha0 hw m h.1 h.2.2 hspan
+  rwa [towerSpan_congr h.2.1]
+
+/-- The general Lambert descent specification of `Towers.lean`, from Schanuel. -/
+theorem lambertDescentGoal_of_schanuel (hSC : SchanuelConjecture) : LambertDescentGoal := by
+  intro u hu hL n a w ha ha0 hw
+  constructor
+  · exact lambert_mem_span hSC (fun i _ => hu i) ha ha0 hw
+  · intro hws
+    exact (hL w).mpr ⟨n, towerSpan_le_towerField u n hws⟩
+
+end LambertSchanuel

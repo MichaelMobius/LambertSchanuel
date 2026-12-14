@@ -1,0 +1,19 @@
+import LambertSchanuel.DescentSC
+
+#print axioms LambertSchanuel.mem_towerField_of_pow_mem
+#print axioms LambertSchanuel.exp_mem_towerField_of_mem_span
+#print axioms LambertSchanuel.card_le_encard_of_algebraic
+#print axioms LambertSchanuel.exists_algIndep_of_le_trdeg
+#print axioms LambertSchanuel.algebraic_newField
+#print axioms LambertSchanuel.linearIndependent_of_reduced
+#print axioms LambertSchanuel.mem_towerSpan_of_exp_mem
+#print axioms LambertSchanuel.lambert_step
+#print axioms LambertSchanuel.lambert_descend
+#print axioms LambertSchanuel.extend_step
+#print axioms LambertSchanuel.reachableField_isExpLogClosed
+#print axioms LambertSchanuel.reachable_of_mem_L
+#print axioms LambertSchanuel.lambert_mem_span
+#print axioms LambertSchanuel.lambertDescentGoal_of_schanuel
+#print axioms LambertSchanuel.lambert_pi_of_schanuel
+#print axioms LambertSchanuel.lambert_logNat_of_schanuel
+#print axioms LambertSchanuel.self_power_of_schanuel
