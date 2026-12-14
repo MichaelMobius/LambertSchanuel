@@ -1,0 +1,4 @@
+import LambertSchanuel.DiscrepancyBridge
+
+#print axioms LambertSchanuel.schanuel_verified
+#print axioms LambertSchanuel.discrepancy_realization

@@ -1,0 +1,37 @@
+name: Lean CI - local proof candidates
+'on':
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lean-local-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  conditional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Lean (toolchain from repository)
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Compile local candidates and audit named proofs
+        run: bash scripts/build_conditional.sh --proof-steps
+      - name: Preserve build logs and resolved dependency lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-local-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            logs/
+            lake-manifest.json
+          if-no-files-found: warn
+          retention-days: 14
