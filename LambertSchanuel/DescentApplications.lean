@@ -1,3 +1,4 @@
+import LambertSchanuel.Arith
 import LambertSchanuel.Targets
 
 /-! Theorems G (π case) and H of the paper, derived from the tower lemmas.
@@ -32,7 +33,7 @@ theorem towerSpan_zero (u : ℕ → ℂ) : towerSpan u 0 = ⊥ := by
   simp [towerSpan]
 
 theorem towerSpan_one (u : ℕ → ℂ) : towerSpan u 1 = Submodule.span ℚ {u 0} := by
-  simp [towerSpan, Set.range_unique, Fin.default_eq_zero]
+  simp [towerSpan, Set.range_unique]
 
 theorem exists_rat_of_mem_towerSpan_one {u : ℕ → ℂ} {w : ℂ} (h : w ∈ towerSpan u 1) :
     ∃ q : ℚ, w = (q : ℂ) * u 0 := by
@@ -65,10 +66,14 @@ theorem rat_mul_piI_ne (q : ℚ) :
     push_cast
     ring
   have h1 : (q : ℂ) * I * Complex.exp ((((q : ℝ) * Real.pi : ℝ) : ℂ) * I) = 1 := by
-    apply mul_left_cancel₀ hπ
-    rw [mul_one, ← h, hreal]
-    push_cast
-    ring
+    have h2 : (Real.pi : ℂ) * ((q : ℂ) * I * Complex.exp ((((q : ℝ) * Real.pi : ℝ) : ℂ) * I)) =
+        (Real.pi : ℂ) * 1 := by
+      rw [← hreal, mul_one]
+      calc (Real.pi : ℂ) * ((q : ℂ) * I * Complex.exp ((q : ℂ) * ((Real.pi : ℂ) * I)))
+          = (q : ℂ) * ((Real.pi : ℂ) * I) * Complex.exp ((q : ℂ) * ((Real.pi : ℂ) * I)) := by
+            ring
+        _ = (Real.pi : ℂ) := h
+    exact mul_left_cancel₀ hπ h2
   have hn := congrArg (fun z : ℂ => ‖z‖) h1
   simp only [norm_mul, Complex.norm_ratCast, Complex.norm_I, Complex.norm_exp_ofReal_mul_I,
     mul_one, norm_one] at hn
@@ -119,8 +124,8 @@ theorem rat_rpow_eq_one {N : ℕ} (hN : 2 ≤ N) {q : ℚ}
   have hpow : 0 < (N : ℝ) ^ (q : ℝ) := Real.rpow_pos_of_pos hNpos _
   have hqpos : 0 < q := by
     have hq' : (0 : ℝ) < q := by
-      by_contra hle
-      push_neg at hle
+      by_contra hle'
+      have hle : (q : ℝ) ≤ 0 := not_lt.mp hle'
       have : (q : ℝ) * (N : ℝ) ^ (q : ℝ) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hle hpow.le
       linarith
     exact_mod_cast hq'
@@ -131,8 +136,8 @@ theorem rat_rpow_eq_one {N : ℕ} (hN : 2 ≤ N) {q : ℚ}
   have ha0 : (q.num.natAbs : ℝ) ≠ 0 := by exact_mod_cast hapos.ne'
   have hb0 : (q.den : ℝ) ≠ 0 := by exact_mod_cast hbpos.ne'
   have hqab : (q : ℝ) = (q.num.natAbs : ℝ) / (q.den : ℝ) := by
-    rw [Rat.cast_def, hnum]
-    norm_cast
+    have hn : (q.num : ℝ) = (q.num.natAbs : ℝ) := by exact_mod_cast hnum
+    rw [Rat.cast_def, hn]
   have h1 : (N : ℝ) ^ (q : ℝ) = (q.den : ℝ) / (q.num.natAbs : ℝ) := by
     rw [eq_one_div_of_mul_eq_one_right h, hqab, one_div_div]
   have hqb : (q : ℝ) * (q.den : ℝ) = (q.num.natAbs : ℝ) := by
@@ -188,8 +193,7 @@ theorem lambert_logNat (hext : TowerExtensionGoal) (hdesc : LambertDescentGoal) 
       exact_mod_cast hw
     have hcancel : Real.log N * ((q : ℝ) * Real.exp ((q : ℝ) * Real.log N)) =
         Real.log N * 1 := by
-      rw [mul_one, ← hw']
-      ring
+      linear_combination hw'
     have hq1 : (q : ℝ) * Real.exp ((q : ℝ) * Real.log N) = 1 :=
       mul_left_cancel₀ hlogpos.ne' hcancel
     have hrp : (q : ℝ) * (N : ℝ) ^ (q : ℝ) = 1 := by
