@@ -81,7 +81,7 @@ theorem class_coefficients_iff {n r : ℕ} (cls : Fin n → Fin r)
         rw [map_sum]
         apply Finset.sum_congr rfl
         intro j _
-        simp [ht j, hcz j, smul_add, smul_smul]
+        simp [ht j, hc j, smul_add, smul_smul]
       _ = ∑ a : Fin r, B a • Lsub.mkQ (s a) := by
         rw [sum_by_class cls]
         apply Finset.sum_congr rfl
