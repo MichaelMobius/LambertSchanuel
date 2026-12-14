@@ -1,0 +1,5 @@
+import LambertSchanuel.NormLemma31
+
+#print axioms LambertSchanuel.transcendental_of_polynomial_aeval
+#print axioms LambertSchanuel.transcendental_affine_coordinate
+#print axioms LambertSchanuel.simple_extension_norm_of_polynomial_value

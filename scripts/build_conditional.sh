@@ -73,5 +73,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.RemainingElementary RemainingElementaryAudit.lean remaining-elementary || status=1
   audit_module LambertSchanuel.LinCurves LinCurvesAudit.lean lin-curves || status=1
   audit_module LambertSchanuel.Prop23 Prop23Audit.lean prop-23 || status=1
+  audit_module LambertSchanuel.NormLemma31 NormLemma31Audit.lean norm-lemma-31 || status=1
   exit "$status"
 fi
