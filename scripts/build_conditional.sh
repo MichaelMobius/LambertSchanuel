@@ -77,5 +77,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.LindemannBridge LindemannAudit.lean lindemann || status=1
   audit_module LambertSchanuel.Remaining RemainingAudit.lean remaining || status=1
   audit_module LambertSchanuel.ResultantGcd ResultantGcdAudit.lean resultant-gcd || status=1
+  audit_module LambertSchanuel.InfiniteFibres InfiniteFibresAudit.lean infinite-fibres || status=1
   exit "$status"
 fi

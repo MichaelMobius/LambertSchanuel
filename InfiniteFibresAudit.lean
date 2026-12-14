@@ -1,0 +1,6 @@
+import LambertSchanuel.InfiniteFibres
+
+#print axioms LambertSchanuel.finite_critical_values
+#print axioms LambertSchanuel.two_distinct_preimages
+#print axioms LambertSchanuel.infinite_pairs_of_infinite_good_values
+#print axioms LambertSchanuel.infinite_collisions_of_reduced_solutions
