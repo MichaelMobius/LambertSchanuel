@@ -63,6 +63,10 @@ case "${1:-}" in
     audit=BridgeAudit.lean ;;
   *) echo "Unknown integration mode: $1" >&2; exit 2 ;;
 esac
+# Fail quickly on our local proof before starting the expensive upstream build.
+if [[ "$target" == LambertSchanuel.StrongFieldBridge || "$target" == LambertSchanuel.DifferentialBridge ]]; then
+  lake build +LambertSchanuel.RelativeUpper 2>&1 | tee "$ROOT/logs/integrated-local-preflight.log"
+fi
 lake build +"$target" 2>&1 | tee "$ROOT/logs/integrated-build.log"
 lake env lean "$audit" 2>&1 | tee "$ROOT/logs/integrated-axioms.log"
 python3 "$ROOT/scripts/check_axioms.py" "$audit" "$ROOT/logs/integrated-axioms.log"

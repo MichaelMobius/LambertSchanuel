@@ -54,7 +54,11 @@ theorem exp_generators_algebraic {n : ℕ} (b : Fin n → ℂ)
   · exact isAlgebraic_algebraMap (R := ↥K) (A := ℂ) ⟨b j, hb j⟩
   · have hle : IntermediateField.adjoin L {b j} ≤ K := by
       apply IntermediateField.adjoin_le_iff.mpr
-      simpa only [Set.singleton_subset_iff] using hb j
+      intro y hy
+      have hy' : y = b j := Set.mem_singleton_iff.mp hy
+      subst y
+      change b j ∈ K
+      exact hb j
     exact IsAlgebraic.tower_top_of_subalgebra_le
       (show (IntermediateField.adjoin L {b j}).toSubalgebra ≤ K.toSubalgebra from hle)
       (he j)

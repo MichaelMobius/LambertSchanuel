@@ -5,6 +5,8 @@ name: Lean CI - pinned OpenAI bridge
     paths:
       - '.github/workflows/lean-openai.yml'
       - 'integration/**'
+      - 'LambertSchanuel/RelativeUpper.lean'
+      - 'LambertSchanuel/RelativeRank.lean'
       - 'scripts/build_integrated.sh'
       - 'lean-toolchain'
   workflow_dispatch:
