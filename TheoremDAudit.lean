@@ -1,0 +1,9 @@
+import LambertSchanuel.TheoremD
+
+#print axioms LambertSchanuel.hermiteLindemann_of_schanuel
+#print axioms LambertSchanuel.resultant_eq_zero_of_common_root
+#print axioms LambertSchanuel.evalVY_Hres_eq_zero
+#print axioms LambertSchanuel.eval_resY_eq_zero
+#print axioms LambertSchanuel.transcendental_of_collision
+#print axioms LambertSchanuel.no_collision_of_resultant_ne_zero
+#print axioms LambertSchanuel.no_collision_of_schanuel
