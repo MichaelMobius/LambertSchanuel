@@ -58,5 +58,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.Corollaries CorollariesAudit.lean corollaries || status=1
   audit_module LambertSchanuel.PairwiseNormConsequences PairwiseNormConsequencesAudit.lean pairwise-norm || status=1
   audit_module LambertSchanuel.GenericTransport GenericTransportAudit.lean generic-transport || status=1
+  audit_module LambertSchanuel.NormAssembly NormAssemblyAudit.lean norm-assembly || status=1
   exit "$status"
 fi
