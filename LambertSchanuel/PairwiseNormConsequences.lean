@@ -14,10 +14,9 @@ theorem exponentRootPolynomial_natDegree (P Q : Polynomial ℂ) :
   unfold exponentRootPolynomial
   have he : P.roots.map (fun x => X - C (Q.eval x)) =
       (P.roots.map (fun x => Q.eval x)).map (fun x => X - C x) := by
-    rw [Multiset.map_map]
-    rfl
+    rw [Multiset.map_map] <;> rfl
   rw [he, Polynomial.natDegree_multiset_prod_X_sub_C_eq_card,
-    Multiset.card_map, Polynomial.card_roots_eq_natDegree]
+    Multiset.card_map, IsAlgClosed.card_roots_eq_natDegree]
 
 /-- Every zero of the resultant root polynomial is the image of a root of P. -/
 theorem exponentRootPolynomial_eval_zero_iff (P Q : Polynomial ℂ) (x : ℂ) :
@@ -25,7 +24,7 @@ theorem exponentRootPolynomial_eval_zero_iff (P Q : Polynomial ℂ) (x : ℂ) :
       ∃ ρ ∈ P.roots, x = Q.eval ρ := by
   classical
   rw [eval_exponentRootPolynomial, Multiset.prod_eq_zero_iff]
-  simp [Multiset.mem_map, sub_eq_zero]
+  simp [Multiset.mem_map, sub_eq_zero, eq_comm]
 
 /-- A nonzero affine change preserves polynomial degree. -/
 theorem affine_comp_natDegree {K : Type*} [Field K] (p : Polynomial K)
