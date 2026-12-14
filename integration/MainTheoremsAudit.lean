@@ -1,0 +1,6 @@
+import LambertSchanuel.MainTheoremsBridge
+
+#print axioms LambertSchanuel.integrated_strongField
+#print axioms LambertSchanuel.integrated_classification
+#print axioms LambertSchanuel.integrated_algebraicRelations
+#print axioms LambertSchanuel.integrated_pi_add_e

@@ -1,0 +1,4 @@
+import LambertSchanuel.PiE
+
+#print axioms LambertSchanuel.pi_add_e_complex_transcendental
+#print axioms LambertSchanuel.pi_add_e_transcendental

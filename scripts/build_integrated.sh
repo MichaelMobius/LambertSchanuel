@@ -52,6 +52,9 @@ case "${1:-}" in
   --schanuel-only)
     target=LambertSchanuel.SchanuelBridge
     audit=SchanuelAudit.lean ;;
+  --main-theorems)
+    target=LambertSchanuel.MainTheoremsBridge
+    audit=MainTheoremsAudit.lean ;;
   --differentials-only)
     target=LambertSchanuel.DifferentialBridge
     audit=DifferentialAudit.lean ;;

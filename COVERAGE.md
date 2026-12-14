@@ -1,32 +1,34 @@
-# Correspondence with arxiv_main.tex (included under legacy/article.tex)
+# Statement coverage — 2026-12-14
 
-Status of this distribution: source migration and proof candidates; no new Lean
-compilation was possible in the authoring environment. A `def ... : Prop` is only
-a specification and never establishes the corresponding proposition.
+Scope: Lean statements in the repository. This is a mapping of formal targets, not a completed adversarial comparison with the original manuscript. A declaration taking `hSC : SchanuelConjecture` proves an implication, not Schanuel's conjecture.
 
-| Paper | Formal artifact | Current status |
+Evidence: [main 195-entry audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49371982315); [conditional main theorem branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49382129651). Integrated sources at `129da469`; combined audit pending at this snapshot.
+
+| Paper | Formal declaration | Scope |
 |---|---|---|
-| SC | Schanuel.lean | exact upstream type; bridge proof term in integration/SchanuelBridge.lean, uncompiled |
-| Lemma 2.1 | Towers.lean: TowerExistenceGoal, TowerExtensionGoal | specifications; proof pending |
-| Prop. 2.2 | Towers.lean: TowerRankGoal | rank/span specifications, exact step-wise growth proof pending |
-| Thm 1.1 (B) | Targets.lean: StrongFieldGoal | full inequality and equality specifications; proof pending; alternative mathematical derivation route in DERIVATION_ROUTE.md |
-| Lemma 2.4 | Towers.lean: RelativeDescentGoal | specification; proof pending |
-| Thm 1.2 F(i) | Targets.lean: EqFamily.PairwiseGoal | includes roots, algebraic shift, rational slope, algebraic nonzero coefficient ratio; proof pending |
-| F(ii) | EqFamily.lean, Targets.lean: EqFamily.RankGoal | equivalence proof candidates; exhaustive representatives; exact rank and algebraic independence specifications; norm/UFD proof pending |
-| F(iii) | Targets.lean: EqFamily.AllLinearGoal; ProofSteps.lean | full specification; coefficient grouping and equivalence lemma candidates from independent representatives; algebraic-shift and final sum steps pending |
-| Thm 1.3 (C) | Targets.lean: AlgebraicRelationsGoal; ProofSteps.lean | ideal equality specification; easy inclusion candidate; reverse inclusion and explicit geometric description pending |
-| Thm 1.4 (A) | Targets.lean: AlgebraicDataGoal | no-membership, exact collision and rank specifications; proof pending; full C follows only once C proved |
-| Thm 1.5 (G) | Towers.lean: LambertDescentGoal; Targets.lean: LambertPiGoal | specifications; proofs pending |
-| Thm 1.6 (H) | Targets.lean: LambertLogNatGoal, SelfPowerGoal, JointIndependenceGoal | specifications; original arithmetic proofs retained; analytic and independence bridges pending |
-| Thm 1.7 (D) | legacy/article.tex §6 | not yet encoded |
-| Prop. 1.8 (E) | legacy/article.tex §4 | not yet encoded |
-| Cor. 4.2 (Lambert) | Targets.lean: LambertIndependenceGoal; LambertFromClassification.lean | candidate proof from explicit complete classification hypothesis; not a proof of classification |
+| SC | `SchanuelConjecture` | Native proposition; external bridge not certified here |
+| Lemma 2.1 | `towerExistenceGoal`, `towerExtensionGoal` | Audited |
+| Prop. 2.2 | `towerRankGoal_of_schanuel` | Audited conditional |
+| B | `strongFieldGoal_of_schanuel` | Audited conditional, lower bound and equality |
+| Lemma 2.4 | `relativeDescentGoal_of_schanuel` | Audited conditional |
+| F(i) | `EqFamily.pairwiseGoal` | Audited; slope, algebraic shift, roots and algebraic nonzero ratio |
+| F(ii) | `EqFamily.representatives_independent`, `rankGoal_of_representatives_independent` | Audited, conditional on B / representative independence respectively |
+| F(iii) | `classificationGoal_of_schanuel` | Audited conditional, all three conjuncts assembled |
+| C | `algebraicRelationsGoal_of_schanuel` | Audited conditional ideal equality; explicit geometric component description still to compare/formalize |
+| A | `algebraicDataGoal_of_schanuel` | Audited conditional no-membership, collisions and rank |
+| G | `lambertDescentGoal_of_schanuel`, `lambert_pi_of_schanuel` | Audited conditional |
+| H | `lambert_logNat_of_schanuel`, `self_power_of_schanuel`, `jointIndependenceGoal_of_schanuel` | Audited conditional |
+| D | `no_collision_of_schanuel` | Audited sufficient resultant obstruction under explicit hypotheses |
+| E | `exists_poly_generator_PQ`, `propositionE_poly`, `natDegree_generator_coprime` | Generator and fibre results audited; infinitude of collision pairs for degree >1 not certified |
+| Cor. 4.1 | `corollary41` | Audited with SC and classification hypotheses; classification now available from SC |
+| Cor. 4.2 | `lambertIndependenceGoal_of_schanuel` | Audited conditional |
+| Additional consequences | `marker_independence`, `trdeg_eq_card_generator_values`, `independence_coprime` | Audited with SC and classification |
+| π+e | `pi_add_e_transcendental` | New conditional proof candidate; audit pending |
+| External composition | `integrated_classification`, `integrated_pi_add_e` | New bridge candidates; upstream closure and composition not certified |
 
-## Proof obligations still open
+## Remaining obligations
 
-- Establish reduced tower existence and extension, rank at each stage, exhaustiveness of rational spans, and the relative rank bound (or implement the discrepancy route for the integrated version).
-- Formalize the norm identity, field-degree and resultant calculations, factor valuations, and classification of shifts for Theorem F. In F(i), D is a positive integer and the integer exponent m is constrained by m=Dv; no complex branch of a rational power is used.
-- Prove existence of an exhaustive representative system for each finite family and the algebraic independence of its exponents. The system contains coverage, distinctness and a section.
-- Prove all of F(iii), then both inclusions of the relation ideal in C and the explicit curve/component description. The initial candidate proof covers the elementary ideal inclusion only.
-- Derive A, G, H and mixed Lambert/self-power independence from the established results. Complete D/E and the corollaries, and compare the entire final statement set with the paper.
-- Compile without placeholders or extra axioms; audit every final theorem, not just the bridge or the helper lemmas. Successful helper audits are not certification of the article.
+- Joint audit after branch integration; reconcile actual theorem statements and manuscript hypotheses, including D/E degeneracies and C geometric scope.
+- Formalize the infinitude assertion of E under the paper's exact assumptions.
+- Verify the pinned external bridge and full dependency closure independently before any unconditional claim.
+- The alternative norm-based F proof is not assembled into a second complete proof. The specialization proof already supplies the conditional F target.
