@@ -1,0 +1,8 @@
+import LambertSchanuel.ExpPolynomialObstruction
+
+#print axioms LambertSchanuel.polynomial_log_derivative_obstruction
+#print axioms LambertSchanuel.hasDerivAt_poly_exp
+#print axioms LambertSchanuel.no_rational_polynomial_exponential
+#print axioms LambertSchanuel.no_single_exp_factorization
+#print axioms LambertSchanuel.infinite_exp_poly_solutions_of_factorization
+#print axioms LambertSchanuel.infinite_E_collisions_of_factorization
