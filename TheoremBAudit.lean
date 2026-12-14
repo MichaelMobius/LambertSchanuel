@@ -1,0 +1,7 @@
+import LambertSchanuel.TheoremB
+
+#print axioms LambertSchanuel.isAlgebraic_finite_support
+#print axioms LambertSchanuel.isAlgebraic_adjoin_L_union
+#print axioms LambertSchanuel.le_trdeg_expField
+#print axioms LambertSchanuel.exists_basis_mod_L
+#print axioms LambertSchanuel.strongFieldGoal_of_schanuel
