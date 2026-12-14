@@ -28,7 +28,7 @@ jobs:
       - name: Build theorems G and H (reductions and finite towers)
         run: |
           set -o pipefail
-          lake build +LambertSchanuel.DescentApplications +LambertSchanuel.DescentSC +LambertSchanuel.TheoremA +LambertSchanuel.TheoremD +LambertSchanuel.RelativeDescent +LambertSchanuel.TowerRank +LambertSchanuel.TowerExistence +LambertSchanuel.PolyGenerator +LambertSchanuel.TheoremE +LambertSchanuel.TheoremAFull +LambertSchanuel.JointIndependence 2>&1 | tee build.log
+          lake build +LambertSchanuel.DescentApplications +LambertSchanuel.DescentSC +LambertSchanuel.TheoremA +LambertSchanuel.TheoremD +LambertSchanuel.RelativeDescent +LambertSchanuel.TowerRank +LambertSchanuel.TowerExistence +LambertSchanuel.PolyGenerator +LambertSchanuel.TheoremE +LambertSchanuel.TheoremAFull +LambertSchanuel.JointIndependence +LambertSchanuel.Corollaries 2>&1 | tee build.log
       - name: Axiom audit
         run: |
           set -o pipefail
@@ -52,3 +52,5 @@ jobs:
           python3 scripts/check_axioms.py TheoremAFullAudit.lean theoremA-full-axioms.log
           lake env lean JointIndependenceAudit.lean 2>&1 | tee joint-axioms.log
           python3 scripts/check_axioms.py JointIndependenceAudit.lean joint-axioms.log
+          lake env lean CorollariesAudit.lean 2>&1 | tee corollaries-axioms.log
+          python3 scripts/check_axioms.py CorollariesAudit.lean corollaries-axioms.log
