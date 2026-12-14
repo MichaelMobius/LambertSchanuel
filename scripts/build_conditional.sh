@@ -20,4 +20,7 @@ if [[ ${1:-} == --proof-steps ]]; then
   lake build +LambertSchanuel.LambertFromClassification 2>&1 | tee logs/proof-steps-build.log
   lake env lean ProofStepsAudit.lean 2>&1 | tee logs/proof-steps-axioms.log
   python3 scripts/check_axioms.py ProofStepsAudit.lean logs/proof-steps-axioms.log
+  lake build +LambertSchanuel.RelativeDerivations 2>&1 | tee logs/relative-derivations-build.log
+  lake env lean DerivationsAudit.lean 2>&1 | tee logs/relative-derivations-axioms.log
+  python3 scripts/check_axioms.py DerivationsAudit.lean logs/relative-derivations-axioms.log
 fi

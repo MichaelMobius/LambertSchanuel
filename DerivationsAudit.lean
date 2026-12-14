@@ -1,0 +1,8 @@
+import LambertSchanuel.RelativeDerivations
+
+#print axioms LambertSchanuel.derivationConstants
+#print axioms LambertSchanuel.derivationOver
+#print axioms LambertSchanuel.derivation_zero_of_algebraic
+#print axioms LambertSchanuel.derivation_zero_on_L
+#print axioms LambertSchanuel.exists_relative_discrepancy
+#print axioms LambertSchanuel.exists_relative_derivation
