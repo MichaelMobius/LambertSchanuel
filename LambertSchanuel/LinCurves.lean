@@ -25,10 +25,12 @@ theorem linSpec_eq_map (f : MvPolynomial (Fin 2) k) (a : ℂ) :
       (MvPolynomial.finSuccEquiv k 1).toRingEquiv.toRingHom =
       MvPolynomial.eval₂Hom ((C : ℂ →+* ℂ[X]).comp (algebraMap k ℂ))
         (fun i : Fin 2 => if i = 0 then X else C a) := by
-    ext i
+    ext i : 2
     · simp [φ, MvPolynomial.finSuccEquiv_apply]
-    · fin_cases i <;> simp [φ, MvPolynomial.finSuccEquiv_X_zero,
-        MvPolynomial.finSuccEquiv_X_succ, MvPolynomial.finSuccEquiv_apply]
+    · fin_cases i
+      · simp [φ, MvPolynomial.finSuccEquiv_X_zero]
+      · rw [show (1 : Fin 2) = (0 : Fin 1).succ from rfl]
+        simp [φ, MvPolynomial.finSuccEquiv_X_succ]
   exact (RingHom.congr_fun he f).symm
 
 /-- An irreducible curve of positive degree in the free coordinate
@@ -53,7 +55,7 @@ theorem linSpec_ne_zero (f : MvPolynomial (Fin 2) k)
     have hc := congrArg (fun p : Polynomial ℂ => p.coeff i) hm
     simpa [Polynomial.coeff_map, φ] using hc
   have hnonzero : u q.leadingCoeff ≠ 0 := by
-    exact map_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hq.ne_zero)
+    exact (_root_.map_ne_zero u).mpr (Polynomial.leadingCoeff_ne_zero.mpr hq.ne_zero)
   have halg : IsAlgebraic k a := ⟨u q.leadingCoeff, hnonzero, by
     rw [Polynomial.aeval_def]
     exact hcoeff q.natDegree⟩
@@ -72,7 +74,7 @@ theorem linSpec_ne_zero (f : MvPolynomial (Fin 2) k)
     have hr : IsRoot (u (q.coeff i)) a' := by
       change (u (q.coeff i)).eval a' = 0
       apply (algebraMap k ℂ).injective
-      rw [map_zero, Polynomial.hom_eval]
+      rw [map_zero, ← Polynomial.eval₂_at_apply]
       exact hcoeff i
     obtain ⟨g, hg⟩ := Polynomial.dvd_iff_isRoot.mpr hr
     refine ⟨u.symm g, ?_⟩

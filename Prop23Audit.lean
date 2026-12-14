@@ -1,0 +1,6 @@
+import LambertSchanuel.Prop23
+
+#print axioms LambertSchanuel.isAlgebraic_adjoin_union
+#print axioms LambertSchanuel.le_trdeg_expFieldOver
+#print axioms LambertSchanuel.exists_basis_mod
+#print axioms LambertSchanuel.towerRelativeRankGoal_of_schanuel

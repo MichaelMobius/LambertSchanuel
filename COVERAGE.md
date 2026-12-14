@@ -32,6 +32,10 @@ Evidence: [main 195-entry audit](https://github.com/MichaelMobius/LambertSchanue
 
 The eight additional declarations in `Fidelity.lean` passed the [Claude branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49390724953) and are now included in the main CI. These state the exact cardinality of normalized exponents, the combined consequences of A, and the corollaries with SC as their only mathematical hypothesis. See `AUDIT_TARGETS.md` for the statement comparison, including its historical v5 notes. The joint audit of this integration is pending.
 
+## Additional v6 coverage
+
+The exact tower step dichotomy and degenerate collisions in `RemainingElementary.lean` passed the [250-entry main audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49393417333). `Prop23.lean` now provides Proposition 2.3(a), `towerRelativeRankGoal_of_schanuel`, for finite reduced towers, with four declarations certified in [Claude's audit2 branch](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49400380373). The combined audit is pending. `LinCurves.lean` is a candidate for general Corollary 2.5; its initial audit failed and corrections are pending verification.
+
 ## Remaining obligations
 
 - Joint audit after branch integration passed; reconcile actual theorem statements and manuscript hypotheses, including D/E degeneracies and C geometric scope.
