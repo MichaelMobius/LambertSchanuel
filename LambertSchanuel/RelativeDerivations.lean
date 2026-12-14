@@ -101,7 +101,7 @@ classes modulo L, extending the functional from their span. -/
 theorem exists_relative_discrepancy {ι : Type*} (t : ι → ℂ)
     (ht : LinearIndependent ℚ (Lsub.mkQ ∘ t)) (v : ι → ℂ) :
     ∃ f : ℂ →ₗ[ℚ] ℂ, (∀ x ∈ L, f x = 0) ∧ ∀ i, f (t i) = v i := by
-  obtain ⟨g, hg⟩ := ((Basis.span ht).constr ℚ v).exists_extend
+  obtain ⟨g, hg⟩ := ((Module.Basis.span ht).constr ℚ v).exists_extend
   refine ⟨g.comp Lsub.mkQ, ?_, ?_⟩
   · intro x hx
     have hz : Lsub.mkQ x = 0 := by
@@ -110,9 +110,9 @@ theorem exists_relative_discrepancy {ι : Type*} (t : ι → ℂ)
     change g (Lsub.mkQ x) = 0
     rw [hz, map_zero]
   · intro i
-    have e := (DFunLike.congr_fun hg (Basis.span ht i)).trans
-      ((Basis.span ht).constr_basis ℚ v i)
-    rw [Basis.span_apply] at e
+    have e := (DFunLike.congr_fun hg (Module.Basis.span ht i)).trans
+      ((Module.Basis.span ht).constr_basis ℚ v i)
+    rw [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coe_span_apply] at e
     exact e
 
 /-- External theorem type, realized by the pinned OpenAI discrepancy bridge. -/
