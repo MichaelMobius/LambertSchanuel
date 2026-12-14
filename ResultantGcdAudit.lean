@@ -1,0 +1,4 @@
+import LambertSchanuel.ResultantGcd
+
+#print axioms LambertSchanuel.resultant_ne_zero_of_isRelPrime
+#print axioms LambertSchanuel.theoremD_gcd
