@@ -1,0 +1,5 @@
+import LambertSchanuel.ClassificationLinear
+
+#print axioms LambertSchanuel.EqFamily.exists_class_shifts
+#print axioms LambertSchanuel.EqFamily.normalized_representatives_independent
+#print axioms LambertSchanuel.EqFamily.allLinear_of_representatives_independent

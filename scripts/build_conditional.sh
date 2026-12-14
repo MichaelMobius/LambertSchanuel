@@ -36,5 +36,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   if [[ -f DescentAudit.lean ]]; then
     audit_module LambertSchanuel.DescentApplications DescentAudit.lean descent || status=1
   fi
+  audit_module LambertSchanuel.ClassificationLinear ClassificationLinearAudit.lean classification-linear || status=1
   exit "$status"
 fi
