@@ -1,0 +1,6 @@
+import LambertSchanuel.GlobalRelationReduction
+
+#print axioms LambertSchanuel.two_factors_mem_of_prod_mem
+#print axioms LambertSchanuel.nonalg_affine_of_transcendental
+#print axioms LambertSchanuel.EqFamily.algebraic_shift_of_global_resultant_relation
+#print axioms LambertSchanuel.EqFamily.no_global_resultant_relation_of_nonalg_shift
