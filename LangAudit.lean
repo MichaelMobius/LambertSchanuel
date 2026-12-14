@@ -1,0 +1,5 @@
+import LambertSchanuel.LangGlue
+
+#print axioms LambertSchanuel.specialization_core
+#print axioms LambertSchanuel.algebraic_over_k_mem
+#print axioms LambertSchanuel.mem_adjoin_k_of_algebraic
