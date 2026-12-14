@@ -1,0 +1,6 @@
+import LambertSchanuel.ClassificationIndependence
+
+#print axioms LambertSchanuel.algebraicIndependent_of_equal_card
+#print axioms LambertSchanuel.exists_relative_algIndep
+#print axioms LambertSchanuel.exponent_independent_of_strongField
+#print axioms LambertSchanuel.EqFamily.selected_exponents_independent
