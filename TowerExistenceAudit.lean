@@ -1,0 +1,9 @@
+import LambertSchanuel.TowerExistence
+
+#print axioms LambertSchanuel.stageField_isExpLogClosed
+#print axioms LambertSchanuel.countable_L
+#print axioms LambertSchanuel.exists_algebraic_not_mem_span
+#print axioms LambertSchanuel.towerField_le_L
+#print axioms LambertSchanuel.exists_strict_extension
+#print axioms LambertSchanuel.towerExtensionGoal
+#print axioms LambertSchanuel.towerExistenceGoal
