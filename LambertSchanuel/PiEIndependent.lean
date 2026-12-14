@@ -16,9 +16,10 @@ theorem pi_add_e_of_independence
     apply IntermediateField.transcendental_adjoin_iff.mpr
     exact hb.transcendental_adjoin (by simp)
   have he : Transcendental K (Real.exp 1) := by
-    simpa [K, b, Set.image_singleton] using ht
+    rw [Set.image_singleton] at ht
+    exact ht
   intro hs
-  have hsK : IsAlgebraic K (Real.pi + Real.exp 1) := hs.tower_top
+  have hsK : IsAlgebraic K (Real.pi + Real.exp 1) := hs.extendScalars (algebraMap ℚ K).injective
   have hpK : IsAlgebraic K Real.pi :=
     isAlgebraic_algebraMap (R := ↥K) (A := ℝ)
       ⟨Real.pi, IntermediateField.mem_adjoin_simple_self ℚ _⟩

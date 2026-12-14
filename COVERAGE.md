@@ -28,6 +28,10 @@ Evidence: [main 195-entry audit](https://github.com/MichaelMobius/LambertSchanue
 | Direct external composition | `integrated_pi_add_e_direct` | Pinned EulerPi theorem; integrated audit pending |
 | External composition | `integrated_classification`, `integrated_pi_add_e` | New bridge candidates; upstream closure and composition not certified |
 
+## Fidelity audit
+
+The eight additional declarations in `Fidelity.lean` passed the [Claude branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49390724953) and are now included in the main CI. These state the exact cardinality of normalized exponents, the combined consequences of A, and the corollaries with SC as their only mathematical hypothesis. See `AUDIT_TARGETS.md` for the statement comparison, including its historical v5 notes. The joint audit of this integration is pending.
+
 ## Remaining obligations
 
 - Joint audit after branch integration passed; reconcile actual theorem statements and manuscript hypotheses, including D/E degeneracies and C geometric scope.

@@ -23,7 +23,7 @@ theorem pi_add_e_complex_transcendental (hSC : SchanuelConjecture) :
   let K := IntermediateField.adjoin ℚ ({(Real.pi : ℂ)} : Set ℂ)
   have hπK : IsIntegral K (Real.pi : ℂ) :=
     isIntegral_algebraMap (x := (⟨_, IntermediateField.mem_adjoin_simple_self ℚ _⟩ : K))
-  have hs : IsAlgebraic K ((Real.pi : ℂ) + Complex.exp 1) := hsum.tower_top
+  have hs : IsAlgebraic K ((Real.pi : ℂ) + Complex.exp 1) := hsum.extendScalars (algebraMap ℚ K).injective
   have he : IsAlgebraic K (Complex.exp 1) := by
     have hh := hs.sub hπK.isAlgebraic
     convert hh using 1 <;> ring
