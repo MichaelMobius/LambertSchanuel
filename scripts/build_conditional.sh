@@ -51,5 +51,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.TowerExistence TowerExistenceAudit.lean tower-existence || status=1
   audit_module LambertSchanuel.ClassificationRank ClassificationRankAudit.lean classification-rank || status=1
   audit_module LambertSchanuel.ClassificationIndependence ClassificationIndependenceAudit.lean classification-independence || status=1
+  audit_module LambertSchanuel.TheoremE TheoremEAudit.lean theorem-E || status=1
   exit "$status"
 fi
