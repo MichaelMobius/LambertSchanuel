@@ -1,0 +1,5 @@
+import LambertSchanuel.TheoremAFull
+
+#print axioms LambertSchanuel.t_eq_delta_mul_s
+#print axioms LambertSchanuel.approx_iff_s_eq
+#print axioms LambertSchanuel.algebraicDataGoal_of_schanuel_of_classification

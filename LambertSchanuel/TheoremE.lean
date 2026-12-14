@@ -1,5 +1,6 @@
 import LambertSchanuel.TheoremD
 import Mathlib.FieldTheory.RatFunc.Luroth
+import LambertSchanuel.PolyGenerator
 
 /-! # Proposition E, algebraic part (unconditional)
 
@@ -16,9 +17,10 @@ Evaluation at a transcendental `z` is an injective field map `ev_z : k(X) → �
 on `P, Q`" and "agreeing on `r`" both mean "agreeing on `E`". If `gcd(deg P, deg Q) = 1`,
 then `E = k(X)` and distinct transcendental solutions never collide.
 
-The paper's generator `g` is a polynomial (a Möbius normalization of `r`); this file uses
-Mathlib's rational generator, which has the same collision fibres. The "infinitely many
-pairs" statement needs Hadamard–Borel and is not formalized. -/
+The paper's generator `g` is a polynomial: `PolyGenerator.lean` proves that `k(P, Q) = k(g)`
+for some `g ∈ k[X]` with `deg g = [k(X) : k(P, Q)]`, and `propositionE_poly` states the
+criterion as `s(z) = s(z') ↔ g(z) = g(z')`, exactly as in the paper. The "infinitely many
+pairs when `deg g ≥ 2`" statement needs Hadamard–Borel and is not formalized. -/
 namespace LambertSchanuel
 
 open Polynomial RatFunc
@@ -64,24 +66,24 @@ noncomputable def fieldPQ (P Q : Polynomial k) : IntermediateField k (RatFunc k)
 noncomputable def lurothGen (P Q : Polynomial k) : RatFunc k :=
   RatFunc.Luroth.generator (fieldPQ P Q)
 
-/-- **Collision criterion (algebraic form).** For `z, z'` transcendental over `k`,
-`(P, Q)` takes the same value at `z` and `z'` iff the Lüroth generator does. -/
-theorem fibre_iff_generator (P Q : Polynomial k) {z z' : ℂ} (hz : Transcendental k z)
-    (hz' : Transcendental k z') :
+/-- Collision criterion for any generator `r` of `k(P, Q)`. -/
+theorem fibre_iff_of_generator (P Q : Polynomial k) {r : RatFunc k}
+    (hgen : fieldPQ P Q = IntermediateField.adjoin k {r}) {z z' : ℂ}
+    (hz : Transcendental k z) (hz' : Transcendental k z') :
     (Polynomial.aeval z P = Polynomial.aeval z' P ∧ Polynomial.aeval z Q = Polynomial.aeval z' Q)
-      ↔ evT z hz (lurothGen P Q) = evT z' hz' (lurothGen P Q) := by
+      ↔ evT z hz r = evT z' hz' r := by
   constructor
   · rintro ⟨hP, hQ⟩
-    refine agree_of_mem_adjoin ?_ (RatFunc.Luroth.generator_mem (E := fieldPQ P Q))
+    have hrm : r ∈ fieldPQ P Q := by
+      rw [hgen]; exact IntermediateField.mem_adjoin_simple_self k r
+    refine agree_of_mem_adjoin ?_ hrm
     rintro s (rfl | rfl)
     · rw [evT_algebraMap, evT_algebraMap, hP]
     · rw [evT_algebraMap, evT_algebraMap, hQ]
   · intro h
-    have hE : fieldPQ P Q = IntermediateField.adjoin k {lurothGen P Q} :=
-      RatFunc.Luroth.eq_adjoin_generator
     have hagree : ∀ x ∈ fieldPQ P Q, evT z hz x = evT z' hz' x := by
       intro x hx
-      rw [hE] at hx
+      rw [hgen] at hx
       exact agree_of_mem_adjoin (fun s hs => by rw [Set.mem_singleton_iff.mp hs]; exact h) hx
     have hPm : algebraMap (Polynomial k) (RatFunc k) P ∈ fieldPQ P Q :=
       IntermediateField.subset_adjoin k _ (Set.mem_insert _ _)
@@ -91,6 +93,14 @@ theorem fibre_iff_generator (P Q : Polynomial k) {z z' : ℂ} (hz : Transcendent
     have h2 := hagree _ hQm
     rw [evT_algebraMap, evT_algebraMap] at h1 h2
     exact ⟨h1, h2⟩
+
+/-- **Collision criterion (algebraic form).** For `z, z'` transcendental over `k`,
+`(P, Q)` takes the same value at `z` and `z'` iff the Lüroth generator does. -/
+theorem fibre_iff_generator (P Q : Polynomial k) {z z' : ℂ} (hz : Transcendental k z)
+    (hz' : Transcendental k z') :
+    (Polynomial.aeval z P = Polynomial.aeval z' P ∧ Polynomial.aeval z Q = Polynomial.aeval z' Q)
+      ↔ evT z hz (lurothGen P Q) = evT z' hz' (lurothGen P Q) :=
+  fibre_iff_of_generator P Q RatFunc.Luroth.eq_adjoin_generator hz hz'
 
 theorem aeval_eq_eval_map (p : Polynomial k) (z : ℂ) :
     Polynomial.aeval z p = (p.map (algebraMap k ℂ)).eval z := by
@@ -183,5 +193,43 @@ theorem no_self_collision_coprime (P Q : Polynomial k) (hP : 0 < P.natDegree)
     (transcendental_k_of_not_isAlgebraic hz')).mpr h
   exact eq_of_fibre_coprime hcop (transcendental_k_of_not_isAlgebraic hz)
     (transcendental_k_of_not_isAlgebraic hz') h'.1 h'.2
+
+/-! ### The polynomial generator `g` of the paper -/
+
+/-- `k(P, Q) = k(g)` for a polynomial `g` with `deg g = [k(X) : k(P, Q)]`. -/
+theorem exists_poly_generator_PQ (P Q : Polynomial k) (hP : 0 < P.natDegree) :
+    ∃ g : Polynomial k,
+      fieldPQ P Q = IntermediateField.adjoin k {algebraMap (Polynomial k) (RatFunc k) g} ∧
+      g.natDegree = Module.finrank (fieldPQ P Q) (RatFunc k) := by
+  obtain ⟨g, hg⟩ := exists_poly_generator hP
+    (IntermediateField.subset_adjoin k _ (Set.mem_insert _ _) :
+      algebraMap (Polynomial k) (RatFunc k) P ∈ fieldPQ P Q)
+  exact ⟨g, hg, natDegree_eq_finrank_of_generator hg⟩
+
+/-- **Proposition E (algebraic part), as in the paper.** If `k(P, Q) = k(g)` with `g ∈ k[X]`,
+two solutions transcendental over `ℚ` have the same normalized exponent iff `g(z) = g(z')`. -/
+theorem propositionE_poly (P Q : Polynomial k) (hP : 0 < P.natDegree) (hQ : 0 < Q.natDegree)
+    {g : Polynomial k}
+    (hg : fieldPQ P Q = IntermediateField.adjoin k {algebraMap (Polynomial k) (RatFunc k) g})
+    (a : ℂ) {z z' : ℂ} (hz : ¬ IsAlgebraic ℚ z) (hz' : ¬ IsAlgebraic ℚ z')
+    (hsol : (P.map (algebraMap k ℂ)).eval z * Complex.exp ((Q.map (algebraMap k ℂ)).eval z) = a)
+    (hsol' : (P.map (algebraMap k ℂ)).eval z' *
+      Complex.exp ((Q.map (algebraMap k ℂ)).eval z') = a) :
+    (Q.map (algebraMap k ℂ)).eval z / ((P.natDegree : ℂ) / Q.natDegree) =
+        (Q.map (algebraMap k ℂ)).eval z' / ((P.natDegree : ℂ) / Q.natDegree) ↔
+      (g.map (algebraMap k ℂ)).eval z = (g.map (algebraMap k ℂ)).eval z' := by
+  have htz := transcendental_k_of_not_isAlgebraic hz
+  have htz' := transcendental_k_of_not_isAlgebraic hz'
+  rw [propositionE P Q hP hQ a hz hz' hsol hsol', ← fibre_iff_generator P Q htz htz',
+    fibre_iff_of_generator P Q hg htz htz', evT_algebraMap, evT_algebraMap,
+    aeval_eq_eval_map, aeval_eq_eval_map]
+
+/-- With coprime degrees the polynomial generator has degree `1`. -/
+theorem natDegree_generator_coprime {P Q : Polynomial k}
+    (h : Nat.Coprime P.natDegree Q.natDegree) {g : Polynomial k}
+    (hg : fieldPQ P Q = IntermediateField.adjoin k {algebraMap (Polynomial k) (RatFunc k) g}) :
+    g.natDegree = 1 := by
+  rw [natDegree_eq_finrank_of_generator hg, IntermediateField.finrank_eq_one_iff_eq_top]
+  exact fieldPQ_eq_top h
 
 end LambertSchanuel

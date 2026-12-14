@@ -7,3 +7,9 @@ import LambertSchanuel.TheoremE
 #print axioms LambertSchanuel.fieldPQ_eq_top
 #print axioms LambertSchanuel.eq_of_fibre_coprime
 #print axioms LambertSchanuel.no_self_collision_coprime
+#print axioms LambertSchanuel.fibre_iff_of_generator
+#print axioms LambertSchanuel.exists_poly_generator
+#print axioms LambertSchanuel.natDegree_eq_finrank_of_generator
+#print axioms LambertSchanuel.exists_poly_generator_PQ
+#print axioms LambertSchanuel.propositionE_poly
+#print axioms LambertSchanuel.natDegree_generator_coprime

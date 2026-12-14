@@ -1,0 +1,6 @@
+import LambertSchanuel.Corollaries
+
+#print axioms LambertSchanuel.marker_independence
+#print axioms LambertSchanuel.exists_representatives
+#print axioms LambertSchanuel.trdeg_eq_card_generator_values
+#print axioms LambertSchanuel.independence_coprime

@@ -53,5 +53,8 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.ClassificationIndependence ClassificationIndependenceAudit.lean classification-independence || status=1
   audit_module LambertSchanuel.TheoremE TheoremEAudit.lean theorem-E || status=1
   audit_module LambertSchanuel.RootSeparation RootSeparationAudit.lean root-separation || status=1
+  audit_module LambertSchanuel.TheoremAFull TheoremAFullAudit.lean theorem-A-full || status=1
+  audit_module LambertSchanuel.JointIndependence JointIndependenceAudit.lean joint-independence || status=1
+  audit_module LambertSchanuel.Corollaries CorollariesAudit.lean corollaries || status=1
   exit "$status"
 fi
