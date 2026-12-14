@@ -25,11 +25,14 @@ theorem linSpec_eq_map (f : MvPolynomial (Fin 2) k) (a : ℂ) :
       (MvPolynomial.finSuccEquiv k 1).toRingEquiv.toRingHom =
       MvPolynomial.eval₂Hom ((C : ℂ →+* ℂ[X]).comp (algebraMap k ℂ))
         (fun i : Fin 2 => if i = 0 then X else C a) := by
-    ext i : 2
-    · simp [φ, MvPolynomial.finSuccEquiv_apply]
-    · fin_cases i
-      · simp [φ, MvPolynomial.finSuccEquiv_X_zero]
-      · rw [show (1 : Fin 2) = (0 : Fin 1).succ from rfl]
+    apply MvPolynomial.ringHom_ext
+    · intro c
+      simp [φ, MvPolynomial.finSuccEquiv_apply]
+    · intro i
+      rcases Fin.eq_zero_or_eq_succ i with hi | ⟨j, hj⟩
+      · subst i
+        simp [φ, MvPolynomial.finSuccEquiv_X_zero]
+      · subst i
         simp [φ, MvPolynomial.finSuccEquiv_X_succ]
   exact (RingHom.congr_fun he f).symm
 
@@ -55,7 +58,11 @@ theorem linSpec_ne_zero (f : MvPolynomial (Fin 2) k)
     have hc := congrArg (fun p : Polynomial ℂ => p.coeff i) hm
     simpa [Polynomial.coeff_map, φ] using hc
   have hnonzero : u q.leadingCoeff ≠ 0 := by
-    exact (_root_.map_ne_zero u).mpr (Polynomial.leadingCoeff_ne_zero.mpr hq.ne_zero)
+    intro h
+    apply (Polynomial.leadingCoeff_ne_zero.mpr hq.ne_zero)
+    apply u.injective
+    rw [map_zero]
+    exact h
   have halg : IsAlgebraic k a := ⟨u q.leadingCoeff, hnonzero, by
     rw [Polynomial.aeval_def]
     exact hcoeff q.natDegree⟩
