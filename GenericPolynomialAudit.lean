@@ -1,0 +1,5 @@
+import LambertSchanuel.GenericPolynomial
+
+#print axioms LambertSchanuel.polynomial_ratFunc_ne_const
+#print axioms LambertSchanuel.polynomial_ratFunc_finrank
+#print axioms LambertSchanuel.polynomial_ratFunc_irreducible

@@ -37,5 +37,6 @@ if [[ ${1:-} == --proof-steps ]]; then
     audit_module LambertSchanuel.DescentApplications DescentAudit.lean descent || status=1
   fi
   audit_module LambertSchanuel.ClassificationLinear ClassificationLinearAudit.lean classification-linear || status=1
+  audit_module LambertSchanuel.GenericPolynomial GenericPolynomialAudit.lean generic-polynomial || status=1
   exit "$status"
 fi
