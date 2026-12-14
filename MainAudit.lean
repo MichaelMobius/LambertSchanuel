@@ -1,0 +1,26 @@
+import LambertSchanuel.MainTheorems
+
+#print axioms LambertSchanuel.common_monic_factor
+#print axioms LambertSchanuel.pointwise_common_root
+#print axioms LambertSchanuel.weight_balance
+#print axioms LambertSchanuel.EqFamily.pair_pointwise
+#print axioms LambertSchanuel.EqFamily.pairwiseGoal
+#print axioms LambertSchanuel.sign_lemma
+#print axioms LambertSchanuel.EqFamily.same_sign_absurd
+#print axioms LambertSchanuel.EqFamily.representatives_independent
+#print axioms LambertSchanuel.strongFieldGoal_of_schanuel
+#print axioms LambertSchanuel.classificationGoal_of_schanuel
+#print axioms LambertSchanuel.algebraicRelationsGoal_of_schanuel
+#print axioms LambertSchanuel.algebraicDataGoal_of_schanuel
+#print axioms LambertSchanuel.lambertIndependenceGoal_of_schanuel
+#print axioms LambertSchanuel.jointIndependenceGoal_of_schanuel
+#print axioms LambertSchanuel.towerExtensionGoal
+#print axioms LambertSchanuel.towerExistenceGoal
+#print axioms LambertSchanuel.towerRankGoal_of_schanuel
+#print axioms LambertSchanuel.relativeDescentGoal_of_schanuel
+#print axioms LambertSchanuel.lambertDescentGoal_of_schanuel
+#print axioms LambertSchanuel.lambert_pi_of_schanuel
+#print axioms LambertSchanuel.lambert_logNat_of_schanuel
+#print axioms LambertSchanuel.self_power_of_schanuel
+#print axioms LambertSchanuel.no_collision_of_schanuel
+#print axioms LambertSchanuel.propositionE_poly
