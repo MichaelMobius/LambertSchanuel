@@ -1,5 +1,12 @@
 name: Lean CI - pinned OpenAI bridge
 'on':
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lean-openai.yml'
+      - 'integration/**'
+      - 'scripts/build_integrated.sh'
+      - 'lean-toolchain'
   workflow_dispatch:
     inputs:
       include_discrepancy:

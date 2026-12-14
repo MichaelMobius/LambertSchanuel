@@ -1,0 +1,4 @@
+import LambertSchanuel.LambertFromClassification
+
+#print axioms LambertSchanuel.lambertFamily
+#print axioms LambertSchanuel.lambert_from_classification

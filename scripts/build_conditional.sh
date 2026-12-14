@@ -17,10 +17,17 @@ lake build +LambertSchanuel 2>&1 | tee logs/build.log
 lake env lean Audit.lean 2>&1 | tee logs/axioms.log
 python3 scripts/check_axioms.py Audit.lean logs/axioms.log
 if [[ ${1:-} == --proof-steps ]]; then
-  lake build +LambertSchanuel.LambertFromClassification 2>&1 | tee logs/proof-steps-build.log
-  lake env lean ProofStepsAudit.lean 2>&1 | tee logs/proof-steps-axioms.log
-  python3 scripts/check_axioms.py ProofStepsAudit.lean logs/proof-steps-axioms.log
-  lake build +LambertSchanuel.RelativeDerivations 2>&1 | tee logs/relative-derivations-build.log
-  lake env lean DerivationsAudit.lean 2>&1 | tee logs/relative-derivations-axioms.log
-  python3 scripts/check_axioms.py DerivationsAudit.lean logs/relative-derivations-axioms.log
+  # Each candidate module has its own compile and axiom audit, so an error
+  # in one mathematical route cannot suppress the diagnostic for another.
+  status=0
+  audit_module() {
+    local module=$1 audit=$2 stem=$3
+    lake build +"$module" 2>&1 | tee "logs/$stem-build.log" || return 1
+    lake env lean "$audit" 2>&1 | tee "logs/$stem-axioms.log" || return 1
+    python3 scripts/check_axioms.py "$audit" "logs/$stem-axioms.log" || return 1
+  }
+  audit_module LambertSchanuel.ProofSteps ProofStepsAudit.lean proof-steps || status=1
+  audit_module LambertSchanuel.LambertFromClassification LambertAudit.lean lambert || status=1
+  audit_module LambertSchanuel.RelativeDerivations DerivationsAudit.lean relative-derivations || status=1
+  exit "$status"
 fi

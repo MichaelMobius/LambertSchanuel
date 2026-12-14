@@ -14,10 +14,16 @@ noncomputable def lambertFamily {n : ℕ} (w : Fin n → ℂ)
   Q_deg := by intro i; simp
   P_alg := by
     intro j i
-    by_cases h : i = 1 <;> simp [Polynomial.coeff_X, h]
+    rw [Polynomial.coeff_X]
+    split_ifs
+    · exact isAlgebraic_one
+    · exact isAlgebraic_zero
   Q_alg := by
     intro j i
-    by_cases h : i = 1 <;> simp [Polynomial.coeff_X, h]
+    rw [Polynomial.coeff_X]
+    split_ifs
+    · exact isAlgebraic_one
+    · exact isAlgebraic_zero
   a_ne := hne
   eqn := by intro i; simp
 
