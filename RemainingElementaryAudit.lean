@@ -1,0 +1,8 @@
+import LambertSchanuel.RemainingElementary
+
+#print axioms LambertSchanuel.algebraic_mem_towerField_self
+#print axioms LambertSchanuel.tower_step_exactly_one
+#print axioms LambertSchanuel.degenerate_solution_iff
+#print axioms LambertSchanuel.degenerate_solution_finite
+#print axioms LambertSchanuel.degenerate_collision_pairs_finite
+#print axioms LambertSchanuel.degenerate_solution_algebraic
