@@ -81,6 +81,9 @@ theorem EqFamily.image_of_root_algebraic {n : ℕ} (E : EqFamily n)
     mem_algebraicClosure_iff.mpr (E.Q_alg j i)
   have hz : IsAlgebraic k ρ := algebraic_of_polynomial_value_mem k
     (E.P j) hp (E.P_deg j) ρ (by rw [hρ]; exact k.zero_mem)
+  letI : Algebra.IsIntegral ℚ (↥k) := by
+    change Algebra.IsIntegral ℚ (↥(algebraicClosure ℚ ℂ))
+    infer_instance
   have hzint : IsIntegral ℚ ρ := isIntegral_trans ρ hz.isIntegral
   have hzq : IsAlgebraic ℚ ρ := hzint.isAlgebraic
   exact mem_algebraicClosure_iff.mp

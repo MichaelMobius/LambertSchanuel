@@ -61,6 +61,8 @@ theorem allLinear_of_representatives_independent
   have hiff := class_coefficients_iff R.cls E.t (E.s ∘ R.rep) c E.δ q
     hs hcL ht'
   have hiff' : (∑ j, (q j : ℂ) * E.t j) ∈ L ↔ ∀ d, B d = 0 := by
+    change (∑ j, (algebraMap ℚ ℂ) (q j) * E.t j) ∈ Lsub ↔
+      ∀ d, (∑ j ∈ Finset.univ.filter (fun j => R.cls j = d), q j * E.δ j) = 0
     simpa only [Algebra.smul_def] using hiff
   have hsum : (∑ j, (q j : ℂ) * E.t j) =
       (∑ d : Fin r, (B d : ℂ) * E.s (R.rep d)) +
