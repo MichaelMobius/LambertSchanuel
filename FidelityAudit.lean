@@ -1,0 +1,10 @@
+import LambertSchanuel.Fidelity
+
+#print axioms LambertSchanuel.EqFamily.approx_iff_paper
+#print axioms LambertSchanuel.trdeg_eq_card_s_of_schanuel
+#print axioms LambertSchanuel.theoremA_F_and_C_apply
+#print axioms LambertSchanuel.corollary41_of_schanuel
+#print axioms LambertSchanuel.corollary41_e_pi
+#print axioms LambertSchanuel.marker_independence_of_schanuel
+#print axioms LambertSchanuel.trdeg_eq_card_generator_values_of_schanuel
+#print axioms LambertSchanuel.independence_coprime_of_schanuel

@@ -28,7 +28,7 @@ jobs:
       - name: Build theorems G and H (reductions and finite towers)
         run: |
           set -o pipefail
-          lake build +LambertSchanuel.DescentApplications +LambertSchanuel.DescentSC +LambertSchanuel.TheoremA +LambertSchanuel.TheoremD +LambertSchanuel.RelativeDescent +LambertSchanuel.TowerRank +LambertSchanuel.TowerExistence 2>&1 | tee build.log
+          lake build +LambertSchanuel.DescentApplications +LambertSchanuel.DescentSC +LambertSchanuel.TheoremA +LambertSchanuel.TheoremD +LambertSchanuel.RelativeDescent +LambertSchanuel.TowerRank +LambertSchanuel.TowerExistence +LambertSchanuel.PolyGenerator +LambertSchanuel.TheoremE +LambertSchanuel.TheoremAFull +LambertSchanuel.JointIndependence +LambertSchanuel.Corollaries +LambertSchanuel.Corollary41 +LambertSchanuel.TheoremC +LambertSchanuel.TheoremB +LambertSchanuel.MainTheorems +LambertSchanuel.Fidelity 2>&1 | tee build.log
       - name: Axiom audit
         run: |
           set -o pipefail
@@ -46,3 +46,21 @@ jobs:
           python3 scripts/check_axioms.py TowerRankAudit.lean tower-rank-axioms.log
           lake env lean TowerExistenceAudit.lean 2>&1 | tee tower-existence-axioms.log
           python3 scripts/check_axioms.py TowerExistenceAudit.lean tower-existence-axioms.log
+          lake env lean TheoremEAudit.lean 2>&1 | tee theoremE-axioms.log
+          python3 scripts/check_axioms.py TheoremEAudit.lean theoremE-axioms.log
+          lake env lean TheoremAFullAudit.lean 2>&1 | tee theoremA-full-axioms.log
+          python3 scripts/check_axioms.py TheoremAFullAudit.lean theoremA-full-axioms.log
+          lake env lean JointIndependenceAudit.lean 2>&1 | tee joint-axioms.log
+          python3 scripts/check_axioms.py JointIndependenceAudit.lean joint-axioms.log
+          lake env lean CorollariesAudit.lean 2>&1 | tee corollaries-axioms.log
+          python3 scripts/check_axioms.py CorollariesAudit.lean corollaries-axioms.log
+          lake env lean Corollary41Audit.lean 2>&1 | tee corollary41-axioms.log
+          python3 scripts/check_axioms.py Corollary41Audit.lean corollary41-axioms.log
+          lake env lean LangAudit.lean 2>&1 | tee lang-axioms.log
+          python3 scripts/check_axioms.py LangAudit.lean lang-axioms.log
+          lake env lean TheoremBAudit.lean 2>&1 | tee theoremB-axioms.log
+          python3 scripts/check_axioms.py TheoremBAudit.lean theoremB-axioms.log
+          lake env lean MainAudit.lean 2>&1 | tee main-axioms.log
+          python3 scripts/check_axioms.py MainAudit.lean main-axioms.log
+          lake env lean FidelityAudit.lean 2>&1 | tee fidelity-axioms.log
+          python3 scripts/check_axioms.py FidelityAudit.lean fidelity-axioms.log
