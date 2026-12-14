@@ -1,0 +1,13 @@
+import LambertSchanuel.Remaining
+
+#print axioms LambertSchanuel.example_3_2
+#print axioms LambertSchanuel.no_opposite_solutions
+#print axioms LambertSchanuel.nonzero_needed
+#print axioms LambertSchanuel.imprimitive_factorization
+#print axioms LambertSchanuel.opposite_collide
+#print axioms LambertSchanuel.example_w_2w
+#print axioms LambertSchanuel.natDegree_dvd_generator
+#print axioms LambertSchanuel.example_coprime_no_collision
+#print axioms LambertSchanuel.example_common_factor_collision
+#print axioms LambertSchanuel.example_degenerate
+#print axioms LambertSchanuel.projection_hyperbola
