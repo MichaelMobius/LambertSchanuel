@@ -1,0 +1,11 @@
+import LambertSchanuel.ClassificationPrelim
+
+#print axioms LambertSchanuel.lift_polynomial_of_mem
+#print axioms LambertSchanuel.polynomial_eval_mem
+#print axioms LambertSchanuel.algebraic_of_polynomial_value_mem
+#print axioms LambertSchanuel.EqFamily.coefficients_mem_L
+#print axioms LambertSchanuel.EqFamily.solution_algebraic_over_exponent
+#print axioms LambertSchanuel.EqFamily.solution_mem_L_iff_exponent_mem_L
+#print axioms LambertSchanuel.EqFamily.exp_algebraic_over_exponent
+#print axioms LambertSchanuel.EqFamily.exponent_product_identity
+#print axioms LambertSchanuel.EqFamily.exponent_product_of_relation
