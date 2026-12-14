@@ -16,6 +16,7 @@ theorem transcendental_of_polynomial_aeval (Q : Polynomial K) (z : ℂ)
     (ht : Transcendental K (aeval z Q)) : Transcendental K z := by
   intro hz
   apply ht
+  clear ht
   induction Q using Polynomial.induction_on' with
   | add p q hp hq =>
     rw [map_add]
@@ -31,11 +32,13 @@ theorem transcendental_affine_coordinate (x : ℂ) (hx : Transcendental K x)
     Transcendental K (algebraMap K ℂ a * x + algebraMap K ℂ b) := by
   intro h
   apply hx
-  have hh := (h.sub (isAlgebraic_algebraMap b)).div (isAlgebraic_algebraMap a)
-  have he : (algebraMap K ℂ a * x + algebraMap K ℂ b - algebraMap K ℂ b) /
-      algebraMap K ℂ a = x := by
+  have hh := (h.sub (isAlgebraic_algebraMap b)).mul (isAlgebraic_algebraMap a⁻¹)
+  have ha' : algebraMap K ℂ a ≠ 0 := (_root_.map_ne_zero _).mpr ha
+  have he : (algebraMap K ℂ a * x + algebraMap K ℂ b - algebraMap K ℂ b) *
+      algebraMap K ℂ a⁻¹ = x := by
+    rw [map_inv₀]
     field_simp
-    <;> ring
+    ring
   exact he ▸ hh
 
 /-- The irreducible equation, extension degree, and exact norm of a
@@ -98,7 +101,7 @@ theorem simple_extension_norm_of_polynomial_value (P Q : Polynomial K)
     have hh := congrArg Polynomial.natDegree hmin
     rw [Polynomial.natDegree_C_mul (Polynomial.leadingCoeff_ne_zero.mpr hi.ne_zero)] at hh
     exact hh.symm.trans hdeg
-  have hQ'deg : Q'.natDegree = Q.natDegree := Polynomial.natDegree_map
+  have hQ'deg : Q'.natDegree = Q.natDegree := Polynomial.natDegree_map _
   have hlc : algebraMap H ℂ q.leadingCoeff = Q'.leadingCoeff := by
     rw [← Polynomial.leadingCoeff_map_of_injective (algebraMap H ℂ).injective, hqmap]
     unfold Polynomial.leadingCoeff

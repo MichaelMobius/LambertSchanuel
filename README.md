@@ -28,7 +28,7 @@ This compiles the local modules and runs explicit `#print axioms` checks, allowi
 
 Import `LambertSchanuel.MainTheorems` for the integrated conditional classification and its consequences. `TheoremB.lean` proves the strong-field bound from finite reduced towers. `FCore.lean`, `FWeights.lean`, `FPairwise.lean`, `FSign.lean` and `FIndependence.lean` prove F by common monic factors, weighted degrees and specialization. `TheoremC.lean` and the Lang modules prove ideal descent. The parallel norm/resultant route is retained as certified auxiliary algebra, not asserted as a second complete proof of F.
 
-`PiE.lean` adds a direct conditional consequence about π+e; its audit is pending at the time of this update.
+`PiE.lean` and `PiEIndependent.lean` contain certified implications about π+e, not an unconditional theorem. The [full review-branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49406043472) passed 261 entries, including Lin's general corollary and the corrected simple-extension norm formula. The [remaining-branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49410738161) passed 20 additional entries in the new Lindemann, examples/remarks and resultant-gcd audit files. Those sources are integrated; combined CI pending. The coprime direction of D is now unconditional under its explicit hypotheses.
 
 ## Optional external integration
 
@@ -43,6 +43,8 @@ The first command targets the native Schanuel bridge; the second composes it wit
 The project still requires a statement-by-statement comparison with the manuscript, especially the geometric description in C and the infinitude assertion in E.
 
 ## Sources and attribution
+
+`LambertSchanuel/Lindemann/` contains a backport of Yuyang Zhao's Lindemann–Weierstrass formalization from Mathlib, with original copyright headers and Apache 2.0 license retained. The backport header identifies the upstream master snapshot by date (2026-12-14); an exact upstream revision remains to be recorded. See the [Mathlib repository](https://github.com/leanprover-community/mathlib4).
 
 External source: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1 (not vendored). The optional bridge imports the pinned source; this repository does not independently establish its correctness or successful compilation.
 
