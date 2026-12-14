@@ -4,3 +4,5 @@ import LambertSchanuel.RelationObstruction
 #print axioms LambertSchanuel.cleared_signed_relation
 #print axioms LambertSchanuel.root_match_of_signed_identity
 #print axioms LambertSchanuel.EqFamily.algebraic_shift_of_signed_evaluation
+#print axioms LambertSchanuel.signed_degree_balance
+#print axioms LambertSchanuel.EqFamily.exponentRootPolynomial_eval_ne_of_not_mem_L
