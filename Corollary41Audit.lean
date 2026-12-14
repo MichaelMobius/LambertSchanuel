@@ -1,0 +1,6 @@
+import LambertSchanuel.Corollary41
+
+#print axioms LambertSchanuel.algIndep_of_algebraic_over_rat
+#print axioms LambertSchanuel.mem_relClosure_of_root
+#print axioms LambertSchanuel.exp_rat_mul_mem_k
+#print axioms LambertSchanuel.corollary41
