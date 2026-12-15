@@ -189,7 +189,8 @@ theorem Hres_constantCoeff_isUnit (P Q : (k : Type)[X]) (a : k) (m : ℕ)
       Polynomial.C Q.leadingCoeff := by
     rw [hf, fPoly_natDegree, Polynomial.coeff_sub, Polynomial.coeff_map,
       Polynomial.coeff_C]
-    simp [hQ.ne', Polynomial.leadingCoeff]
+    rw [if_neg hQ.ne', sub_zero]
+    rfl
   have hres : (Hres P Q a m).coeff 0 =
       (Polynomial.C Q.leadingCoeff) ^ (gPoly P a m).natDegree *
         (Polynomial.C (-a)) ^ (fPoly Q m).natDegree := by
@@ -300,7 +301,8 @@ theorem DCollisionPairs_transcendental
       apply (div_eq_iff hm0).mpr
       ring
     rw [← he]
-    exact hma.div (isAlgebraic_natCast m)
+    apply mem_algebraicClosure_iff.mp
+    exact k.div_mem (mem_algebraicClosure_iff.mpr hma) (k.natCast_mem m)
   exact ⟨aux Q₁ m₁ hm₁ p.1 h₁, aux Q₂ m₂ hm₂ p.2 h₂⟩
 
 /-- The two directions of Theorem D in one statement: relative primality
@@ -341,5 +343,63 @@ theorem theoremD_collision_dichotomy
   · intro hi hr
     rw [hempty hr] at hi
     exact hi Set.finite_empty
+
+
+/-- With a unit constant coefficient, a nonzero resultant detects relative
+primality even over the coefficient domain, not only its fraction field. -/
+theorem isRelPrime_of_resultant_ne_zero_of_isUnit_coeff_zero
+    {R : Type*} [CommRing R] [IsDomain R] {f g : R[X]}
+    (hf : IsUnit (f.coeff 0)) (hr : resultant f g ≠ 0) :
+    IsRelPrime f g := by
+  classical
+  let K := FractionRing R
+  let φ := algebraMap R K
+  have hinj : Function.Injective φ := IsFractionRing.injective R K
+  have hf0 : f ≠ 0 := by
+    intro h
+    exact not_isUnit_zero (by simpa only [h, Polynomial.coeff_zero] using hf)
+  have hfmap : f.map φ ≠ 0 := (Polynomial.map_ne_zero_iff hinj).mpr hf0
+  have hrmap : resultant (f.map φ) (g.map φ) ≠ 0 := by
+    intro hz
+    have e : resultant (f.map φ) (g.map φ) = φ (resultant f g) := by
+      calc
+        _ = resultant (f.map φ) (g.map φ) f.natDegree g.natDegree := by
+          rw [natDegree_map_eq_of_injective hinj f, natDegree_map_eq_of_injective hinj g]
+        _ = _ := resultant_map_map f g f.natDegree g.natDegree φ
+    rw [e] at hz
+    exact hr (hinj (hz.trans (map_zero φ).symm))
+  have hc : IsCoprime (f.map φ) (g.map φ) := by
+    by_contra hn
+    exact hrmap (resultant_eq_zero_iff.mpr ⟨Or.inl hfmap, hn⟩)
+  have hrel : IsRelPrime (f.map φ) (g.map φ) :=
+    isRelPrime_iff_isCoprime.mpr hc
+  intro d hdf hdg
+  have hdf' : d.map φ ∣ f.map φ := by
+    obtain ⟨q, hq⟩ := hdf
+    exact ⟨q.map φ, by rw [hq, Polynomial.map_mul]⟩
+  have hdg' : d.map φ ∣ g.map φ := by
+    obtain ⟨q, hq⟩ := hdg
+    exact ⟨q.map φ, by rw [hq, Polynomial.map_mul]⟩
+  have hd := Polynomial.natDegree_eq_zero_of_isUnit (hrel hdf' hdg')
+  rw [natDegree_map_eq_of_injective hinj d] at hd
+  obtain ⟨q, hq⟩ := hdf
+  have hu : IsUnit (d.coeff 0 * q.coeff 0) := by
+    rw [← Polynomial.mul_coeff_zero, ← hq]
+    exact hf
+  have hdu : IsUnit (Polynomial.C (d.coeff 0)) :=
+    Polynomial.isUnit_C.mpr (isUnit_of_mul_isUnit_left hu)
+  exact (Polynomial.eq_C_of_natDegree_eq_zero hd).symm ▸ hdu
+
+/-- The computable resultant criterion of section 6, in both directions. -/
+theorem Hres_isRelPrime_iff_resultant_ne_zero
+    {P₁ Q₁ P₂ Q₂ : Polynomial k} {a₁ a₂ : k} {m₁ m₂ : ℕ}
+    (hQ₁ : 0 < Q₁.natDegree) (ha₁ : a₁ ≠ 0) (hm₁ : 0 < m₁) :
+    IsRelPrime (Hres P₁ Q₁ a₁ m₁) (Hres P₂ Q₂ a₂ m₂) ↔
+      resultant (Hres P₁ Q₁ a₁ m₁) (Hres P₂ Q₂ a₂ m₂) ≠ 0 := by
+  have hu := Hres_constantCoeff_isUnit P₁ Q₁ a₁ m₁ hQ₁ ha₁ hm₁
+  refine ⟨fun h => resultant_ne_zero_of_isRelPrime (Or.inl ?_) h,
+    isRelPrime_of_resultant_ne_zero_of_isUnit_coeff_zero hu⟩
+  intro h
+  exact not_isUnit_zero (by simpa only [h, Polynomial.coeff_zero] using hu)
 
 end LambertSchanuel
