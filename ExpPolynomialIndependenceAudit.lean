@@ -1,0 +1,4 @@
+import LambertSchanuel.ExpPolynomialIndependence
+
+#print axioms LambertSchanuel.exp_poly_elimination_ne_zero
+#print axioms LambertSchanuel.exp_poly_sum_not_identically_zero
