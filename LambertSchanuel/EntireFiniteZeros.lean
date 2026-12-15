@@ -38,7 +38,7 @@ theorem entire_divisor_finite (f : ℂ → ℂ) (hf : Differentiable ℂ f)
     (hf.analyticAt z).analyticOrderAt_eq_zero.mpr hn
   change MeromorphicOn.divisor f Set.univ z ≠ 0 at hz
   apply hz
-  rw [ha.divisor_apply (Set.mem_univ z), ho]
+  rw [MeromorphicOn.AnalyticOnNhd.divisor_apply ha (Set.mem_univ z), ho]
   simp
 
 /-- For a finitely supported nonnegative integer divisor, its
@@ -70,7 +70,7 @@ theorem nonnegative_divisor_polynomial (D : ℂ → ℤ)
     have hu' : D u = 0 := by
       by_contra hne
       apply h
-      simpa [s, Function.mem_support] using hne
+      exact hD.mem_toFinset.mpr (by exact hne)
     exact hu (by simp [hu'])
 
 /-- Finite-zero factor extraction for entire functions, with a
@@ -84,7 +84,7 @@ theorem entire_extract_finite_zeros (f : ℂ → ℂ)
   have ha : AnalyticOnNhd ℂ f Set.univ := fun z _ => hf.analyticAt z
   let D := MeromorphicOn.divisor f Set.univ
   have hD : D.support.Finite := entire_divisor_finite f hf hfin
-  have hnD (z : ℂ) : 0 ≤ D z := ha.divisor_nonneg z
+  have hnD (z : ℂ) : 0 ≤ D z := MeromorphicOn.AnalyticOnNhd.divisor_nonneg ha z
   obtain ⟨p, hp, he⟩ := nonnegative_divisor_polynomial (D : ℂ → ℤ) hD hnD
   obtain ⟨g, hg, hg0, hfg⟩ := ha.meromorphicOn.extract_zeros_poles
     (fun z => entire_meromorphicOrder_ne_top f hf hn z) hD
@@ -92,9 +92,10 @@ theorem entire_extract_finite_zeros (f : ℂ → ℂ)
   rw [he] at hfg
   have hg' : Differentiable ℂ g :=
     fun z => (hg z (Set.mem_univ z)).differentiableAt
+  have hpd : Differentiable ℂ (fun w => p.eval w * g w) :=
+    fun w => (p.hasDerivAt w).differentiableAt.mul (hg' w)
   have hpa : AnalyticOnNhd ℂ (fun z => p.eval z * g z) Set.univ :=
-    fun z _ => ((fun w => (p.hasDerivAt w).differentiableAt.mul (hg' w)) :
-      Differentiable ℂ (fun w => p.eval w * g w)).analyticAt z
+    fun z _ => hpd.analyticAt z
   have hf0 : ∀ᶠ z in 𝓝[≠] (0 : ℂ), f z = p.eval z * g z := by
     have hh := (eventuallyEq_codiscreteWithin_iff_forall_eventually_nhdsNE.mp hfg)
       0 (Set.mem_univ 0)
@@ -102,7 +103,7 @@ theorem entire_extract_finite_zeros (f : ℂ → ℂ)
     simpa [Pi.smul_apply, smul_eq_mul] using hz (Set.mem_univ z)
   have heq := ha.eqOn_of_preconnected_of_frequently_eq hpa isPreconnected_univ
     (Set.mem_univ 0) hf0.frequently
-  exact ⟨p, hp, g, hg', fun z => hg0 z (Set.mem_univ z),
+  exact ⟨p, hp, g, hg', fun z => hg0 ⟨z, Set.mem_univ z⟩,
     fun z => heq (Set.mem_univ z)⟩
 
 end LambertSchanuel
