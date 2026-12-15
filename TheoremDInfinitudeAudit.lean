@@ -7,3 +7,6 @@ import LambertSchanuel.TheoremDInfinitude
 #print axioms LambertSchanuel.evalVY_exp_sum
 #print axioms LambertSchanuel.infinite_bipoly_exp_zeros
 #print axioms LambertSchanuel.theoremD_infinite_parameters_of_common_factor
+#print axioms LambertSchanuel.two_support_of_nonunit_dvd_unit_constant
+#print axioms LambertSchanuel.Hres_constantCoeff_isUnit
+#print axioms LambertSchanuel.theoremD_infinite_parameters
