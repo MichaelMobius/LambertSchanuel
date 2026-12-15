@@ -85,5 +85,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.ExpPolynomialInfinitude ExpPolynomialInfinitudeAudit.lean exp-poly-infinitude || status=1
   audit_module LambertSchanuel.TheoremDNoDegree TheoremDNoDegreeAudit.lean theorem-d-no-degree || status=1
   audit_module LambertSchanuel.ExpPolynomialIndependence ExpPolynomialIndependenceAudit.lean exp-poly-independence || status=1
+  audit_module LambertSchanuel.ExpPolynomialSumZeros ExpPolynomialSumZerosAudit.lean exp-poly-sum-zeros || status=1
   exit "$status"
 fi
