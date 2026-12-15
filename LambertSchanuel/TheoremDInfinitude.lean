@@ -189,7 +189,8 @@ theorem Hres_constantCoeff_isUnit (P Q : (k : Type)[X]) (a : k) (m : ℕ)
       Polynomial.C Q.leadingCoeff := by
     rw [hf, fPoly_natDegree, Polynomial.coeff_sub, Polynomial.coeff_map,
       Polynomial.coeff_C]
-    simp [hQ.ne', Polynomial.leadingCoeff]
+    rw [if_neg hQ.ne', sub_zero]
+    rfl
   have hres : (Hres P Q a m).coeff 0 =
       (Polynomial.C Q.leadingCoeff) ^ (gPoly P a m).natDegree *
         (Polynomial.C (-a)) ^ (fPoly Q m).natDegree := by
@@ -300,7 +301,8 @@ theorem DCollisionPairs_transcendental
       apply (div_eq_iff hm0).mpr
       ring
     rw [← he]
-    exact hma.div (isAlgebraic_natCast m)
+    apply mem_algebraicClosure_iff.mp
+    exact k.div_mem (mem_algebraicClosure_iff.mpr hma) (k.natCast_mem m)
   exact ⟨aux Q₁ m₁ hm₁ p.1 h₁, aux Q₂ m₂ hm₂ p.2 h₂⟩
 
 /-- The two directions of Theorem D in one statement: relative primality
