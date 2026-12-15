@@ -25,12 +25,14 @@ jobs:
         run: |
           if [[ ! -f lake-manifest.json ]]; then lake update; fi
           lake exe cache get
-      - name: Build Gelfond-Schneider and Remark 4.3
+      - name: Build Gelfond-Schneider, Remark 4.3 and Paper.lean
         run: |
           set -o pipefail
-          lake build +LambertSchanuel.GelfondApplications 2>&1 | tee build.log
+          lake build +LambertSchanuel.GelfondApplications +LambertSchanuel.Paper 2>&1 | tee build.log
       - name: Axiom audit
         run: |
           set -o pipefail
           lake env lean GelfondAudit.lean 2>&1 | tee gelfond-axioms.log
           python3 scripts/check_axioms.py GelfondAudit.lean gelfond-axioms.log
+          lake env lean PaperAudit.lean 2>&1 | tee paper-axioms.log
+          python3 scripts/check_axioms.py PaperAudit.lean paper-axioms.log

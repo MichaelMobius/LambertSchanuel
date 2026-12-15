@@ -1,0 +1,34 @@
+import LambertSchanuel.Paper
+
+#print axioms LambertSchanuel.Paper.approx_iff
+#print axioms LambertSchanuel.Paper.theorem_1_1
+#print axioms LambertSchanuel.Paper.theorem_1_2
+#print axioms LambertSchanuel.Paper.theorem_1_3_ideal
+#print axioms LambertSchanuel.Paper.theorem_1_3_geometric
+#print axioms LambertSchanuel.Paper.theorem_1_4
+#print axioms LambertSchanuel.Paper.theorem_1_5
+#print axioms LambertSchanuel.Paper.theorem_1_5_pi
+#print axioms LambertSchanuel.Paper.theorem_1_6_i
+#print axioms LambertSchanuel.Paper.theorem_1_6_ii
+#print axioms LambertSchanuel.Paper.theorem_1_6_iii
+#print axioms LambertSchanuel.Paper.theorem_1_7_dichotomy
+#print axioms LambertSchanuel.Paper.theorem_1_7_distinct
+#print axioms LambertSchanuel.Paper.theorem_1_7_degenerate
+#print axioms LambertSchanuel.Paper.proposition_1_8
+#print axioms LambertSchanuel.Paper.proposition_1_8_maximal
+#print axioms LambertSchanuel.Paper.lemma_2_1
+#print axioms LambertSchanuel.Paper.proposition_2_2
+#print axioms LambertSchanuel.Paper.proposition_2_2_step
+#print axioms LambertSchanuel.Paper.proposition_2_3_a
+#print axioms LambertSchanuel.Paper.lemma_2_4
+#print axioms LambertSchanuel.Paper.corollary_2_5
+#print axioms LambertSchanuel.Paper.lemma_3_1
+#print axioms LambertSchanuel.Paper.example_3_2_shifts
+#print axioms LambertSchanuel.Paper.corollary_4_1
+#print axioms LambertSchanuel.Paper.corollary_4_1_e_pi
+#print axioms LambertSchanuel.Paper.corollary_4_2
+#print axioms LambertSchanuel.Paper.remark_4_3
+#print axioms LambertSchanuel.Paper.section_4_exp_pi
+#print axioms LambertSchanuel.Paper.corollary_4_4
+#print axioms LambertSchanuel.Paper.corollary_4_5
+#print axioms LambertSchanuel.Paper.binomial_criterion_section_1
