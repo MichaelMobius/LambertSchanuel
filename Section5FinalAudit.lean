@@ -1,0 +1,7 @@
+import LambertSchanuel.Section5Final
+
+#print axioms LambertSchanuel.lang_relations_fintype
+#print axioms LambertSchanuel.two_block_fintype
+#print axioms LambertSchanuel.transcendental_over_blocks
+#print axioms LambertSchanuel.product_relations
+#print axioms LambertSchanuel.EqFamily.section5_generic
