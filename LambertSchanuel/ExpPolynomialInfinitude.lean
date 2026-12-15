@@ -23,7 +23,8 @@ theorem polynomial_norm_growth (p : ℂ[X]) :
     by_cases hz : 1 ≤ ‖z‖
     · have h := pow_le_pow_right₀ hz hid
       linarith
-    · have h := pow_le_one₀ (norm_nonneg z) (le_of_not_ge hz) (n := i)
+    · have h := pow_le_pow_left₀ (norm_nonneg z) (le_of_not_ge hz) i
+      rw [one_pow] at h
       linarith [pow_nonneg (norm_nonneg z) p.natDegree]
   calc
     ‖p.eval z‖ = ‖∑ i ∈ p.support, p.coeff i * z ^ i‖ := by
@@ -60,9 +61,8 @@ theorem polynomial_norm_lower_outside (p : ℂ[X]) (hp : p ≠ 0) :
     have he : ∀ᶠ z : ℂ in comap norm atTop, (1 : ℝ) ≤ ‖p.eval z‖ :=
       (tendsto_atTop.1 ht) 1
     rw [eventually_comap] at he
-    obtain ⟨q, hq, himp⟩ := he
-    obtain ⟨R, hR⟩ := eventually_atTop.1 hq
-    exact ⟨1, R, by norm_num, fun z hz => himp z (hR _ hz)⟩
+    obtain ⟨R, hR⟩ := eventually_atTop.1 he
+    exact ⟨1, R, by norm_num, fun z hz => hR ‖z‖ hz z rfl⟩
 
 /-- An entire logarithm of the zero-free residual factor has polynomial
 upper growth of its real part. -/
@@ -87,7 +87,8 @@ theorem residual_log_re_growth (P Q R : ℂ[X]) (a : ℂ) (hR : R ≠ 0)
     · have hk := pow_le_pow_right₀ hz hn
       dsimp [T]
       linarith [pow_nonneg (norm_nonneg z) m]
-    · have hk := pow_le_one₀ (norm_nonneg z) (le_of_not_ge hz) (n := n)
+    · have hk := pow_le_pow_left₀ (norm_nonneg z) (le_of_not_ge hz) n
+      rw [one_pow] at hk
       linarith
   -- For small norms, each polynomial bound is at most twice its coefficient
   -- constant times T; absorb this uniformly in the final constant.
