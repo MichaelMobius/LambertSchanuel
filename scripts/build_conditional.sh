@@ -92,5 +92,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.UniqueComponent UniqueComponentAudit.lean unique-component || status=1
   audit_module LambertSchanuel.TwoBlock TwoBlockAudit.lean two-block || status=1
   audit_module LambertSchanuel.Section5 Section5Audit.lean section-5 || status=1
+  audit_module LambertSchanuel.Section5Final Section5FinalAudit.lean section-5-final || status=1
   exit "$status"
 fi
