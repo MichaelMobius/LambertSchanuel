@@ -323,8 +323,14 @@ theorem theoremD_collision_dichotomy
     exact theoremD_gcd_no_degree ha₁ hm₁ hQ₁ hQ₂ hr hv h₁ h₁' h₂ h₂'
   have hinfinite (hr : ¬ IsRelPrime (Hres P₁ Q₁ a₁ m₁) (Hres P₂ Q₂ a₂ m₂)) :
       (DCollisionPairs P₁ Q₁ P₂ Q₂ a₁ a₂ m₁ m₂).Infinite := by
-    simp only [IsRelPrime, not_forall] at hr
-    obtain ⟨H, h₁, h₂, hH⟩ := hr
+    have hex : ∃ H : BiPoly, H ∣ Hres P₁ Q₁ a₁ m₁ ∧
+        H ∣ Hres P₂ Q₂ a₂ m₂ ∧ ¬ IsUnit H := by
+      by_contra hn
+      apply hr
+      intro H h₁ h₂
+      by_contra hH
+      exact hn ⟨H, h₁, h₂, hH⟩
+    obtain ⟨H, h₁, h₂, hH⟩ := hex
     exact theoremD_infinite_pairs hQ₁ hQ₂ ha₁ hm₁ H hH h₁ h₂
   refine ⟨⟨hempty, ?_⟩, ⟨hinfinite, ?_⟩⟩
   · intro he
