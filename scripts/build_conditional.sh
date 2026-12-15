@@ -95,5 +95,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.Section5Final Section5FinalAudit.lean section-5-final || status=1
   audit_module LambertSchanuel.NormLemma31Multi NormLemma31MultiAudit.lean norm-lemma-31-multi || status=1
   audit_module LambertSchanuel.Binomial BinomialAudit.lean binomial || status=1
+  audit_module LambertSchanuel.GelfondApplications GelfondAudit.lean gelfond || status=1
   exit "$status"
 fi
