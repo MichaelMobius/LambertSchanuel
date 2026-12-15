@@ -139,4 +139,91 @@ theorem theoremD_infinite_parameters_of_common_factor
   obtain ⟨z₂, hz₂, hz₂'⟩ := solution_of_evalVY_Hres_eq_zero hQ₂ e₂
   exact ⟨hv0, z₁, z₂, hz₁, hz₁', hz₂, hz₂'⟩
 
+/-- A nonunit divisor of a polynomial with unit constant coefficient has
+at least two nonzero coefficients. -/
+theorem two_support_of_nonunit_dvd_unit_constant {H F : BiPoly}
+    (hd : H ∣ F) (hF : IsUnit (F.coeff 0)) (hH : ¬ IsUnit H) :
+    ∃ i ∈ H.support, ∃ j ∈ H.support, i ≠ j := by
+  obtain ⟨G, hG⟩ := hd
+  have hc : IsUnit (H.coeff 0) := by
+    have hu : IsUnit (H.coeff 0 * G.coeff 0) := by
+      simpa [hG, Polynomial.coeff_mul] using hF
+    exact isUnit_of_mul_isUnit_left hu
+  have h0 : 0 ∈ H.support := Polynomial.mem_support_iff.mpr hc.ne_zero
+  by_contra! h
+  have he : H = C (H.coeff 0) := by
+    ext n
+    by_cases hn : n = 0
+    · subst n
+      simp
+    · have hnot : n ∉ H.support := fun hm => hn (h n hm 0 h0)
+      rw [Polynomial.notMem_support_iff.mp hnot, Polynomial.coeff_C]
+      simp [hn]
+  exact hH (he.symm ▸ Polynomial.isUnit_C.mpr hc)
+
+/-- At Y=0, the second resultant input is a nonzero constant and the
+first retains its algebraic leading coefficient. Hence Hres has a unit
+constant coefficient as a polynomial over k[V]. -/
+theorem Hres_constantCoeff_isUnit (P Q : (k : Type)[X]) (a : k) (m : ℕ)
+    (hQ : 0 < Q.natDegree) (ha : a ≠ 0) (hm : 0 < m) :
+    IsUnit ((Hres P Q a m).coeff 0) := by
+  let e : BiPoly →+* Polynomial k := Polynomial.evalRingHom 0
+  have hc : e.comp (algebraMap k BiPoly) = Polynomial.C := by
+    ext c
+    simp [e, Polynomial.algebraMap_apply]
+  have hf : (fPoly Q m).map e =
+      Q.map Polynomial.C - C ((m : Polynomial k) * X) := by
+    simp only [fPoly, Polynomial.map_sub, Polynomial.map_map, Polynomial.map_C]
+    rw [hc]
+    simp [e, varV]
+  have hg : (gPoly P a m).map e = C (Polynomial.C (-a)) := by
+    simp only [gPoly, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_map,
+      Polynomial.map_C]
+    rw [hc]
+    have hY : e (varY ^ m) = 0 := by
+      rw [map_pow]
+      have hY' : e varY = 0 := by simp [e, varY]
+      rw [hY', zero_pow hm.ne']
+    rw [hY]
+    simp [e, Polynomial.algebraMap_apply]
+  have hcoeff : ((fPoly Q m).map e).coeff (fPoly Q m).natDegree =
+      Polynomial.C Q.leadingCoeff := by
+    rw [hf, fPoly_natDegree, Polynomial.coeff_sub, Polynomial.coeff_map,
+      Polynomial.coeff_C]
+    simp [hQ.ne', Polynomial.leadingCoeff]
+  have hres : (Hres P Q a m).coeff 0 =
+      (Polynomial.C Q.leadingCoeff) ^ (gPoly P a m).natDegree *
+        (Polynomial.C (-a)) ^ (fPoly Q m).natDegree := by
+    calc
+      _ = e (Hres P Q a m) := by simp [e, Polynomial.coeff_zero_eq_eval_zero]
+      _ = resultant ((fPoly Q m).map e) ((gPoly P a m).map e)
+          (fPoly Q m).natDegree (gPoly P a m).natDegree := by
+        rw [Polynomial.resultant_map_map]
+        rfl
+      _ = _ := by rw [hg, Polynomial.resultant_C_right, hcoeff]
+  rw [hres]
+  have hQ0 : Q ≠ 0 := by
+    intro hz
+    rw [hz, Polynomial.natDegree_zero] at hQ
+    omega
+  exact ((Polynomial.isUnit_C.mpr (isUnit_iff_ne_zero.mpr
+    (Polynomial.leadingCoeff_ne_zero.mpr hQ0))).pow _).mul
+      ((Polynomial.isUnit_C.mpr (isUnit_iff_ne_zero.mpr (neg_ne_zero.mpr ha))).pow _)
+
+/-- D's common nonunit factor direction without an extra support premise. -/
+theorem theoremD_infinite_parameters
+    {P₁ Q₁ P₂ Q₂ : (k : Type)[X]} {a₁ a₂ : k} {m₁ m₂ : ℕ}
+    (hQ₁ : 0 < Q₁.natDegree) (hQ₂ : 0 < Q₂.natDegree)
+    (ha₁ : a₁ ≠ 0) (hm₁ : 0 < m₁)
+    (H : BiPoly) (hH : ¬ IsUnit H)
+    (h₁ : H ∣ Hres P₁ Q₁ a₁ m₁) (h₂ : H ∣ Hres P₂ Q₂ a₂ m₂) :
+    {v : ℂ | v ≠ 0 ∧ ∃ z₁ z₂ : ℂ,
+      (Q₁.map (algebraMap k ℂ)).eval z₁ = (m₁ : ℂ) * v ∧
+      (P₁.map (algebraMap k ℂ)).eval z₁ * Complex.exp ((m₁ : ℂ) * v) = (a₁ : ℂ) ∧
+      (Q₂.map (algebraMap k ℂ)).eval z₂ = (m₂ : ℂ) * v ∧
+      (P₂.map (algebraMap k ℂ)).eval z₂ * Complex.exp ((m₂ : ℂ) * v) = (a₂ : ℂ)}.Infinite :=
+  theoremD_infinite_parameters_of_common_factor hQ₁ hQ₂ H h₁ h₂
+    (two_support_of_nonunit_dvd_unit_constant h₁
+      (Hres_constantCoeff_isUnit P₁ Q₁ a₁ m₁ hQ₁ ha₁ hm₁) hH)
+
 end LambertSchanuel
