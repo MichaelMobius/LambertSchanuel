@@ -1,0 +1,4 @@
+import LambertSchanuel.TheoremDNoDegree
+
+#print axioms LambertSchanuel.constant_Y_resultant_eq_zero_of_transcendental
+#print axioms LambertSchanuel.theoremD_gcd_no_degree
