@@ -10,3 +10,4 @@ import LambertSchanuel.TheoremDInfinitude
 #print axioms LambertSchanuel.two_support_of_nonunit_dvd_unit_constant
 #print axioms LambertSchanuel.Hres_constantCoeff_isUnit
 #print axioms LambertSchanuel.theoremD_infinite_parameters
+#print axioms LambertSchanuel.theoremD_infinite_pairs
