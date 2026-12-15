@@ -1,0 +1,8 @@
+import LambertSchanuel.GelfondApplications
+
+#print axioms GelfondSchneider.transcendental_cpow_of_isAlgebraic_of_irrational
+#print axioms LambertSchanuel.self_power_rational
+#print axioms LambertSchanuel.self_power_isAlgebraic_iff
+#print axioms LambertSchanuel.unconditional_self_power
+#print axioms LambertSchanuel.transcendental_exp_pi
+#print axioms LambertSchanuel.log_nat_ne_pi
