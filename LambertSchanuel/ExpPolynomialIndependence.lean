@@ -70,4 +70,61 @@ theorem exp_poly_sum_not_identically_zero {ι : Type*} [DecidableEq ι]
       intro z
       simpa using hAz z
 
+/-- A sum with at least two distinct exponent classes cannot equal a
+single polynomial times a polynomial exponential. -/
+theorem exp_poly_sum_no_single_factor {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) (A Q : ι → ℂ[X]) (R S : ℂ[X])
+    (hR : R ≠ 0) (hA : ∀ i ∈ s, A i ≠ 0)
+    (hQ : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → 0 < (Q i - Q j).natDegree)
+    (htwo : ∃ i ∈ s, ∃ j ∈ s, i ≠ j)
+    (he : ∀ z : ℂ, (∑ i ∈ s, (A i).eval z * Complex.exp ((Q i).eval z)) =
+      R.eval z * Complex.exp (S.eval z)) : False := by
+  classical
+  let D : ι → ℂ[X] := fun i => (A i).derivative + A i * (Q i).derivative
+  let T := R.derivative + R * S.derivative
+  let B : ι → ℂ[X] := fun i => R * D i - T * A i
+  have hd (z : ℂ) : (∑ i ∈ s, (D i).eval z * Complex.exp ((Q i).eval z)) =
+      T.eval z * Complex.exp (S.eval z) := by
+    have hh : HasDerivAt
+        (fun w : ℂ => ∑ i ∈ s, (A i).eval w * Complex.exp ((Q i).eval w))
+        (∑ i ∈ s, (D i).eval z * Complex.exp ((Q i).eval z)) z :=
+      HasDerivAt.fun_sum (fun i _ => hasDerivAt_poly_exp (A i) (Q i) z)
+    rw [show (fun w : ℂ => ∑ i ∈ s, (A i).eval w * Complex.exp ((Q i).eval w)) =
+      (fun w => R.eval w * Complex.exp (S.eval w)) from funext he] at hh
+    exact hh.unique (hasDerivAt_poly_exp R S z)
+  have hz (z : ℂ) : (∑ i ∈ s, (B i).eval z * Complex.exp ((Q i).eval z)) = 0 := by
+    simp only [B, Polynomial.eval_sub, Polynomial.eval_mul, sub_mul, mul_assoc,
+      Finset.sum_sub_distrib, ← Finset.mul_sum]
+    linear_combination R.eval z * hd z - T.eval z * he z
+  let u := s.filter (fun i => B i ≠ 0)
+  have hsub : u ⊆ s := Finset.filter_subset _ _
+  have hu : u.Nonempty := by
+    obtain ⟨i, hi, j, hj, hij⟩ := htwo
+    by_cases h : 0 < (S - Q i).natDegree
+    · exact ⟨i, Finset.mem_filter.mpr ⟨hi,
+        exp_poly_elimination_ne_zero R (A i) S (Q i) hR (hA i hi) h⟩⟩
+    · have h' : 0 < (S - Q j).natDegree := by
+        by_contra! hbad
+        have hdi := Polynomial.derivative_eq_zero.mpr (by omega : (S - Q i).natDegree = 0)
+        have hdj := Polynomial.derivative_eq_zero.mpr (by omega : (S - Q j).natDegree = 0)
+        rw [Polynomial.derivative_sub, sub_eq_zero] at hdi hdj
+        have hdij : (Q i - Q j).derivative = 0 := by
+          rw [Polynomial.derivative_sub, ← hdi, ← hdj, sub_self]
+        have := Polynomial.derivative_eq_zero.mp hdij
+        have hpos := hQ i hi j hj hij
+        omega
+      exact ⟨j, Finset.mem_filter.mpr ⟨hj,
+        exp_poly_elimination_ne_zero R (A j) S (Q j) hR (hA j hj) h'⟩⟩
+  apply exp_poly_sum_not_identically_zero u B Q hu
+    (fun i hi => (Finset.mem_filter.mp hi).2)
+    (fun i hi j hj hij => hQ i (hsub hi) j (hsub hj) hij)
+  intro z
+  rw [Finset.sum_subset hsub]
+  · exact hz z
+  · intro i hi hni
+    have hb : B i = 0 := by
+      by_contra hn
+      exact hni (Finset.mem_filter.mpr ⟨hi, hn⟩)
+    simp [hb]
+
 end LambertSchanuel
