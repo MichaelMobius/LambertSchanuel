@@ -69,7 +69,7 @@ namespace EqFamily
 variable {n : ℕ} (E : EqFamily n)
 
 /-- **Theorem 1.3, geometric form.** -/
-theorem section5_generic (hSC : SchanuelConjecture) (haL : ∀ j, E.a j ∈ L)
+theorem section5_generic_normalized (hSC : SchanuelConjecture) (haL : ∀ j, E.a j ∈ L)
     (htL : ∀ j, E.t j ∉ L) {r : ℕ} (R : E.Representatives r) :
     ∃ v w : Fin r → ℂ,
       -- each `γ_c` lies on a unique component `Z_c` of `Γ_c`, a curve over `k`
@@ -77,6 +77,9 @@ theorem section5_generic (hSC : SchanuelConjecture) (haL : ∀ j, E.a j ∈ L)
           (cc β : {j // E.approx j (R.rep c)} → k),
         (∀ j, (Qk j).map (algebraMap k ℂ) = E.Q j) ∧ (∀ j, (Pk j).map (algebraMap k ℂ) = E.P j) ∧
         (∀ j, β j ≠ 0) ∧
+        (∃ b : ℂ, b ∈ L ∧ b ≠ 0 ∧ b ^ E.mc (R.rep c) = E.a (R.rep c) ∧
+          v c = E.t (R.rep c) / (E.mc (R.rep c) : ℂ) ∧
+          w c = Complex.exp (v c) / b) ∧
         gammaIdeal Qk Pk (fun j => E.mc j) cc β ≤
           RingHom.ker (aeval (classPoint (fun j : {j // E.approx j (R.rep c)} => E.z j) (v c) (w c))) ∧
         (∀ 𝔮 : Ideal (MvPolynomial (Coord {j // E.approx j (R.rep c)}) k), 𝔮.IsPrime →
@@ -102,8 +105,8 @@ theorem section5_generic (hSC : SchanuelConjecture) (haL : ∀ j, E.a j ∈ L)
         Ideal.comap (rename Sum.inl)
           (blockIdeal (flatBlk R.cls) (flatPoint E.z v w) Finset.univ) := by
   classical
-  choose Qk Pk cc β γc hQ hP hβ hx hvL hJ huniq hcurve using
-    fun c => E.section5_component haL htL (R.rep c)
+  choose Qk Pk cc β γc hQ hP hβ hx hvL hnorm hJ huniq hcurve using
+    fun c => E.section5_component_normalized haL htL (R.rep c)
   let v : Fin r → ℂ := fun c => γc c (Sum.inr 0)
   let w : Fin r → ℂ := fun c => γc c (Sum.inr 1)
   have hγc : ∀ c, γc c = classPoint (fun j : {j // E.approx j (R.rep c)} => E.z j) (v c) (w c) := by
@@ -168,7 +171,7 @@ theorem section5_generic (hSC : SchanuelConjecture) (haL : ∀ j, E.a j ∈ L)
       intro x hx
       exact (IntermediateField.adjoin.mono k _ _ (by rintro _ rfl; exact ⟨blk i, rfl⟩)) hx
     exact isAlgebraic_of_le hle (halg i)
-  refine ⟨v, w, fun c => ⟨Qk c, Pk c, cc c, β c, hQ c, hP c, hβ c, ?_, ?_, ?_⟩, hvind, hgenL,
+  refine ⟨v, w, fun c => ⟨Qk c, Pk c, cc c, β c, hQ c, hP c, hβ c, hnorm c, ?_, ?_, ?_⟩, hvind, hgenL,
     hprod, ?_⟩
   · rw [← hγc]; exact hJ c
   · rw [← hγc]; exact huniq c
@@ -177,6 +180,45 @@ theorem section5_generic (hSC : SchanuelConjecture) (haL : ∀ j, E.a j ∈ L)
     ext f
     rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.mem_ker, aeval_rename]
     rfl
+
+/-- The geometric form with normalization witnesses omitted. -/
+theorem section5_generic (hSC : SchanuelConjecture) (haL : ∀ j, E.a j ∈ L)
+    (htL : ∀ j, E.t j ∉ L) {r : ℕ} (R : E.Representatives r) :
+    ∃ v w : Fin r → ℂ,
+      -- each `γ_c` lies on a unique component `Z_c` of `Γ_c`, a curve over `k`
+      (∀ c, ∃ (Qk Pk : {j // E.approx j (R.rep c)} → Polynomial k)
+          (cc β : {j // E.approx j (R.rep c)} → k),
+        (∀ j, (Qk j).map (algebraMap k ℂ) = E.Q j) ∧ (∀ j, (Pk j).map (algebraMap k ℂ) = E.P j) ∧
+        (∀ j, β j ≠ 0) ∧
+        gammaIdeal Qk Pk (fun j => E.mc j) cc β ≤
+          RingHom.ker (aeval (classPoint (fun j : {j // E.approx j (R.rep c)} => E.z j) (v c) (w c))) ∧
+        (∀ 𝔮 : Ideal (MvPolynomial (Coord {j // E.approx j (R.rep c)}) k), 𝔮.IsPrime →
+          gammaIdeal Qk Pk (fun j => E.mc j) cc β ≤ 𝔮 →
+          𝔮 ≤ RingHom.ker (aeval (classPoint (fun j : {j // E.approx j (R.rep c)} => E.z j) (v c) (w c))) →
+          𝔮 = RingHom.ker (aeval (classPoint (fun j : {j // E.approx j (R.rep c)} => E.z j) (v c) (w c)))) ∧
+        ∀ i, IsAlgebraic (IntermediateField.adjoin k {v c})
+          (classPoint (fun j : {j // E.approx j (R.rep c)} => E.z j) (v c) (w c) i)) ∧
+      -- the `v_c` are algebraically independent over `𝕃`
+      AlgebraicIndependent L v ∧
+      -- `γ` is generic over `𝕃`: its relations over `𝕃` come from those over `k`
+      (letI := algebraKL L k_le_L
+        ∀ P : MvPolynomial (Fin n ⊕ (Fin r × Fin 2)) L, aeval (flatPoint E.z v w) P = 0 →
+          P ∈ Ideal.map (MvPolynomial.map (algebraMap k L))
+            (RingHom.ker (aeval (flatPoint E.z v w) :
+              MvPolynomial (Fin n ⊕ (Fin r × Fin 2)) k →ₐ[k] ℂ).toRingHom)) ∧
+      -- `Loc_k(γ) = ∏_c Z_c`
+      RingHom.ker (aeval (flatPoint E.z v w) :
+          MvPolynomial (Fin n ⊕ (Fin r × Fin 2)) k →ₐ[k] ℂ) =
+        blockIdeal (flatBlk R.cls) (flatPoint E.z v w) Finset.univ ∧
+      -- `Loc_k(z)` is the closure of the projection of `∏_c Z_c`
+      RingHom.ker (aeval E.z : MvPolynomial (Fin n) k →ₐ[k] ℂ) =
+        Ideal.comap (rename Sum.inl)
+          (blockIdeal (flatBlk R.cls) (flatPoint E.z v w) Finset.univ) := by
+  obtain ⟨v, w, hclasses, hi, hg, hp, hc⟩ := E.section5_generic_normalized hSC haL htL R
+  refine ⟨v, w, fun c => ?_, hi, hg, hp, hc⟩
+  obtain ⟨Qk, Pk, cc, β, hQ, hP, hβ, _, hJ, hu, ha⟩ := hclasses c
+  exact ⟨Qk, Pk, cc, β, hQ, hP, hβ, hJ, hu, ha⟩
+
 
 end EqFamily
 

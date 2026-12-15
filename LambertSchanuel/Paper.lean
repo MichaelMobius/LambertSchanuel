@@ -19,8 +19,8 @@ import LambertSchanuel.RelativeDescent
 /-!
 # The article, result by result
 
-"Algebraic Independence of Lambert W Values and Generalized Exponential-Polynomial Constants
-via Schanuel's Conjecture", version 6.
+"Algebraic Independence and Algebraic Relations of Exponential-Polynomial Constants over the
+Liouvillian Numbers, Assuming Schanuel's Conjecture", version 6.
 
 This file restates every numbered result of the article in one place, **with the statement
 written out in full** rather than through the `…Goal` abbreviations of `Targets.lean`. Each
@@ -553,5 +553,31 @@ and, after inverting `Y`, for `m < 0`. -/
 theorem binomial_criterion_section_1 (P : Polynomial k) (hP : 0 < P.natDegree) (a : k) (ha : a ≠ 0) :
     ¬ MarkerPrimitive P a ↔ ∃ (c : k) (R : Polynomial k) (ℓ : ℕ), 2 ≤ ℓ ∧ P = Polynomial.C c * R ^ ℓ :=
   binomial_criterion P hP a ha
+
+/-- §6: the normalized-exponent definition and the common-parameter definition of
+a nondegenerate collision agree whenever `m_j = D δ_j`. -/
+theorem normalized_collision_iff {t₁ t₂ δ₁ δ₂ D m₁ m₂ : ℂ}
+    (hδ₁ : δ₁ ≠ 0) (hδ₂ : δ₂ ≠ 0) (hD : D ≠ 0)
+    (hm₁ : m₁ = D * δ₁) (hm₂ : m₂ = D * δ₂) :
+    (t₁ / δ₁ = t₂ / δ₂ ∧ t₁ ≠ 0 ∧ t₂ ≠ 0) ↔
+      ∃ v : ℂ, v ≠ 0 ∧ t₁ = m₁ * v ∧ t₂ = m₂ * v := by
+  subst m₁
+  subst m₂
+  constructor
+  · rintro ⟨hs, ht₁, ht₂⟩
+    refine ⟨t₁ / δ₁ / D, div_ne_zero (div_ne_zero ht₁ hδ₁) hD, ?_, ?_⟩
+    · field_simp <;> ring
+    · rw [hs]
+      field_simp <;> ring
+  · rintro ⟨v, hv, rfl, rfl⟩
+    refine ⟨?_, mul_ne_zero (mul_ne_zero hD hδ₁) hv,
+      mul_ne_zero (mul_ne_zero hD hδ₂) hv⟩
+    field_simp <;> ring
+
+/-- §6: the common normalized exponent is `s = D v`. -/
+theorem normalized_collision_value {t δ D m v : ℂ} (hδ : δ ≠ 0)
+    (hm : m = D * δ) (ht : t = m * v) : t / δ = D * v := by
+  rw [ht, hm]
+  field_simp <;> ring
 
 end LambertSchanuel.Paper

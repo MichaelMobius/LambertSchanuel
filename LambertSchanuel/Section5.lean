@@ -57,8 +57,9 @@ theorem mc_pos (j : Fin n) : 0 < E.mc j := by
   exact_mod_cast h
 
 /-- **§5, normalization of a class.** -/
-theorem class_data (haL : ∀ j, E.a j ∈ L) (htL : ∀ j, E.t j ∉ L) (j₀ : Fin n) :
-    ∃ v b : ℂ, v ∉ L ∧ b ∈ L ∧ b ≠ 0 ∧ ∀ j, E.approx j j₀ →
+theorem class_data_normalized (haL : ∀ j, E.a j ∈ L) (htL : ∀ j, E.t j ∉ L) (j₀ : Fin n) :
+    ∃ v b : ℂ, v ∉ L ∧ b ∈ L ∧ b ≠ 0 ∧
+      v = E.t j₀ / (E.mc j₀ : ℂ) ∧ b ^ E.mc j₀ = E.a j₀ ∧ ∀ j, E.approx j j₀ →
       (∃ c : k, E.t j = (E.mc j : ℂ) * v + c) ∧
       (∃ β : k, β ≠ 0 ∧
         (E.P j).eval (E.z j) * (Complex.exp v / b) ^ E.mc j = β) := by
@@ -81,7 +82,7 @@ theorem class_data (haL : ∀ j, E.a j ∈ L) (htL : ∀ j, E.t j ∉ L) (j₀ :
     refine ⟨X ^ E.mc j₀ - C ⟨E.a j₀, haL j₀⟩, ?_, ?_⟩
     · exact X_pow_sub_C_ne_zero (E.mc_pos j₀) _
     · simp [hbpow]
-  refine ⟨v, b, hvL, hbL, hb0, fun j hj => ?_⟩
+  refine ⟨v, b, hvL, hbL, hb0, rfl, hbpow, fun j hj => ?_⟩
   -- the shift `c_j = δ_j (s_j - s_{j₀}) ∈ k`
   have hδj : (E.δ j : ℂ) ≠ 0 := by exact_mod_cast E.delta_ne j
   have hδ0 : (E.δ j₀ : ℂ) ≠ 0 := by exact_mod_cast E.delta_ne j₀
@@ -141,22 +142,35 @@ theorem class_data (haL : ∀ j, E.a j ∈ L) (htL : ∀ j, E.t j ∉ L) (j₀ :
   have : -E.t j + (E.mc j : ℂ) * v = -cj := by rw [hcjdef]; ring
   rw [mul_div_assoc', mul_assoc, ← Complex.exp_add, this]
 
+/-- Forget the explicit normalization witnesses. -/
+theorem class_data (haL : ∀ j, E.a j ∈ L) (htL : ∀ j, E.t j ∉ L) (j₀ : Fin n) :
+    ∃ v b : ℂ, v ∉ L ∧ b ∈ L ∧ b ≠ 0 ∧ ∀ j, E.approx j j₀ →
+      (∃ c : k, E.t j = (E.mc j : ℂ) * v + c) ∧
+      (∃ β : k, β ≠ 0 ∧
+        (E.P j).eval (E.z j) * (Complex.exp v / b) ^ E.mc j = β) := by
+  obtain ⟨v, b, hvL, hbL, hb0, _, _, hdata⟩ := E.class_data_normalized haL htL j₀
+  exact ⟨v, b, hvL, hbL, hb0, hdata⟩
+
+
 /-- **§5, the component `Z_c`.** For the class of `j₀` (indexed by `{j // j ≈ j₀}`), the point
 `γ_c = ((z_j), v, e^v/b)` lies on `Γ_c`, defined over `k`; it lies on a unique irreducible
 component (the only prime between the ideal of `Γ_c` and the vanishing ideal of `γ_c`); that
 component is a curve; and `v ∉ 𝕃`. -/
-theorem section5_component (haL : ∀ j, E.a j ∈ L) (htL : ∀ j, E.t j ∉ L) (j₀ : Fin n) :
+theorem section5_component_normalized (haL : ∀ j, E.a j ∈ L) (htL : ∀ j, E.t j ∉ L) (j₀ : Fin n) :
     ∃ (Qk Pk : {j // E.approx j j₀} → Polynomial k) (c β : {j // E.approx j j₀} → k)
       (γ : Coord {j // E.approx j j₀} → ℂ),
       (∀ j, (Qk j).map (algebraMap k ℂ) = E.Q j) ∧ (∀ j, (Pk j).map (algebraMap k ℂ) = E.P j) ∧
       (∀ j, β j ≠ 0) ∧ (∀ j, γ (Sum.inl j) = E.z j) ∧ γ (Sum.inr 0) ∉ L ∧
+      (∃ b : ℂ, b ∈ L ∧ b ≠ 0 ∧ b ^ E.mc j₀ = E.a j₀ ∧
+        γ (Sum.inr 0) = E.t j₀ / (E.mc j₀ : ℂ) ∧
+        γ (Sum.inr 1) = Complex.exp (γ (Sum.inr 0)) / b) ∧
       gammaIdeal Qk Pk (fun j => E.mc j) c β ≤ RingHom.ker (MvPolynomial.aeval γ) ∧
       (∀ 𝔮 : Ideal (MvPolynomial (Coord {j // E.approx j j₀}) k), 𝔮.IsPrime →
         gammaIdeal Qk Pk (fun j => E.mc j) c β ≤ 𝔮 →
         𝔮 ≤ RingHom.ker (MvPolynomial.aeval γ) → 𝔮 = RingHom.ker (MvPolynomial.aeval γ)) ∧
       (∀ i, IsAlgebraic (IntermediateField.adjoin k {γ (Sum.inr 0)}) (γ i)) := by
   classical
-  obtain ⟨v, b, hvL, _, _, hdata⟩ := E.class_data haL htL j₀
+  obtain ⟨v, b, hvL, hbL, hb0, hvdef, hbpow, hdata⟩ := E.class_data_normalized haL htL j₀
   choose Qk hQk using fun j : {j // E.approx j j₀} => exists_lift_k (E.Q j) (E.Q_alg j)
   choose Pk hPk using fun j : {j // E.approx j j₀} => exists_lift_k (E.P j) (E.P_alg j)
   choose c hc using fun j : {j // E.approx j j₀} => (hdata j j.2).1
@@ -185,10 +199,27 @@ theorem section5_component (haL : ∀ j, E.a j ∈ L) (htL : ∀ j, E.t j ∉ L)
   haveI : Nonempty {j // E.approx j j₀} := ⟨⟨j₀, E.approx_equivalence.refl j₀⟩⟩
   have hv : Transcendental k (γ (Sum.inr 0)) := by
     rw [hγv]; exact not_isAlgebraic_k_of_not_mem_L hvL
-  refine ⟨Qk, Pk, c, β, γ, hQk, hPk, hβ0, hγx, by rw [hγv]; exact hvL, hJ,
+  refine ⟨Qk, Pk, c, β, γ, hQk, hPk, hβ0, hγx, by rw [hγv]; exact hvL,
+    ⟨b, hbL, hb0, hbpow, hγv.trans hvdef, by rw [hγv, hγy]⟩, hJ,
     fun 𝔮 h𝔮 hJ𝔮 hq => @unique_component _ _ _ Qk Pk (fun j => E.mc j) c β _ ℂ _ _ γ hQdeg hβ0 hm
       hv 𝔮 h𝔮 hJ𝔮 hq,
     fun i => curve_point γ hQdeg hβ0 hm hJ i⟩
+
+/-- Forget the explicit normalization witnesses. -/
+theorem section5_component (haL : ∀ j, E.a j ∈ L) (htL : ∀ j, E.t j ∉ L) (j₀ : Fin n) :
+    ∃ (Qk Pk : {j // E.approx j j₀} → Polynomial k) (c β : {j // E.approx j j₀} → k)
+      (γ : Coord {j // E.approx j j₀} → ℂ),
+      (∀ j, (Qk j).map (algebraMap k ℂ) = E.Q j) ∧ (∀ j, (Pk j).map (algebraMap k ℂ) = E.P j) ∧
+      (∀ j, β j ≠ 0) ∧ (∀ j, γ (Sum.inl j) = E.z j) ∧ γ (Sum.inr 0) ∉ L ∧
+      gammaIdeal Qk Pk (fun j => E.mc j) c β ≤ RingHom.ker (MvPolynomial.aeval γ) ∧
+      (∀ 𝔮 : Ideal (MvPolynomial (Coord {j // E.approx j j₀}) k), 𝔮.IsPrime →
+        gammaIdeal Qk Pk (fun j => E.mc j) c β ≤ 𝔮 →
+        𝔮 ≤ RingHom.ker (MvPolynomial.aeval γ) → 𝔮 = RingHom.ker (MvPolynomial.aeval γ)) ∧
+      (∀ i, IsAlgebraic (IntermediateField.adjoin k {γ (Sum.inr 0)}) (γ i)) := by
+  obtain ⟨Qk, Pk, c, β, γ, hQ, hP, hβ, hx, hv, _, hJ, hu, hc⟩ :=
+    E.section5_component_normalized haL htL j₀
+  exact ⟨Qk, Pk, c, β, γ, hQ, hP, hβ, hx, hv, hJ, hu, hc⟩
+
 
 end EqFamily
 

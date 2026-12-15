@@ -32,3 +32,8 @@ import LambertSchanuel.Paper
 #print axioms LambertSchanuel.Paper.corollary_4_4
 #print axioms LambertSchanuel.Paper.corollary_4_5
 #print axioms LambertSchanuel.Paper.binomial_criterion_section_1
+#print axioms LambertSchanuel.EqFamily.class_data_normalized
+#print axioms LambertSchanuel.EqFamily.section5_component_normalized
+#print axioms LambertSchanuel.EqFamily.section5_generic_normalized
+#print axioms LambertSchanuel.Paper.normalized_collision_iff
+#print axioms LambertSchanuel.Paper.normalized_collision_value
