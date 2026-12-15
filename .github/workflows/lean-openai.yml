@@ -1,14 +1,7 @@
 name: Lean CI - pinned OpenAI bridge
+# Manual only: the external closure takes 1-2 hours on hosted runners, so it is not
+# started by ordinary pushes. Run it from the Actions tab when the bridge changes.
 'on':
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/lean-openai.yml'
-      - 'integration/**'
-      - 'LambertSchanuel/RelativeUpper.lean'
-      - 'LambertSchanuel/RelativeRank.lean'
-      - 'scripts/build_integrated.sh'
-      - 'lean-toolchain'
   workflow_dispatch:
     inputs:
       mode:

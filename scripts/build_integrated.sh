@@ -23,7 +23,8 @@ test -f "$UPSTREAM/lean/OAI/NumberTheory/Transcendence/Schanuel.lean"
 [[ $(cat "$UPSTREAM/lean/lean-toolchain") == $(cat "$ROOT/lean-toolchain") ]]
 cp "$ROOT/lean-toolchain" "$WORK/lean-toolchain"
 mkdir -p "$WORK/LambertSchanuel"
-cp "$ROOT"/LambertSchanuel/*.lean "$WORK/LambertSchanuel/"
+# Copy the whole library, including subdirectories (Lindemann/, GelfondSchneider/).
+cp -R "$ROOT"/LambertSchanuel/. "$WORK/LambertSchanuel/"
 cp "$ROOT"/integration/*Bridge.lean "$WORK/LambertSchanuel/"
 cp "$ROOT"/integration/*Audit.lean "$WORK/"
 if [[ ! -e "$WORK/OAI" && ! -L "$WORK/OAI" ]]; then ln -s "$UPSTREAM/lean/OAI" "$WORK/OAI"; fi

@@ -2,7 +2,7 @@
 
 `Paper.lean` restates each numbered result of v6 with its full statement written out, and
 closes it with the existing proof. The kernel checks that each explicit statement is what was
-proved (`PaperAudit.lean`: 32 declarations, standard axioms only). Nothing checks that the
+proved (`audit/PaperAudit.lean`: 37 declarations, standard axioms only). Nothing checks that the
 statements mean what the article says. That is the reviewer's job, and the reviewer should
 not be one of the authors of the proofs (Claude, ChatGPT).
 
@@ -31,6 +31,8 @@ not be one of the authors of the proofs (Claude, ChatGPT).
 | Cor 4.4 | `corollary_4_4` |
 | Cor 4.5 | `corollary_4_5` |
 | §1 binomial criterion | `binomial_criterion_section_1` |
+| §5, explicit `v_c = t_c/m_c`, `w_c = e^{v_c}/b`, `b^{m_c} = a_c` | `EqFamily.section5_generic_normalized` |
+| §6, normalized exponents vs. common parameter | `normalized_collision_iff`, `normalized_collision_value` |
 | Remark 5.1 (effectivity), Table 1 | not formalized |
 
 ## Encoding choices to check
@@ -52,7 +54,8 @@ Each is also stated in the docstring of the declaration concerned.
    `W_0` on the reals.
 7. **Thm 1.6(iii).** The three families need not be assumed disjoint; that is concluded.
 8. **Thm 1.7.** A coincidence `s₁ = s₂` is encoded by a common `v` with `Q_j(z_j) = m_j v`;
-   the article's case is `m_j = D δ_j`. The Lean statement holds for all `m₁ > 0, m₂`, and
+   the article's case is `m_j = D δ_j`, and `normalized_collision_iff` proves that for these
+   `m_j` the two definitions of a nondegenerate collision agree, with `s = D v`. The Lean statement holds for all `m₁ > 0, m₂`, and
    does not need `a₂ ≠ 0`. "Pairwise distinct common normalized exponents" is the
    infiniteness of the set of `v`.
 9. **Prop 1.8.** The criterion allows any `a ∈ ℂ` (the article has `a ∈ k^×`).
@@ -68,6 +71,6 @@ Each is also stated in the docstring of the declaration concerned.
 
 ```
 lake build +LambertSchanuel.Paper
-lake env lean PaperAudit.lean > paper.log
-python3 scripts/check_axioms.py PaperAudit.lean paper.log
+lake env lean audit/PaperAudit.lean > paper.log
+python3 scripts/check_axioms.py audit/PaperAudit.lean paper.log
 ```

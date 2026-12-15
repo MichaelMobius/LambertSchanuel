@@ -1,50 +1,94 @@
 # LambertSchanuel
 
-Lean companion to *Algebraic Independence and Algebraic Relations of Exponential-Polynomial Constants over the Liouvillian Numbers, Assuming Schanuel's Conjecture*.
+A Lean 4 formalization of the article *Algebraic Independence and Algebraic Relations of
+Exponential-Polynomial Constants over the Liouvillian Numbers, Assuming Schanuel's
+Conjecture* (Michael Hurtado Enríquez).
 
-## Verification status (2026-12-14)
+## What is proved
 
-The Mathlib-only conditional development has passed a full CI audit of 195 named declarations at [ec7197fd](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49371982315). The separate [Claude branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49382129651) certifies the principal conditional theorems B, F, C, A, H(iii), and Corollary 4.2; its sources were integrated at `129da469`. The joint audit at [129da469](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49383469362) passed all 233 named audit entries (some repeated).
+The numbered results of the article are stated in full in
+[`LambertSchanuel/Paper.lean`](LambertSchanuel/Paper.lean), one declaration per result, each
+closed by the proofs in the rest of the library.
 
-Schanuel's conjecture is an explicit argument of the conditional theorems, not a new local axiom. This does **not** certify Schanuel itself or an unconditional theorem about π+e. The external bridge remains a separate build and verification obligation. See [COVERAGE.md](COVERAGE.md) for precise scope.
+- **Conditional results.** Schanuel's conjecture is the ordinary proposition
+  `SchanuelConjecture`. The conditional results take it as an explicit hypothesis
+  `hSC : SchanuelConjecture`, so they prove *implications*. The repository adds no axioms.
+- **Unconditional results.** These use no hypothesis: Theorem 1.7, Proposition 1.8, Lemma 2.1,
+  Lemma 3.1, the binomial criterion, and Remark 4.3 (via Gelfond–Schneider).
+- **Not formalized.** The effective procedure of Remark 5.1 and the numerical Table 1.
 
-## Pinned toolchain
+Every audited declaration depends only on `propext`, `Classical.choice` and `Quot.sound`.
+`scripts/check_axioms.py` fails if any other axiom appears, including `sorryAx`.
 
-- Lean: `leanprover/lean4:v4.34.1`
-- Mathlib: `d13f23b723b8a846827a245b89c10fc7d3f11612`
-- External OpenAI math checkout: `0a7d702ba75db81ba09de7600adeefcd637588c1`
+The kernel checks that each statement in `Paper.lean` is what was proved. It does not check
+that these statements say what the article means. [`PAPER_REVIEW.md`](PAPER_REVIEW.md) lists
+the encoding choices a reviewer should compare against the manuscript.
+
+## Toolchain
+
+- Lean `leanprover/lean4:v4.34.1`
+- Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`
+- All dependency revisions are pinned in `lake-manifest.json`.
 
 ## Reproduction
 
-Prerequisites: Bash, Git, Python 3, elan/Lean/Lake, network access and sufficient disk. On Windows use WSL.
+Prerequisites: Bash, Git, Python 3 and elan. On Windows, use WSL.
+
+```bash
+lake exe cache get
+lake build                                   # every module of the library
+lake env lean audit/PaperAudit.lean > paper.log
+python3 scripts/check_axioms.py audit/PaperAudit.lean paper.log
+```
+
+The full audit compiles each module and checks the axioms of every named declaration in
+`audit/`. GitHub Actions runs it on every push.
 
 ```bash
 bash scripts/build_conditional.sh --proof-steps
 ```
 
-This compiles the local modules and runs explicit `#print axioms` checks, allowing only `propext`, `Classical.choice`, and `Quot.sound`. Check the actual run results and logs, not just the presence of a proposition in `Targets.lean`. Counts of audit entries may include duplicate declarations and are not percentages of the article.
+## Layout
 
-## Main entry points
+| Path | Contents |
+|---|---|
+| `LambertSchanuel/Paper.lean` | The article's results, stated in full |
+| `LambertSchanuel/Targets.lean`, `Towers.lean` | Statement abbreviations (`…Goal`) used by the proofs |
+| `LambertSchanuel/*.lean` | Proofs (98 modules; `lake build` compiles all of them) |
+| `LambertSchanuel/Lindemann/` | Backport of Mathlib's Lindemann–Weierstrass theorem |
+| `LambertSchanuel/GelfondSchneider/` | Karatarakis–Wiedijk proof of the Gelfond–Schneider theorem |
+| `audit/` | `#print axioms` files, one per module or theme |
+| `scripts/` | Build and audit scripts and the axiom checker |
+| `integration/` | Experimental bridge to an external proof of Schanuel's conjecture (see below) |
+| `docs/` | Earlier coverage notes, statement audits and design notes, kept for the record |
 
-Import `LambertSchanuel.MainTheorems` for the integrated conditional classification and its consequences. `TheoremB.lean` proves the strong-field bound from finite reduced towers. `FCore.lean`, `FWeights.lean`, `FPairwise.lean`, `FSign.lean` and `FIndependence.lean` prove F by common monic factors, weighted degrees and specialization. `TheoremC.lean` and the Lang modules prove ideal descent. The parallel norm/resultant route is retained as certified auxiliary algebra, not asserted as a second complete proof of F.
+Some modules are certified auxiliary routes that `Paper.lean` does not use:
+`GlobalRelationReduction` and its dependencies (a norm/resultant route to Theorem 1.2), and
+`PiE` and `PiEIndependent` (conditional consequences about `π + e`). The root module imports
+them, so `lake build` checks them too.
 
-`PiE.lean` and `PiEIndependent.lean` contain certified implications about π+e, not an unconditional theorem. The [full review-branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49406043472) passed 261 entries, including Lin's general corollary and the corrected simple-extension norm formula. The [remaining-branch audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49410738161) passed 20 additional entries in the new Lindemann, examples/remarks and resultant-gcd audit files. Those sources are integrated; combined CI pending. The coprime direction of D is now unconditional under its explicit hypotheses.
+## External Schanuel bridge (experimental, not certified)
 
-## Optional external integration
-
-```bash
-bash scripts/build_integrated.sh --schanuel-only
-bash scripts/build_integrated.sh --main-theorems
-bash scripts/build_integrated.sh --pi-e-independent
-```
-
-The first command targets the native Schanuel bridge; the second composes it with the local main theorems and π+e. The third uses the pinned EulerPi module and the external theorem of algebraic independence of e and π, avoiding the general Schanuel closure. See the [independent verification report](https://math.mit.edu/~drew/schanuel/) (updated 2026-12-12: individual checks pass; native whole-closure replay still running). These are experimental build targets, **not certified external results**. The pinned checkout can be supplied through `OAI_CHECKOUT`. The dependency closure may exceed hosted CI resources. No upstream source is modified. Inspect logs and actual axiom reports before making any unconditional claim.
-
-The project still requires a statement-by-statement comparison with the manuscript, especially the geometric description in C and the infinitude assertion in E.
+`integration/` and `scripts/build_integrated.sh` try to compose the conditional theorems with
+the Lean proof of Schanuel's conjecture in the OpenAI `math` repository, pinned at
+`0a7d702ba75db81ba09de7600adeefcd637588c1`. That source is not vendored. The workflow
+`Lean CI - pinned OpenAI bridge` runs only on manual request, since the external closure takes
+one to two hours. So far no bridge build has succeeded, so **no unconditional conclusion is
+claimed** from it.
 
 ## Sources and attribution
 
-`LambertSchanuel/Lindemann/` contains a backport of Yuyang Zhao's Lindemann–Weierstrass formalization from Mathlib, with original copyright headers and Apache 2.0 license retained. The backport header identifies the upstream master snapshot by date (2026-12-14); an exact upstream revision remains to be recorded. See the [Mathlib repository](https://github.com/leanprover-community/mathlib4).
-
-External source: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1 (not vendored). The optional bridge imports the pinned source; this repository does not independently establish its correctness or successful compilation.
-
+- `LambertSchanuel/Lindemann/` is adapted from Mathlib's
+  `Mathlib/NumberTheory/Transcendental/Lindemann/` at revision
+  `7170c5959a4cb3b082b989384d39eb11aabb2708`, the last change to that directory before the
+  2026-12-14 snapshot. The author is Yuyang Zhao, under the Apache 2.0 license, and the
+  original headers are kept.
+- `LambertSchanuel/GelfondSchneider/` is adapted from the Gelfond–Schneider formalization by
+  Michail Karatarakis and Freek Wiedijk (arXiv:2603.24823), from branch `gs-statement` of
+  `github.com/mkaratarakis/mathlib4` at commit `898bdfe`, under the Apache 2.0 license. Changes:
+  - import paths;
+  - the vendored `House.lean` is renamed to the namespace `GSNumberField` to avoid clashes with
+    the pinned Mathlib;
+  - one ambiguous name is qualified.
+- Parts of the development were written with the assistance of AI systems (ChatGPT, Claude).
+  All proofs are checked by the Lean kernel.
