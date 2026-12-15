@@ -1,0 +1,5 @@
+import LambertSchanuel.EntireGrowth
+
+#print axioms LambertSchanuel.entire_norm_sphere_of_re_growth
+#print axioms LambertSchanuel.entire_high_derivative_zero_of_re_growth
+#print axioms LambertSchanuel.entire_eq_polynomial_of_re_growth

@@ -46,9 +46,7 @@ theorem hasDerivAt_poly_exp (A Q : ℂ[X]) (z : ℂ) :
     HasDerivAt (fun x => A.eval x * Complex.exp (Q.eval x))
       ((A.derivative + A * Q.derivative).eval z * Complex.exp (Q.eval z)) z := by
   have hd := (A.hasDerivAt z).mul ((Complex.hasDerivAt_exp (Q.eval z)).comp z (Q.hasDerivAt z))
-  convert hd using 1
-  simp only [Polynomial.eval_add, Polynomial.eval_mul]
-  ring
+  convert hd using 1 <;> (try simp only [Polynomial.eval_add, Polynomial.eval_mul]) <;> ring
 
 /-- No nonzero rational function equals the exponential of a nonconstant
 complex polynomial. Stated without division to include all complex points. -/
@@ -67,7 +65,7 @@ theorem no_rational_polynomial_exponential (A B Q : ℂ[X])
     intro z
     have hz := h z
     rw [hB, Polynomial.eval_zero] at hz
-    exact (mul_eq_zero.mp hz).resolve_right (Complex.exp_ne_zero _)
+    simpa only [Polynomial.eval_zero] using (mul_eq_zero.mp hz).resolve_right (Complex.exp_ne_zero _)
   have he : B.derivative * A - B * A.derivative = B * A * Q.derivative := by
     apply Polynomial.funext
     intro z

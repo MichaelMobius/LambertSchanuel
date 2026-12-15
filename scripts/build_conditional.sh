@@ -80,5 +80,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.InfiniteFibres InfiniteFibresAudit.lean infinite-fibres || status=1
   audit_module LambertSchanuel.ExpPolynomialObstruction ExpPolynomialObstructionAudit.lean exp-poly-obstruction || status=1
   audit_module LambertSchanuel.EntireLogarithm EntireLogarithmAudit.lean entire-logarithm || status=1
+  audit_module LambertSchanuel.EntireGrowth EntireGrowthAudit.lean entire-growth || status=1
   exit "$status"
 fi
