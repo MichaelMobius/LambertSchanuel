@@ -1,0 +1,7 @@
+import LambertSchanuel.PrincipalBranch
+
+#print axioms LambertSchanuel.real_lambert_strictMonoOn
+#print axioms LambertSchanuel.IsPrincipalLambert.unique
+#print axioms LambertSchanuel.isPrincipalLambert_log
+#print axioms LambertSchanuel.lambert_logNat_principal
+#print axioms LambertSchanuel.principal_value_logNat
