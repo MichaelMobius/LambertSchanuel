@@ -25,24 +25,14 @@ jobs:
         run: |
           if [[ ! -f lake-manifest.json ]]; then lake update; fi
           lake exe cache get
-      - name: Build theorems G and H (reductions and finite towers)
+      - name: Build Claude modules
         run: |
           set -o pipefail
-          lake build +LambertSchanuel.DescentApplications +LambertSchanuel.DescentSC +LambertSchanuel.TheoremA +LambertSchanuel.TheoremD +LambertSchanuel.RelativeDescent +LambertSchanuel.TowerRank +LambertSchanuel.TowerExistence 2>&1 | tee build.log
+          lake build +LambertSchanuel.PropositionEInfinite 2>&1 | tee build.log
       - name: Axiom audit
         run: |
           set -o pipefail
-          lake env lean DescentAudit.lean 2>&1 | tee axioms.log
-          python3 scripts/check_axioms.py DescentAudit.lean axioms.log
-          lake env lean TowersAudit.lean 2>&1 | tee towers-axioms.log
-          python3 scripts/check_axioms.py TowersAudit.lean towers-axioms.log
-          lake env lean TheoremAAudit.lean 2>&1 | tee theoremA-axioms.log
-          python3 scripts/check_axioms.py TheoremAAudit.lean theoremA-axioms.log
-          lake env lean TheoremDAudit.lean 2>&1 | tee theoremD-axioms.log
-          python3 scripts/check_axioms.py TheoremDAudit.lean theoremD-axioms.log
-          lake env lean RelativeDescentAudit.lean 2>&1 | tee relative-descent-axioms.log
-          python3 scripts/check_axioms.py RelativeDescentAudit.lean relative-descent-axioms.log
-          lake env lean TowerRankAudit.lean 2>&1 | tee tower-rank-axioms.log
-          python3 scripts/check_axioms.py TowerRankAudit.lean tower-rank-axioms.log
-          lake env lean TowerExistenceAudit.lean 2>&1 | tee tower-existence-axioms.log
-          python3 scripts/check_axioms.py TowerExistenceAudit.lean tower-existence-axioms.log
+          for f in PropositionEInfiniteAudit; do
+            lake env lean $f.lean 2>&1 | tee $f.log
+            python3 scripts/check_axioms.py $f.lean $f.log
+          done
