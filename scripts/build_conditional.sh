@@ -83,5 +83,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.EntireGrowth EntireGrowthAudit.lean entire-growth || status=1
   audit_module LambertSchanuel.EntireFiniteZeros EntireFiniteZerosAudit.lean entire-finite-zeros || status=1
   audit_module LambertSchanuel.ExpPolynomialInfinitude ExpPolynomialInfinitudeAudit.lean exp-poly-infinitude || status=1
+  audit_module LambertSchanuel.TheoremDNoDegree TheoremDNoDegreeAudit.lean theorem-d-no-degree || status=1
   exit "$status"
 fi
