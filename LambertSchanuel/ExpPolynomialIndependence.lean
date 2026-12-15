@@ -48,7 +48,7 @@ theorem exp_poly_sum_not_identically_zero {ι : Type*} [DecidableEq ι]
           (hA i (Finset.mem_insert_self _ _))
           (hA j (Finset.mem_insert_of_mem hj))
           (hQ i (Finset.mem_insert_self _ _) j (Finset.mem_insert_of_mem hj)
-            (fun hij => hi (hij ▸ hj)))
+            (fun hij => hi (hij.symm ▸ hj)))
       apply ih B hs hB
         (fun j hj k hk hjk => hQ j (Finset.mem_insert_of_mem hj)
           k (Finset.mem_insert_of_mem hk) hjk)
