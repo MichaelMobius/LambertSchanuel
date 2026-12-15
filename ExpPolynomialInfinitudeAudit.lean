@@ -6,3 +6,4 @@ import LambertSchanuel.ExpPolynomialInfinitude
 #print axioms LambertSchanuel.finite_zero_exp_polynomial_factorization
 #print axioms LambertSchanuel.infinite_exp_poly_solutions
 #print axioms LambertSchanuel.infinite_E_collisions
+#print axioms LambertSchanuel.infinite_nondegenerate_exp_poly_solutions
