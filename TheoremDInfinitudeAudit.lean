@@ -1,0 +1,9 @@
+import LambertSchanuel.TheoremDInfinitude
+
+#print axioms LambertSchanuel.common_root_of_padded_resultant_zero
+#print axioms LambertSchanuel.fPoly_specialization
+#print axioms LambertSchanuel.gPoly_specialization
+#print axioms LambertSchanuel.solution_of_evalVY_Hres_eq_zero
+#print axioms LambertSchanuel.evalVY_exp_sum
+#print axioms LambertSchanuel.infinite_bipoly_exp_zeros
+#print axioms LambertSchanuel.theoremD_infinite_parameters_of_common_factor
