@@ -1,0 +1,4 @@
+import LambertSchanuel.NormLemma31Multi
+
+#print axioms LambertSchanuel.affine_change_of_variables
+#print axioms LambertSchanuel.lemma31_multivariable
