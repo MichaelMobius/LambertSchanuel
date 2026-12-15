@@ -1,0 +1,6 @@
+import LambertSchanuel.PropositionEInfinite
+
+#print axioms LambertSchanuel.exists_comp_of_mul_comp
+#print axioms LambertSchanuel.exists_comp_of_mem_adjoin
+#print axioms LambertSchanuel.exists_comp_of_generator
+#print axioms LambertSchanuel.propositionE_infinite
