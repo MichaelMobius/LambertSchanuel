@@ -91,5 +91,6 @@ if [[ ${1:-} == --proof-steps ]]; then
   audit_module LambertSchanuel.PropositionEInfinite PropositionEInfiniteAudit.lean proposition-e-infinite || status=1
   audit_module LambertSchanuel.UniqueComponent UniqueComponentAudit.lean unique-component || status=1
   audit_module LambertSchanuel.TwoBlock TwoBlockAudit.lean two-block || status=1
+  audit_module LambertSchanuel.Section5 Section5Audit.lean section-5 || status=1
   exit "$status"
 fi
