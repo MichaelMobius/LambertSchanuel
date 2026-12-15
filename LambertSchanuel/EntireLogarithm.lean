@@ -25,8 +25,9 @@ theorem exists_entire_logarithm_at (f : ℂ → ℂ)
   have hH (z : ℂ) : HasDerivAt H 0 z := by
     have hh := (hf z).hasDerivAt.mul
       ((Complex.hasDerivAt_exp (-g z)).comp z (hg' z).neg)
-    convert hh using 1
-    field_simp [hn z] <;> ring
+    change HasDerivAt H (deriv f z * Complex.exp (-g z) +
+      f z * (Complex.exp (-g z) * -(deriv f z / f z))) z at hh
+    convert hh using 1 <;> field_simp [hn z] <;> ring
   have hHd : Differentiable ℂ H := fun z => (hH z).differentiableAt
   have hconst (z : ℂ) : H z = H z₀ :=
     is_const_of_deriv_eq_zero hHd (fun w => (hH w).deriv) z z₀
