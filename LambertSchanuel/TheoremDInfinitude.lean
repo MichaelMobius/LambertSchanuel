@@ -357,8 +357,7 @@ theorem isRelPrime_of_resultant_ne_zero_of_isUnit_coeff_zero
   have hinj : Function.Injective φ := IsFractionRing.injective R K
   have hf0 : f ≠ 0 := by
     intro h
-    apply not_isUnit_zero (R := R)
-    simpa only [h, Polynomial.coeff_zero] using hf
+    exact not_isUnit_zero (by simpa only [h, Polynomial.coeff_zero] using hf)
   have hfmap : f.map φ ≠ 0 := (Polynomial.map_ne_zero_iff hinj).mpr hf0
   have hrmap : resultant (f.map φ) (g.map φ) ≠ 0 := by
     intro hz
@@ -397,7 +396,7 @@ theorem Hres_isRelPrime_iff_resultant_ne_zero
     (hQ₁ : 0 < Q₁.natDegree) (ha₁ : a₁ ≠ 0) (hm₁ : 0 < m₁) :
     IsRelPrime (Hres P₁ Q₁ a₁ m₁) (Hres P₂ Q₂ a₂ m₂) ↔
       resultant (Hres P₁ Q₁ a₁ m₁) (Hres P₂ Q₂ a₂ m₂) ≠ 0 := by
-  have hu := Hres_constantCoeff_isUnit (P := P₁) hQ₁ ha₁ hm₁
+  have hu := Hres_constantCoeff_isUnit P₁ Q₁ a₁ m₁ hQ₁ ha₁ hm₁
   refine ⟨fun h => resultant_ne_zero_of_isRelPrime (Or.inl ?_) h,
     isRelPrime_of_resultant_ne_zero_of_isUnit_coeff_zero hu⟩
   intro h
