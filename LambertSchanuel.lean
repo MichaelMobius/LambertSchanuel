@@ -1,2 +1,3 @@
 import LambertSchanuel.Arith
 import LambertSchanuel.Targets
+import LambertSchanuel.Paper
