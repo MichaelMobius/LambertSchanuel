@@ -28,11 +28,11 @@ jobs:
       - name: Build Claude modules
         run: |
           set -o pipefail
-          lake build +LambertSchanuel.PropositionEInfinite +LambertSchanuel.PrincipalBranch +LambertSchanuel.UniqueComponent +LambertSchanuel.TwoBlock +LambertSchanuel.Section5 +LambertSchanuel.Product +LambertSchanuel.Section5Final 2>&1 | tee build.log
+          lake build +LambertSchanuel.PropositionEInfinite +LambertSchanuel.PrincipalBranch +LambertSchanuel.UniqueComponent +LambertSchanuel.TwoBlock +LambertSchanuel.Section5 +LambertSchanuel.Product +LambertSchanuel.Section5Final +LambertSchanuel.NormLemma31Multi 2>&1 | tee build.log
       - name: Axiom audit
         run: |
           set -o pipefail
-          for f in PropositionEInfiniteAudit PrincipalBranchAudit UniqueComponentAudit TwoBlockAudit Section5Audit Section5FinalAudit; do
+          for f in PropositionEInfiniteAudit PrincipalBranchAudit UniqueComponentAudit TwoBlockAudit Section5Audit Section5FinalAudit NormLemma31MultiAudit; do
             lake env lean $f.lean 2>&1 | tee $f.log
             python3 scripts/check_axioms.py $f.lean $f.log
           done
