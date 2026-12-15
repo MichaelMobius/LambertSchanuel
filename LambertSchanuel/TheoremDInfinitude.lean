@@ -226,4 +226,36 @@ theorem theoremD_infinite_parameters
     (two_support_of_nonunit_dvd_unit_constant h₁
       (Hres_constantCoeff_isUnit P₁ Q₁ a₁ m₁ hQ₁ ha₁ hm₁) hH)
 
+/-- Infinitely many distinct pairs, rather than only infinitely many
+parameters. The parameter is recovered uniquely from the first coordinate
+because the first normalization integer is positive. -/
+theorem theoremD_infinite_pairs
+    {P₁ Q₁ P₂ Q₂ : (k : Type)[X]} {a₁ a₂ : k} {m₁ m₂ : ℕ}
+    (hQ₁ : 0 < Q₁.natDegree) (hQ₂ : 0 < Q₂.natDegree)
+    (ha₁ : a₁ ≠ 0) (hm₁ : 0 < m₁)
+    (H : BiPoly) (hH : ¬ IsUnit H)
+    (h₁ : H ∣ Hres P₁ Q₁ a₁ m₁) (h₂ : H ∣ Hres P₂ Q₂ a₂ m₂) :
+    {p : ℂ × ℂ | ∃ v : ℂ, v ≠ 0 ∧
+      (Q₁.map (algebraMap k ℂ)).eval p.1 = (m₁ : ℂ) * v ∧
+      (P₁.map (algebraMap k ℂ)).eval p.1 * Complex.exp ((m₁ : ℂ) * v) = (a₁ : ℂ) ∧
+      (Q₂.map (algebraMap k ℂ)).eval p.2 = (m₂ : ℂ) * v ∧
+      (P₂.map (algebraMap k ℂ)).eval p.2 * Complex.exp ((m₂ : ℂ) * v) = (a₂ : ℂ)}.Infinite := by
+  let T := {p : ℂ × ℂ | ∃ v : ℂ, v ≠ 0 ∧
+      (Q₁.map (algebraMap k ℂ)).eval p.1 = (m₁ : ℂ) * v ∧
+      (P₁.map (algebraMap k ℂ)).eval p.1 * Complex.exp ((m₁ : ℂ) * v) = (a₁ : ℂ) ∧
+      (Q₂.map (algebraMap k ℂ)).eval p.2 = (m₂ : ℂ) * v ∧
+      (P₂.map (algebraMap k ℂ)).eval p.2 * Complex.exp ((m₂ : ℂ) * v) = (a₂ : ℂ)}
+  let recover : ℂ × ℂ → ℂ :=
+    fun p => (Q₁.map (algebraMap k ℂ)).eval p.1 / (m₁ : ℂ)
+  have hv := theoremD_infinite_parameters hQ₁ hQ₂ ha₁ hm₁ H hH h₁ h₂
+  apply Set.Infinite.of_image recover
+  apply hv.mono
+  intro v hv'
+  rcases hv' with ⟨hv0, z₁, z₂, hz₁, hz₁', hz₂, hz₂'⟩
+  refine ⟨(z₁, z₂), ⟨v, hv0, hz₁, hz₁', hz₂, hz₂'⟩, ?_⟩
+  change (Q₁.map (algebraMap k ℂ)).eval z₁ / (m₁ : ℂ) = v
+  have hm : (m₁ : ℂ) ≠ 0 := by exact_mod_cast hm₁.ne'
+  apply (div_eq_iff hm).mpr
+  rw [hz₁, mul_comm]
+
 end LambertSchanuel
