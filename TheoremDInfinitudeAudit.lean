@@ -13,3 +13,6 @@ import LambertSchanuel.TheoremDInfinitude
 #print axioms LambertSchanuel.theoremD_infinite_pairs
 #print axioms LambertSchanuel.DCollisionPairs_transcendental
 #print axioms LambertSchanuel.theoremD_collision_dichotomy
+
+#print axioms LambertSchanuel.isRelPrime_of_resultant_ne_zero_of_isUnit_coeff_zero
+#print axioms LambertSchanuel.Hres_isRelPrime_iff_resultant_ne_zero
