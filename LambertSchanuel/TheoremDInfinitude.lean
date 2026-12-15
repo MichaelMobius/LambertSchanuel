@@ -2,8 +2,7 @@ import LambertSchanuel.TheoremDNoDegree
 import LambertSchanuel.ExpPolynomialSumZeros
 
 /-! Converse resultant specialization and the common-factor direction of D.
-The support condition is explicit until its automatic validity for common
-nonunit factors of the article's resultants has been proved. -/
+A unit constant coefficient rules out one-term nonunit common factors. -/
 namespace LambertSchanuel
 open Polynomial
 open scoped BigOperators
@@ -147,7 +146,7 @@ theorem two_support_of_nonunit_dvd_unit_constant {H F : BiPoly}
   obtain ⟨G, hG⟩ := hd
   have hc : IsUnit (H.coeff 0) := by
     have hu : IsUnit (H.coeff 0 * G.coeff 0) := by
-      simpa [hG, Polynomial.coeff_mul] using hF
+      simpa only [hG, Polynomial.mul_coeff_zero] using hF
     exact isUnit_of_mul_isUnit_left hu
   have h0 : 0 ∈ H.support := Polynomial.mem_support_iff.mpr hc.ne_zero
   by_contra! h
@@ -167,7 +166,7 @@ constant coefficient as a polynomial over k[V]. -/
 theorem Hres_constantCoeff_isUnit (P Q : (k : Type)[X]) (a : k) (m : ℕ)
     (hQ : 0 < Q.natDegree) (ha : a ≠ 0) (hm : 0 < m) :
     IsUnit ((Hres P Q a m).coeff 0) := by
-  let e : BiPoly →+* Polynomial k := Polynomial.evalRingHom 0
+  let e : BiPoly →+* Polynomial k := Polynomial.constantCoeff
   have hc : e.comp (algebraMap k BiPoly) = Polynomial.C := by
     ext c
     simp [e, Polynomial.algebraMap_apply]
@@ -195,7 +194,7 @@ theorem Hres_constantCoeff_isUnit (P Q : (k : Type)[X]) (a : k) (m : ℕ)
       (Polynomial.C Q.leadingCoeff) ^ (gPoly P a m).natDegree *
         (Polynomial.C (-a)) ^ (fPoly Q m).natDegree := by
     calc
-      _ = e (Hres P Q a m) := by simp [e, Polynomial.coeff_zero_eq_eval_zero]
+      _ = e (Hres P Q a m) := rfl
       _ = resultant ((fPoly Q m).map e) ((gPoly P a m).map e)
           (fPoly Q m).natDegree (gPoly P a m).natDegree := by
         rw [Polynomial.resultant_map_map]
@@ -257,5 +256,84 @@ theorem theoremD_infinite_pairs
   have hm : (m₁ : ℂ) ≠ 0 := by exact_mod_cast hm₁.ne'
   apply (div_eq_iff hm).mpr
   rw [hz₁, mul_comm]
+
+/-- Nondegenerate collision pairs in the positive integer normalization
+of Theorem D. No requirement that the two coordinates differ is imposed:
+the two equations may be different, or may coincide. -/
+def DCollisionPairs (P₁ Q₁ P₂ Q₂ : Polynomial k) (a₁ a₂ : k) (m₁ m₂ : ℕ) :
+    Set (ℂ × ℂ) :=
+  {p | ∃ v : ℂ, v ≠ 0 ∧
+      (Q₁.map (algebraMap k ℂ)).eval p.1 = (m₁ : ℂ) * v ∧
+      (P₁.map (algebraMap k ℂ)).eval p.1 * Complex.exp ((m₁ : ℂ) * v) = (a₁ : ℂ) ∧
+      (Q₂.map (algebraMap k ℂ)).eval p.2 = (m₂ : ℂ) * v ∧
+      (P₂.map (algebraMap k ℂ)).eval p.2 * Complex.exp ((m₂ : ℂ) * v) = (a₂ : ℂ)}
+
+/-- Both coordinates of every nondegenerate collision are transcendental
+for algebraic nonzero targets and positive normalizations. -/
+theorem DCollisionPairs_transcendental
+    {P₁ Q₁ P₂ Q₂ : Polynomial k} {a₁ a₂ : k} {m₁ m₂ : ℕ}
+    (hQ₁ : 0 < Q₁.natDegree) (hQ₂ : 0 < Q₂.natDegree)
+    (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
+    {p : ℂ × ℂ} (hp : p ∈ DCollisionPairs P₁ Q₁ P₂ Q₂ a₁ a₂ m₁ m₂) :
+    ¬ IsAlgebraic ℚ p.1 ∧ ¬ IsAlgebraic ℚ p.2 := by
+  obtain ⟨v, hv, h₁, h₁', h₂, h₂'⟩ := hp
+  have ht := transcendental_of_collision hermiteLindemann ha₁ hm₁ hQ₁ hv h₁ h₁'
+  have aux (Q : Polynomial k) (m : ℕ) (hm : 0 < m) (z : ℂ)
+      (hz : (Q.map (algebraMap k ℂ)).eval z = (m : ℂ) * v) :
+      ¬ IsAlgebraic ℚ z := by
+    intro halg
+    have hzmem : z ∈ k := mem_algebraicClosure_iff.mpr halg
+    have hQmem : (Q.map (algebraMap k ℂ)).eval z ∈ k := by
+      have he : (Q.map (algebraMap k ℂ)).eval z =
+          algebraMap k ℂ (Polynomial.aeval (⟨z, hzmem⟩ : k) Q) := by
+        rw [← Polynomial.aeval_algebraMap_apply, Polynomial.aeval_def,
+          Polynomial.eval₂_eq_eval_map]
+        rfl
+      rw [he]
+      exact (Polynomial.aeval (⟨z, hzmem⟩ : k) Q).2
+    have hm0 : (m : ℂ) ≠ 0 := by exact_mod_cast hm.ne'
+    have hma : IsAlgebraic ℚ ((m : ℂ) * v) := by
+      rw [← hz]
+      exact mem_algebraicClosure_iff.mp hQmem
+    apply ht
+    have he : ((m : ℂ) * v) / (m : ℂ) = v := by
+      apply (div_eq_iff hm0).mpr
+      ring
+    rw [← he]
+    exact hma.div (isAlgebraic_natCast m)
+  exact ⟨aux Q₁ m₁ hm₁ p.1 h₁, aux Q₂ m₂ hm₂ p.2 h₂⟩
+
+/-- The two directions of Theorem D in one statement: relative primality
+is equivalent to an empty nondegenerate collision set; failure of relative
+primality is equivalent to an infinite collision set. -/
+theorem theoremD_collision_dichotomy
+    {P₁ Q₁ P₂ Q₂ : Polynomial k} {a₁ a₂ : k} {m₁ m₂ : ℕ}
+    (hQ₁ : 0 < Q₁.natDegree) (hQ₂ : 0 < Q₂.natDegree)
+    (ha₁ : a₁ ≠ 0) (hm₁ : 0 < m₁) :
+    (IsRelPrime (Hres P₁ Q₁ a₁ m₁) (Hres P₂ Q₂ a₂ m₂) ↔
+      DCollisionPairs P₁ Q₁ P₂ Q₂ a₁ a₂ m₁ m₂ = ∅) ∧
+    (¬ IsRelPrime (Hres P₁ Q₁ a₁ m₁) (Hres P₂ Q₂ a₂ m₂) ↔
+      (DCollisionPairs P₁ Q₁ P₂ Q₂ a₁ a₂ m₁ m₂).Infinite) := by
+  classical
+  have hempty (hr : IsRelPrime (Hres P₁ Q₁ a₁ m₁) (Hres P₂ Q₂ a₂ m₂)) :
+      DCollisionPairs P₁ Q₁ P₂ Q₂ a₁ a₂ m₁ m₂ = ∅ := by
+    apply Set.eq_empty_iff_forall_notMem.mpr
+    intro p hp
+    obtain ⟨v, hv, h₁, h₁', h₂, h₂'⟩ := hp
+    exact theoremD_gcd_no_degree ha₁ hm₁ hQ₁ hQ₂ hr hv h₁ h₁' h₂ h₂'
+  have hinfinite (hr : ¬ IsRelPrime (Hres P₁ Q₁ a₁ m₁) (Hres P₂ Q₂ a₂ m₂)) :
+      (DCollisionPairs P₁ Q₁ P₂ Q₂ a₁ a₂ m₁ m₂).Infinite := by
+    simp only [IsRelPrime, not_forall] at hr
+    obtain ⟨H, h₁, h₂, hH⟩ := hr
+    exact theoremD_infinite_pairs hQ₁ hQ₂ ha₁ hm₁ H hH h₁ h₂
+  refine ⟨⟨hempty, ?_⟩, ⟨hinfinite, ?_⟩⟩
+  · intro he
+    by_contra hn
+    have hi := hinfinite hn
+    rw [he] at hi
+    exact hi Set.finite_empty
+  · intro hi hr
+    rw [hempty hr] at hi
+    exact hi Set.finite_empty
 
 end LambertSchanuel
