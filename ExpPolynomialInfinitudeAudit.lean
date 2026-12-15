@@ -1,0 +1,8 @@
+import LambertSchanuel.ExpPolynomialInfinitude
+
+#print axioms LambertSchanuel.polynomial_norm_growth
+#print axioms LambertSchanuel.polynomial_norm_lower_outside
+#print axioms LambertSchanuel.residual_log_re_growth
+#print axioms LambertSchanuel.finite_zero_exp_polynomial_factorization
+#print axioms LambertSchanuel.infinite_exp_poly_solutions
+#print axioms LambertSchanuel.infinite_E_collisions
