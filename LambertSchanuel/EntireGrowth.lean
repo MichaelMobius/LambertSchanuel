@@ -24,13 +24,13 @@ theorem entire_norm_sphere_of_re_growth (f : ℂ → ℂ)
   have hM : 0 < M := by dsimp [M]; positivity
   have hmap : Set.MapsTo f (Metric.ball 0 (2 * r)) {w : ℂ | w.re ≤ M} := by
     intro w hw
-    have hw' : ‖w‖ < 2 * r := Metric.mem_ball_zero_iff.mp hw
+    have hw' : ‖w‖ < 2 * r := by simpa [Metric.mem_ball, dist_eq_norm] using hw
     change (f w).re ≤ M
     apply (hb w).trans
     dsimp [M]
     gcongr
   have hzball : z ∈ Metric.ball 0 (2 * r) := by
-    rw [Metric.mem_ball_zero_iff, hz']
+    rw [Metric.mem_ball, dist_eq_norm, sub_zero, hz']
     linarith
   have he := Complex.borelCaratheodory hM hf.differentiableOn hmap
     (by linarith : 0 < 2 * r) hzball
@@ -75,7 +75,10 @@ theorem entire_high_derivative_zero_of_re_growth (f : ℂ → ℂ)
   rw [pow_succ] at hh
   have hh' : (d * r) * r ^ m ≤ ((n.factorial : ℝ) * K) * r ^ m := by
     convert hh using 1 <;> ring
-  have hle := (mul_le_mul_right₀ (pow_pos hr0 m)).mp hh'
+  have hle : d * r ≤ (n.factorial : ℝ) * K := by
+    by_contra! hbad
+    have hhbad := mul_lt_mul_of_pos_right hbad (pow_pos hr0 m)
+    exact (not_lt_of_ge hh') hhbad
   have hrEq : d * r = d + (n.factorial : ℝ) * K := by
     dsimp [r]
     field_simp
@@ -94,7 +97,9 @@ theorem entire_eq_polynomial_of_re_growth (f : ℂ → ℂ)
   have ht := Complex.taylorSeries_eq_of_entire' (c := 0) (z := z) hf
   simp only [sub_zero] at ht
   rw [tsum_eq_sum (s := Finset.range (m+1))] at ht
-  · simpa [p, Polynomial.eval_monomial] using ht
+  · dsimp [p]
+    rw [Polynomial.eval_finset_sum]
+    simpa only [Polynomial.eval_monomial] using ht
   · intro n hn
     have hmn : m < n := by
       simp only [Finset.mem_range] at hn
