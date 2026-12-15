@@ -37,7 +37,9 @@ theorem exp_poly_sum_norm_bound {ι : Type*} [DecidableEq ι]
       linarith
   have hterm (i : ι) (hi : i ∈ s) :
       ‖(A i).eval z * Complex.exp ((Q i).eval z)‖ ≤ Real.exp (4 * K * T) := by
-    have hm : max (A i).natDegree (Q i).natDegree ≤ m := Finset.le_sup hi
+    have hm : max (A i).natDegree (Q i).natDegree ≤ m := by
+      dsimp [m]
+      exact Finset.le_sup (f := fun j : ι => max (A j).natDegree (Q j).natDegree) hi
     have hsum : CA i + CQ i ≤ ∑ j ∈ s, (CA j + CQ j) :=
       Finset.single_le_sum (f := fun j => CA j + CQ j)
         (fun j _ => add_nonneg (hCA j).le (hCQ j).le) hi
