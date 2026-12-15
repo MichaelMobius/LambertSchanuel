@@ -1,0 +1,5 @@
+import LambertSchanuel.ExpPolynomialSumZeros
+
+#print axioms LambertSchanuel.exp_poly_sum_norm_bound
+#print axioms LambertSchanuel.entire_finite_order_factorization
+#print axioms LambertSchanuel.infinite_exp_poly_sum_zeros
