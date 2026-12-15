@@ -173,4 +173,22 @@ theorem infinite_E_collisions (A B g : ℂ[X]) (a : ℂ)
       (B.comp g).eval p.1 = (B.comp g).eval p.2 ∧ (B.comp g).eval p.1 ≠ 0}.Infinite :=
   infinite_E_collisions_of_factorization finite_zero_exp_polynomial_factorization A B g a hA hB hg ha
 
+/-- Infinitude survives removal of the degenerate zero-exponent solutions. -/
+theorem infinite_nondegenerate_exp_poly_solutions (P Q : ℂ[X]) (a : ℂ)
+    (hP : P ≠ 0) (hQ : 0 < Q.natDegree) (ha : a ≠ 0) :
+    {z : ℂ | P.eval z * Complex.exp (Q.eval z) = a ∧ Q.eval z ≠ 0}.Infinite := by
+  classical
+  have hQ0 : Q ≠ 0 := by
+    intro h
+    rw [h, Polynomial.natDegree_zero] at hQ
+    omega
+  have hfin : Set.Finite {z : ℂ | Q.eval z = 0} := by
+    refine Q.roots.toFinset.finite_toSet.subset ?_
+    intro z hz
+    change z ∈ Q.roots.toFinset
+    rw [Multiset.mem_toFinset, Polynomial.mem_roots hQ0]
+    exact hz
+  exact ((infinite_exp_poly_solutions P Q a hP hQ ha).sdiff hfin).mono
+    (by intro z hz; exact ⟨hz.1, hz.2⟩)
+
 end LambertSchanuel
