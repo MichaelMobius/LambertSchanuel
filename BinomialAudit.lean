@@ -1,0 +1,5 @@
+import LambertSchanuel.Binomial
+
+#print axioms LambertSchanuel.exists_pow_of_not_irreducible
+#print axioms LambertSchanuel.exists_C_mul_pow_of_ratFunc
+#print axioms LambertSchanuel.binomial_criterion
