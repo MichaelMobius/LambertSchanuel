@@ -45,10 +45,11 @@ The exact tower step dichotomy and degenerate collisions in `RemainingElementary
 
 - [Final Claude audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49552401693): 32 entries passed, including `EqFamily.section5_generic`, `lemma31_multivariable`, and `binomial_criterion`. Sources integrated without modification; new joint audit pending.
 
+- [Gelfond–Schneider and Remark 4.3 audit](https://github.com/MichaelMobius/LambertSchanuel/actions/runs/49558019517): six declarations certified with standard axioms only, including `self_power_isAlgebraic_iff`, `unconditional_self_power`, and `transcendental_exp_pi`. Twelve source/audit files integrated from `c6b4b4c` at `9ab2b299`; joint audit pending.
+
 ## Remaining obligations
 
 - Run the joint audit at the final integrated commit and reconcile actual theorem statements and manuscript hypotheses, including D/E normalization and C geometric scope.
-- Remark 4.3: unconditional algebraic iff natural solution of self-power equation via Gelfond–Schneider; no certified integration yet.
 - Update manuscript Section 8 and record exact final commit after joint CI.
 - Verify the pinned external bridge and full dependency closure independently before any unconditional claim.
 - The alternative norm-based F proof is not assembled into a second complete proof. The specialization proof already supplies the conditional F target.
