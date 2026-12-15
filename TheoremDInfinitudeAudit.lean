@@ -11,3 +11,5 @@ import LambertSchanuel.TheoremDInfinitude
 #print axioms LambertSchanuel.Hres_constantCoeff_isUnit
 #print axioms LambertSchanuel.theoremD_infinite_parameters
 #print axioms LambertSchanuel.theoremD_infinite_pairs
+#print axioms LambertSchanuel.DCollisionPairs_transcendental
+#print axioms LambertSchanuel.theoremD_collision_dichotomy
