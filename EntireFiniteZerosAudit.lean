@@ -1,0 +1,6 @@
+import LambertSchanuel.EntireFiniteZeros
+
+#print axioms LambertSchanuel.entire_meromorphicOrder_ne_top
+#print axioms LambertSchanuel.entire_divisor_finite
+#print axioms LambertSchanuel.nonnegative_divisor_polynomial
+#print axioms LambertSchanuel.entire_extract_finite_zeros
