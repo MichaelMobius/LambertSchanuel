@@ -2,7 +2,7 @@
 
 A Lean 4 formalization of the article *Algebraic Independence and Algebraic Relations of
 Exponential-Polynomial Constants over the Liouvillian Numbers, Assuming Schanuel's
-Conjecture* (Michael Hurtado Enríquez).
+Conjecture* (Michael Hurtado, Pontificia Universidad Católica del Perú).
 
 ## What is proved
 
