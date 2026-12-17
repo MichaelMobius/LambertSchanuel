@@ -57,8 +57,8 @@ The reference run is at commit `88c2ca4` (GitHub Actions run `50056450789`, work
 A local run at the same commit, on a different machine, produced an export with the same
 SHA-256, and the same results.
 
-The numbers of declarations differ only because `nanoda` also counts auxiliary declarations
-(constructors, recursors) that the other checkers do not count separately.
+The declaration counts differ between `nanoda` (69,814) and `con-leche`/`con-ron` (67,564).
+The checkers count declarations differently, and the difference has not been traced.
 
 ## What this does not check
 
