@@ -38,18 +38,27 @@ Schanuel's conjecture (https://math.mit.edu/~drew/schanuel/).
 
 ## Result
 
-All five checkers accept the full closure of all 37 statements; the CI record is
-`logs/kernels.md`, uploaded by the workflow *Lean CI - independent kernel check*.
+All five checkers accept the full closure of all 37 statements.
 
-First local run, at commit `c20f4c3` on 2 cores:
+The reference run is at commit `88c2ca4` (GitHub Actions run `50056450789`, workflow
+*Lean CI - independent kernel check*):
 
 | | |
 |---|---|
-| Export | 537 MB, 10.0 million lines |
-| `con-leche`, `con-ron` | 67,564 declarations accepted |
-| `nanoda` | 69,814 declarations, no type errors, only the three permitted axioms |
-| `leanchecker`, `leanchecker-paranoid` | accepted |
-| Time | under 3 min per checker |
+| Export | 537,471,478 bytes, 10,031,768 lines |
+| SHA-256 of the export | `1f4c450137bc3d34c2255f1acb1b8fe8735cf61c95b8691d5ff73e952d12d83d` |
+| Sanity check | every checker accepts the correct export and rejects the tampered one; `con-leche`, `con-ron` and `nanoda` reject `sorry` |
+| `con-leche` | 67,564 declarations accepted (17 s) |
+| `con-ron` | 67,564 declarations accepted (12 s) |
+| `nanoda` | 69,814 declarations, no type errors, only the three permitted axioms (23 s) |
+| `leanchecker` | accepted (89 s) |
+| `leanchecker-paranoid` | accepted (105 s) |
+
+A local run at the same commit, on a different machine, produced an export with the same
+SHA-256, and the same results.
+
+The numbers of declarations differ only because `nanoda` also counts auxiliary declarations
+(constructors, recursors) that the other checkers do not count separately.
 
 ## What this does not check
 
