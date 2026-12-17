@@ -48,6 +48,15 @@ The full audit compiles each module and checks the axioms of every named declara
 bash scripts/build_conditional.sh --proof-steps
 ```
 
+## Independent kernel check
+
+`scripts/kernel_check.sh` exports the full closure of the 37 audited statements, Mathlib
+included, with lean4export. Five type checkers from the official Lean release then re-check
+it: `con-leche`, `con-ron`, `nanoda`, `leanchecker` and `leanchecker-paranoid`. A sanity
+check first makes each checker reject a tampered export. All five accept the closure; see
+[`VERIFICATION.md`](VERIFICATION.md). The workflow *Lean CI - independent kernel check* runs
+it on every change to the library.
+
 ## Layout
 
 | Path | Contents |

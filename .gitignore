@@ -3,3 +3,4 @@
 logs/
 *.olean
 *.ilean
+kcheck/

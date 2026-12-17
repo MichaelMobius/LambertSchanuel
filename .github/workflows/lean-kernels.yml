@@ -1,0 +1,56 @@
+name: Lean CI - independent kernel check
+
+# Re-checks the full closure of the manuscript-level statements (audit/PaperAudit.lean)
+# with five type checkers bundled in an official Lean release: con-leche, con-ron, nanoda,
+# leanchecker and leanchecker-paranoid. See scripts/kernel_check.sh and VERIFICATION.md.
+'on':
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'LambertSchanuel/**'
+      - 'audit/PaperAudit.lean'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'scripts/kernel_check.sh'
+      - '.github/workflows/lean-kernels.yml'
+
+concurrency:
+  group: lean-kernels-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kernels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        run: |
+          for i in 1 2 3; do lake exe cache get && break; sleep 20; done
+
+      - name: Independent kernel check
+        run: bash scripts/kernel_check.sh
+
+      - name: Summary
+        if: always()
+        run: |
+          [ -f logs/kernels.md ] && cat logs/kernels.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-check-logs
+          path: logs/
